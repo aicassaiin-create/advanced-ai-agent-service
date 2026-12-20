@@ -85,14 +85,77 @@ Full tables (stacks, exits, frontier, per-fold selections, ablations,
 oracle bounds): [BENCHMARK-V6.md](BENCHMARK-V6.md).
 Run it yourself: `node benchmark-v6.mjs`; tests: `node test-v6.mjs`.
 
-## v5 benchmark (more training data for the FVG meta-labeler) — see BENCHMARK-V5.md
+## v5 benchmark (more training data for the FVG meta-labeler; 2R headline) — see BENCHMARK-V5.md
 
-v5 changed only the training data (15m + PAXG/XAUT training-only
-events; long-gold history still fetching) under v4.1's exact protocol.
-Its key finding frames v6: the 37-candidate GC test pool holds 23 wins
-at 1R, capping even oracle ranking at 76.7% for >= 30 trades — ranking
-cannot create winning candidates. Full tables:
-[BENCHMARK-V5.md](BENCHMARK-V5.md).
+**2R milestone verdict first: 80%@2R NOT hit in either arena, and
+90%@2R NOT hit.** On the GC-only pool the milestone is infeasible by
+construction (37 candidates hold only 15 winners at 2R; oracle-max at
+30 trades = 50.0%; at 1R: 23 winners, oracle 76.7%). In the extended
+arena (GC + PAXG/XAUT test candidates, 218 candidates, 61 winners at
+2R, oracle 100% — arithmetically feasible), no selection-clean @tau
+config reached >= 30 trades with PF > 1; the best arena config was
+(iii) +15m at 34.6% [25–46] over 78 trades, PF 0.49, -0.488R, and the
+predeclared primary (v) ALL pooled 29.7% [21–41]/74tr/PF 0.39/-0.623R.
+80% at 2R implies PF ≈ 8 gross (≈6.4 at observed win/loss sizes) —
+nothing in v5 is within sight of it.
+
+v5 changed **only the training data** under v4.1's exact protocol
+(same folds, purge, tau rule, scored GC candidate set — IDs asserted
+identical). Data secured (all real, public, no keys): **Dukascopy spot
+XAUUSD 1h 47,131 candles 2019-01→2026-12 (4.3× GC-1h)** + 15m
+188,432; Binance PAXGUSDT 1h 55,292 (2020-08→) + 15m 221,154; OKX
+XAUT-USDT 1h 38,756; Coinbase PAXG-USD 15m 56,679. (Dukascopy HTTPS
+fails from this VM; plain HTTP works — fetcher: `data/fetch-v5.mjs`.)
+Training additions built: long-gold 260 events, PAXG/XAUT 1h 463,
+15m: PAXGUSDT 1027 + spot XAU 1087 + GC-15m 7 (0 train-eligible under
+the purge — the GC-15m file sits inside the final test window).
+Headline geometry is 2R (user-specified post-v4); 1R/1.5R are
+sensitivity. Honest headline numbers (GC @2R, 2R-trained meta @tau):
+
+- **Reproduction gate: PASS, exact.** v4.1 pooled @tau 1R reproduced
+  bit-for-bit (68.8%/32/PF 1.75/+0.255R, AUC 0.519), and the
+  2R-trained reference on v4 pools matches the independent audit
+  exactly (AUC@2R 0.467, 41.4%/29/PF 1.22/+0.139R). The audit found
+  no leakage in v4 (causality, purge, tau/Platt, busy-rule verified).
+- **More data did not improve GC ranking.** Primary (v) ALL @2R:
+  AUC 0.430 (multi-seed 0.418 ± 0.008), @tau 33.3%/27tr/PF 0.77/
+  -0.166R vs v4 pools 0.467 / 41.4%/29/PF 1.22. Per variant:
+  (ii) +longGold AUC 0.361, 33.3%/27/PF 0.77; (iii) +15m AUC 0.455,
+  39.3%/28/PF 1.01/+0.008R (best 2R variant, still under 30 trades);
+  (iv) +PAXG AUC 0.427, 35.0%/20/PF 0.95; (vi) token@GC-costs AUC
+  0.455, 33.3%/21/PF 0.75; goldOnly+ALL AUC 0.330. Paired ΔAUC vs
+  v4.1 pools: -0.036 at 2R, 95% CI [-0.230, 0.143], P(Δ>0) = 0.34.
+  At n=37 power for ΔAUC 0.08 is only ~15% (~425–470 candidates
+  needed for 80% power), so the comparison is **uninformative**, not
+  proof of harm — but there is no positive signal either. Arena
+  pooled AUC@2R (primary) 0.586, fold-block cluster CI [0.524, 0.750].
+- **Spot transfer (Dukascopy XAUUSD test window):** AUC@2R 0.439,
+  @tau 35.1%/37tr/PF 0.86 — the GC-trained ranking does not transfer
+  to spot either.
+- **Why pooling plausibly hurt: label economics, not volume.**
+  PAXG 1h base is 28.9%/-0.989R at own costs vs GC 62.2%/+0.124R;
+  token-15m labels are cost-dominated (16.0% win @1R; at 15m ATR
+  scale the 0.15%/side token cost often exceeds the 1R target, so
+  those labels are substantially cost artifacts). Long-gold spot
+  events are GC-cost labelled but regime-shifted (2019–2024 mostly
+  pre-test) and did not help either.
+- **1R sensitivity:** closest eligible to 80%@1R was (i) v4.1 pools
+  62.2%/37tr/PF 1.30 — still 17.8 points short of an arithmetically
+  infeasible target (oracle 76.7%). The v4.1 1R frontier (68.8%)
+  remains the strongest win-rate configuration in the lab.
+- **What would have to be true:** empirical 2R break-even precision
+  is 38.5% (PF 2 needs 55.6%); the extended arena needs binormal
+  AUC ≈ 0.86 for 80% precision at the 13.8% coverage that yields 30
+  trades (a GC-cost pool of 150–200 candidates would need AUC
+  0.78–0.81). Observed AUCs are 0.33–0.59. The next lever is a
+  larger **scored** pool on GC-cost instruments (spot XAUUSD scored
+  directly, longer GC 15m) plus ranking skill far beyond anything
+  observed so far — not more token training volume.
+
+Full tables (variants, arena, frontiers, paired CIs, disclosures
+incl. FVG-study selection contamination): [BENCHMARK-V5.md](BENCHMARK-V5.md).
+Run it yourself: `node benchmark-v5.mjs`; tests: `node test-v5.mjs`
+(72 checks; full regression suites 310/310).
 
 ## v4 benchmark (pooled meta-labeling; gold ICT-A + MSS/displacement FVG primary) — see BENCHMARK-V4.md
 
