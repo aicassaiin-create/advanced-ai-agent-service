@@ -6,6 +6,10 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v9 — Dedicated 15m scalping (2026-12-20)
+
+Paper gate (PF>1.2, >=100 trades) **NOT cleared** on 15m. Closest >=100-trade config: ICT2022|selected-noMeta (PF 0.97). 80%@1:2 NOT hit (closest F1|q25-10|2R|16|money@tauExp: 28.7% target-hit, 446 trades). Frequency band 150-200/yr: no in-band config clears PF>1.0; band-targeted combined FRONTIER175|combined win 38.6%, PF 0.82, 193/yr; highest win in band SWEEP|mkt|P075|8 53.3% win, PF 0.91. Full report: BENCHMARK-V9-SCALP15.md.
+
 ## v8 benchmark (SPOT-ARENA: MSS/displacement FVG scored on spot XAUUSD 2019–2026) — see BENCHMARK-V8.md
 
 Spot XAUUSD (Dukascopy 1h) scored directly as the primary arena:
