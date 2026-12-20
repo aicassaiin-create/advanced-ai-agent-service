@@ -154,6 +154,19 @@ no API key, and no keys exist in this repo. See
 [`trading-bot/README.md`](trading-bot/README.md) for the full risk
 warnings and the guarded roadmap to live trading.
 
+## Telegram PDF Bot
+
+[`telegram-pdf-bot/`](telegram-pdf-bot/) is a Telegram companion bot for
+the **PDF Kit Mini App** — a free, private PDF toolkit (compress, merge,
+split, convert, rotate, protect, unlock, watermark, page numbers, text
+extraction, signing) that runs entirely on the user's device inside
+Telegram. The bot (raw Bot API, no SDK) provides `/start`, `/tools`,
+`/help`, `/about`, a Mini App launch button, and friendly result replies;
+files never reach the bot server. Includes a full BotFather setup guide
+([`telegram-pdf-bot/SETUP.md`](telegram-pdf-bot/SETUP.md)), a Mini App
+bridge snippet, and mock tests (12/12 pass). The bot token lives only in
+server environment variables — never in this repo.
+
 ## How to run
 
 Requirements: Node.js 18+ (tested on Node 24) and a Google Gemini API key.

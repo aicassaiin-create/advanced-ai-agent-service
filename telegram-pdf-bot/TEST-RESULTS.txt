@@ -1,0 +1,14 @@
+PASS start: sends message
+PASS start: greets by name
+PASS start: web_app button URL from env
+PASS tools: lists 12 tools
+PASS webapp: parses payload
+PASS webapp: rejects garbage
+PASS webapp: replies with result
+PASS callback: answers query
+PASS callback: sends tools
+PASS ratelimit: blocks after 20/min
+PASS ratelimit: other user unaffected
+PASS unknown: guides to /tools
+
+12 passed, 0 failed
