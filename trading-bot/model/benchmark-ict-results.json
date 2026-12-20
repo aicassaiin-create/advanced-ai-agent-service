@@ -1,0 +1,1490 @@
+{
+  "BTC-USD-1h-real.json": {
+    "buyHoldPct": -40.76616524562778,
+    "folds": [
+      {
+        "fold": 0,
+        "testStart": 3780,
+        "testEnd": 4823,
+        "trainCount": 3432
+      },
+      {
+        "fold": 1,
+        "testStart": 4824,
+        "testEnd": 5867,
+        "trainCount": 4476
+      },
+      {
+        "fold": 2,
+        "testStart": 5868,
+        "testEnd": 6911,
+        "trainCount": 5520
+      },
+      {
+        "fold": 3,
+        "testStart": 6912,
+        "testEnd": 7955,
+        "trainCount": 6564
+      },
+      {
+        "fold": 4,
+        "testStart": 7956,
+        "testEnd": 8999,
+        "trainCount": 7608
+      }
+    ],
+    "diagnostics": {
+      "sweepReversal": {
+        "n": 668,
+        "p": 43.862275449101794
+      },
+      "sweepReversalKZ": {
+        "n": 224,
+        "p": 47.32142857142857
+      },
+      "sweepReversalNoKZ": {
+        "n": 444,
+        "p": 42.11711711711711
+      },
+      "baseRateUpFirst": {
+        "n": 474,
+        "p": 46.41350210970464
+      },
+      "fvgFill20": {
+        "n": 747,
+        "p": 69.87951807228916
+      },
+      "fvgTouch20": {
+        "n": 747,
+        "p": 82.0615796519411
+      },
+      "fvgDispFill20": {
+        "n": 84,
+        "p": 53.57142857142857
+      },
+      "bosContinuation": {
+        "n": 255,
+        "p": 50.588235294117645
+      },
+      "mssContinuation": {
+        "n": 231,
+        "p": 41.99134199134199
+      },
+      "obReaction": {
+        "n": 98,
+        "p": 43.87755102040816
+      }
+    },
+    "strategies": {
+      "ICT2022": {
+        "aggregate": {
+          "trades": 5,
+          "wins": 2,
+          "winRate": 0.4,
+          "winRateCI95": [
+            0.118,
+            0.769
+          ],
+          "selectivityPct": 0.09587727708533077,
+          "profitFactor": 0.14396021298459707,
+          "expectancy": -17.074814748553763,
+          "avgWin": 7.178679090502689,
+          "avgLoss": -33.243810641258065,
+          "totalReturnPct": -0.8537407374276884,
+          "finalEquity": 9914.625926257231,
+          "maxDrawdownPct": 0.9775936388493244,
+          "expectancyR": -0.34877068511238196,
+          "avgWinR": 0.9864993745081491,
+          "avgLossR": -1.2389507248594027
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 2,
+            "winRate": 0.5,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 2,
+            "winRate": 0.5,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 5
+      },
+      "ICT2022+KZ": {
+        "aggregate": {
+          "trades": 1,
+          "wins": 0,
+          "winRate": 0,
+          "winRateCI95": [
+            0,
+            0.793
+          ],
+          "selectivityPct": 0.019175455417066153,
+          "profitFactor": 0,
+          "expectancy": -17.661946028134004,
+          "avgWin": 0,
+          "avgLoss": -17.661946028134004,
+          "totalReturnPct": -0.17661946028134645,
+          "finalEquity": 9982.338053971866,
+          "maxDrawdownPct": 0.17661946028134481,
+          "expectancyR": -1.3926823900917584,
+          "avgWinR": 0,
+          "avgLossR": -1.3926823900917584
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 1
+      },
+      "OBRetest": {
+        "aggregate": {
+          "trades": 36,
+          "wins": 13,
+          "winRate": 0.3611111111111111,
+          "winRateCI95": [
+            0.225,
+            0.524
+          ],
+          "selectivityPct": 0.6903163950143816,
+          "profitFactor": 0.8820270065372312,
+          "expectancy": -1.3637274400163093,
+          "avgWin": 28.234884213352057,
+          "avgLoss": -18.093377504963648,
+          "totalReturnPct": -0.49094187840591497,
+          "finalEquity": 9950.905812159408,
+          "maxDrawdownPct": 1.8374075972074622,
+          "expectancyR": -0.39577450062112124,
+          "avgWinR": 1.5585978751751606,
+          "avgLossR": -1.500419756505976
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 8,
+            "trades": 10,
+            "winRate": 0.5,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 10,
+            "trades": 11,
+            "winRate": 0.36363636363636365,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 10,
+            "trades": 4,
+            "winRate": 0.25,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 9,
+            "trades": 7,
+            "winRate": 0.2857142857142857,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 11,
+            "trades": 4,
+            "winRate": 0.25,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 36
+      },
+      "OBRetest+KZ": {
+        "aggregate": {
+          "trades": 16,
+          "wins": 3,
+          "winRate": 0.1875,
+          "winRateCI95": [
+            0.066,
+            0.43
+          ],
+          "selectivityPct": 0.30680728667305845,
+          "profitFactor": 0.5173656074007128,
+          "expectancy": -5.817977705741894,
+          "avgWin": 33.26213095715916,
+          "avgLoss": -14.836464320257523,
+          "totalReturnPct": -0.9308764329187036,
+          "finalEquity": 9906.91235670813,
+          "maxDrawdownPct": 1.025097456929306,
+          "expectancyR": -1.0378943193496641,
+          "avgWinR": 1.6957692897836327,
+          "avgLossR": -1.6687397676111941
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 5,
+            "winRate": 0.4,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 2,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 6,
+            "winRate": 0.16666666666666666,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 2,
+            "winRate": 0,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 16
+      },
+      "SilverBullet": {
+        "aggregate": {
+          "trades": 3,
+          "wins": 0,
+          "winRate": 0,
+          "winRateCI95": [
+            0,
+            0.562
+          ],
+          "selectivityPct": 0.05752636625119846,
+          "profitFactor": 0,
+          "expectancy": -27.528656352546957,
+          "avgWin": 0,
+          "avgLoss": -27.528656352546957,
+          "totalReturnPct": -0.8258596905764137,
+          "finalEquity": 9917.414030942358,
+          "maxDrawdownPct": 0.8258596905764171,
+          "expectancyR": -0.7080378683364571,
+          "avgWinR": 0,
+          "avgLossR": -0.7080378683364571
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 3
+      },
+      "OTE": {
+        "aggregate": {
+          "trades": 28,
+          "wins": 5,
+          "winRate": 0.17857142857142858,
+          "winRateCI95": [
+            0.079,
+            0.356
+          ],
+          "selectivityPct": 0.5369127516778524,
+          "profitFactor": 0.19634995899217902,
+          "expectancy": -14.480034989589857,
+          "avgWin": 19.811688092414663,
+          "avgLoss": -21.934757398721278,
+          "totalReturnPct": -4.054409797085157,
+          "finalEquity": 9594.559020291485,
+          "maxDrawdownPct": 4.124944676838091,
+          "expectancyR": -0.8510771911533606,
+          "avgWinR": 1.2271456247717523,
+          "avgLossR": -1.3028647598327325
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 6,
+            "winRate": 0.3333333333333333,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 6,
+            "winRate": 0.16666666666666666,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 8,
+            "trades": 5,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 9,
+            "trades": 7,
+            "winRate": 0.14285714285714285,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 10,
+            "trades": 4,
+            "winRate": 0.25,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 28
+      },
+      "OTE+KZ": {
+        "aggregate": {
+          "trades": 11,
+          "wins": 0,
+          "winRate": 0,
+          "winRateCI95": [
+            0,
+            0.259
+          ],
+          "selectivityPct": 0.21093000958772773,
+          "profitFactor": 0,
+          "expectancy": -22.369056166592888,
+          "avgWin": 0,
+          "avgLoss": -22.369056166592888,
+          "totalReturnPct": -2.460596178325214,
+          "finalEquity": 9753.940382167479,
+          "maxDrawdownPct": 2.460596178325213,
+          "expectancyR": -1.3619510607184337,
+          "avgWinR": 0,
+          "avgLossR": -1.3619510607184337
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 3780,
+            "testEnd": 4823
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 4,
+            "winRate": 0,
+            "testStart": 4824,
+            "testEnd": 5867
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 2,
+            "winRate": 0,
+            "testStart": 5868,
+            "testEnd": 6911
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 3,
+            "winRate": 0,
+            "testStart": 6912,
+            "testEnd": 7955
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 7956,
+            "testEnd": 8999
+          }
+        ],
+        "tradeCount": 11
+      }
+    }
+  },
+  "BTC-USD-1h-3y.json": {
+    "buyHoldPct": -43.14843915105499,
+    "folds": [
+      {
+        "fold": 0,
+        "testStart": 10699,
+        "testEnd": 13817,
+        "trainCount": 10351
+      },
+      {
+        "fold": 1,
+        "testStart": 13818,
+        "testEnd": 16936,
+        "trainCount": 13470
+      },
+      {
+        "fold": 2,
+        "testStart": 16937,
+        "testEnd": 20055,
+        "trainCount": 16589
+      },
+      {
+        "fold": 3,
+        "testStart": 20056,
+        "testEnd": 23174,
+        "trainCount": 19708
+      },
+      {
+        "fold": 4,
+        "testStart": 23175,
+        "testEnd": 26297,
+        "trainCount": 22827
+      }
+    ],
+    "diagnostics": {
+      "sweepReversal": {
+        "n": 2050,
+        "p": 42.829268292682926
+      },
+      "sweepReversalKZ": {
+        "n": 690,
+        "p": 45.65217391304348
+      },
+      "sweepReversalNoKZ": {
+        "n": 1360,
+        "p": 41.397058823529406
+      },
+      "baseRateUpFirst": {
+        "n": 1420,
+        "p": 48.59154929577465
+      },
+      "fvgFill20": {
+        "n": 2235,
+        "p": 69.57494407158836
+      },
+      "fvgTouch20": {
+        "n": 2235,
+        "p": 82.32662192393735
+      },
+      "fvgDispFill20": {
+        "n": 242,
+        "p": 50
+      },
+      "bosContinuation": {
+        "n": 716,
+        "p": 47.3463687150838
+      },
+      "mssContinuation": {
+        "n": 743,
+        "p": 49.39434724091521
+      },
+      "obReaction": {
+        "n": 277,
+        "p": 42.238267148014444
+      }
+    },
+    "strategies": {
+      "ICT2022": {
+        "aggregate": {
+          "trades": 15,
+          "wins": 7,
+          "winRate": 0.4666666666666667,
+          "winRateCI95": [
+            0.248,
+            0.699
+          ],
+          "selectivityPct": 0.09619084263178146,
+          "profitFactor": 0.6643383709042194,
+          "expectancy": -4.221641456594273,
+          "avgWin": 17.90450027673086,
+          "avgLoss": -23.58201547325377,
+          "totalReturnPct": -0.6332462184891474,
+          "finalEquity": 9936.675378151085,
+          "maxDrawdownPct": 1.418655971101909,
+          "expectancyR": -0.4830301018140515,
+          "avgWinR": 1.04265547007672,
+          "avgLossR": -1.8180049772184765
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 2,
+            "winRate": 0.5,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 4,
+            "winRate": 0.75,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 5,
+            "trades": 3,
+            "winRate": 0,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 3,
+            "winRate": 0.6666666666666666,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 3,
+            "winRate": 0.3333333333333333,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 15
+      },
+      "ICT2022+KZ": {
+        "aggregate": {
+          "trades": 3,
+          "wins": 3,
+          "winRate": 1,
+          "winRateCI95": [
+            0.438,
+            1
+          ],
+          "selectivityPct": 0.019238168526356292,
+          "profitFactor": null,
+          "expectancy": 13.10716262966872,
+          "avgWin": 13.10716262966872,
+          "avgLoss": 0,
+          "totalReturnPct": 0.393214878890058,
+          "finalEquity": 10039.321487889005,
+          "maxDrawdownPct": 0,
+          "expectancyR": 0.822382336916117,
+          "avgWinR": 0.822382336916117,
+          "avgLossR": 0
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 0,
+            "trades": 2,
+            "winRate": 1,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 1,
+            "winRate": 1,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 3
+      },
+      "OBRetest": {
+        "aggregate": {
+          "trades": 81,
+          "wins": 24,
+          "winRate": 0.2962962962962963,
+          "winRateCI95": [
+            0.208,
+            0.403
+          ],
+          "selectivityPct": 0.5194305502116198,
+          "profitFactor": 0.5271685715751261,
+          "expectancy": -6.491816097195211,
+          "avgWin": 24.427732790985857,
+          "avgLoss": -19.510573523797763,
+          "totalReturnPct": -5.258371038728127,
+          "finalEquity": 9474.162896127187,
+          "maxDrawdownPct": 5.725860401021735,
+          "expectancyR": -0.6136114021044135,
+          "avgWinR": 1.5459348525941305,
+          "avgLossR": -1.5228940356616951
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 21,
+            "trades": 21,
+            "winRate": 0.2857142857142857,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 24,
+            "trades": 20,
+            "winRate": 0.25,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 19,
+            "trades": 15,
+            "winRate": 0.3333333333333333,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 19,
+            "trades": 11,
+            "winRate": 0.45454545454545453,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 23,
+            "trades": 14,
+            "winRate": 0.21428571428571427,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 81
+      },
+      "OBRetest+KZ": {
+        "aggregate": {
+          "trades": 24,
+          "wins": 4,
+          "winRate": 0.16666666666666666,
+          "winRateCI95": [
+            0.067,
+            0.359
+          ],
+          "selectivityPct": 0.15390534821085033,
+          "profitFactor": 0.28744263137804305,
+          "expectancy": -10.462688863905635,
+          "avgWin": 25.32362684689059,
+          "avgLoss": -17.61995200606488,
+          "totalReturnPct": -2.51104532733738,
+          "finalEquity": 9748.895467266262,
+          "maxDrawdownPct": 2.5110453273373787,
+          "expectancyR": -1.0502601203322692,
+          "avgWinR": 1.4595120324382247,
+          "avgLossR": -1.552214550886368
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 7,
+            "trades": 2,
+            "winRate": 0,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 1,
+            "winRate": 1,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 2,
+            "winRate": 0,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 9,
+            "winRate": 0.2222222222222222,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 11,
+            "trades": 10,
+            "winRate": 0.1,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 24
+      },
+      "SilverBullet": {
+        "aggregate": {
+          "trades": 7,
+          "wins": 2,
+          "winRate": 0.2857142857142857,
+          "winRateCI95": [
+            0.082,
+            0.641
+          ],
+          "selectivityPct": 0.04488905989483134,
+          "profitFactor": 0.5673268430514639,
+          "expectancy": -8.425237665575178,
+          "avgWin": 38.66549596392355,
+          "avgLoss": -27.26153111737467,
+          "totalReturnPct": -0.589766636590261,
+          "finalEquity": 9941.023336340973,
+          "maxDrawdownPct": 0.9026604215187457,
+          "expectancyR": -0.02690756110802221,
+          "avgWinR": 1.7632719526667395,
+          "avgLossR": -0.742979366617927
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 4,
+            "winRate": 0.25,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 1,
+            "winRate": 1,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 5,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 2,
+            "trades": 1,
+            "winRate": 0,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 7
+      },
+      "OTE": {
+        "aggregate": {
+          "trades": 46,
+          "wins": 13,
+          "winRate": 0.2826086956521739,
+          "winRateCI95": [
+            0.173,
+            0.425
+          ],
+          "selectivityPct": 0.2949852507374631,
+          "profitFactor": 0.42615538197434544,
+          "expectancy": -9.685928783282234,
+          "avgWin": 25.452439607782086,
+          "avgLoss": -23.52831633127728,
+          "totalReturnPct": -4.455527240309875,
+          "finalEquity": 9554.447275969012,
+          "maxDrawdownPct": 4.8476852009439515,
+          "expectancyR": -0.6111615459380284,
+          "avgWinR": 1.1213936909863043,
+          "avgLossR": -1.2936833059385235
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 2,
+              "fvgMinAtr": 0.1,
+              "targetMode": "2R"
+            },
+            "valTrades": 9,
+            "trades": 5,
+            "winRate": 0.6,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 3,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 11,
+            "trades": 9,
+            "winRate": 0.2222222222222222,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.1,
+              "targetMode": "pool"
+            },
+            "valTrades": 13,
+            "trades": 14,
+            "winRate": 0.35714285714285715,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 2,
+              "fvgMinAtr": 0.1,
+              "targetMode": "pool"
+            },
+            "valTrades": 10,
+            "trades": 5,
+            "winRate": 0.4,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.5,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 20,
+            "trades": 13,
+            "winRate": 0.07692307692307693,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 46
+      },
+      "OTE+KZ": {
+        "aggregate": {
+          "trades": 19,
+          "wins": 4,
+          "winRate": 0.21052631578947367,
+          "winRateCI95": [
+            0.085,
+            0.433
+          ],
+          "selectivityPct": 0.1218417340002565,
+          "profitFactor": 0.3815541588001896,
+          "expectancy": -10.662103863220992,
+          "avgWin": 31.245755970685835,
+          "avgLoss": -21.83753315226281,
+          "totalReturnPct": -2.0257997340120015,
+          "finalEquity": 9797.4200265988,
+          "maxDrawdownPct": 2.7353890083802295,
+          "expectancyR": -0.7763409175883363,
+          "avgWinR": 1.4474048633857906,
+          "avgLossR": -1.3693397925147701
+        },
+        "perFold": [
+          {
+            "fold": 0,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.2,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 0,
+            "winRate": 0,
+            "testStart": 10699,
+            "testEnd": 13817
+          },
+          {
+            "fold": 1,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 1,
+            "trades": 3,
+            "winRate": 0.6666666666666666,
+            "testStart": 13818,
+            "testEnd": 16936
+          },
+          {
+            "fold": 2,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 4,
+            "trades": 3,
+            "winRate": 0.3333333333333333,
+            "testStart": 16937,
+            "testEnd": 20055
+          },
+          {
+            "fold": 3,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "2R"
+            },
+            "valTrades": 6,
+            "trades": 7,
+            "winRate": 0,
+            "testStart": 20056,
+            "testEnd": 23174
+          },
+          {
+            "fold": 4,
+            "params": {
+              "swingN": 2,
+              "dispMult": 1.2,
+              "fvgMinAtr": 0.05,
+              "targetMode": "pool"
+            },
+            "valTrades": 10,
+            "trades": 6,
+            "winRate": 0.16666666666666666,
+            "testStart": 23175,
+            "testEnd": 26297
+          }
+        ],
+        "tradeCount": 19
+      }
+    }
+  }
+}
