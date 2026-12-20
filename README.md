@@ -140,12 +140,19 @@ Included in **Standard** and **Premium** tiers.
 
 ## Trading Bot Lab (paper-first, trainable)
 
-[`trading-bot/`](trading-bot/) is a trainable trading research lab: a
-logistic-regression model learns from labelled candles and from the
-owner's approve/reject feedback, trades **paper money only**, and is
-backtested walk-forward (train 70% / test 30%) with fees, slippage, a
-risk manager (position caps, ATR stops, drawdown kill-switch), and honest
-metrics in `trading-bot/RESULTS.md`.
+[`trading-bot/`](trading-bot/) is a trainable trading research lab: models
+learn from labelled candles and from the owner's approve/reject feedback,
+trade **paper money only**, and are backtested walk-forward with fees,
+slippage, a risk manager (position caps, ATR stops, drawdown kill-switch),
+and honest metrics in `trading-bot/RESULTS.md`.
+
+**v2 (strategy-based):** gradient-boosted trees + logistic ensemble over 35
+causal features feeds selective strategies (Confluence, Breakout Momentum,
+Mean Reversion) that trade only on regime + confluence + model agreement —
+not every candle. The 93% win-rate benchmark was tested walk-forward on
+real Coinbase BTC-USD hourly data (9,000 candles): **not hit** (best:
+Breakout Momentum 44.0% win rate over 25 trades; model selective accuracy
+46.4%). Full honest report: `trading-bot/BENCHMARK.md`.
 
 **Disclaimers:** education/research tooling, not financial advice; no
 profit is promised or implied; no live order code is enabled; no exchange

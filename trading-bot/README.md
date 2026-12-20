@@ -23,7 +23,35 @@ paper money, and is backtested walk-forward so overfitting is visible.
   below), keys live only in environment variables on *your own machine* —
   never in this repo, never in chat.
 
-## How training works
+## v2: strategy-based pipeline + 93% benchmark
+
+v2 upgrades the lab from "predict every candle" to **selective strategy
+trading**: a gradient-boosted-tree + logistic ensemble (35 causal features,
+Platt-calibrated) feeds named strategies that trade only when regime,
+confluence and model probability agree:
+
+- **Confluence** — trending regime (EMA21/55 + ADX>20, flat in chop/extreme
+  vol), pullback zone, RSI reset turn, MACD momentum turn, volume support
+  (scored, tuned minimum), ATR exits with trailing after +1R.
+- **Breakout Momentum** — Bollinger squeeze + volume breakout.
+- **Mean Reversion** — BB extremes + RSI turn in range regime.
+- **Model-only baseline** — every-candle signals, for comparison.
+
+The 93% benchmark (strategy win rate on taken trades; model selective
+accuracy at >=20% coverage) is evaluated walk-forward on **real** Coinbase
+BTC-USD hourly data with purged splits, 24-candle embargo, and all tuning
+on validation folds only. **Honest result: 93% was not hit on real data**
+(best strategy: Breakout Momentum 44.0% win rate, 25 trades; model selective
+accuracy 46.4%). Full tables, confidence intervals and verdict in
+[BENCHMARK.md](BENCHMARK.md).
+
+```bash
+node data/fetch-real.mjs   # real public data (Coinbase, Kraken fallback; no key)
+node benchmark.mjs         # walk-forward benchmark -> BENCHMARK.md
+node train-v2.mjs          # final v2 model -> model/model-v2.json
+```
+
+## How training works (v1)
 
 1. **Features** per candle: RSI, MACD histogram, EMA-cross distance,
    Bollinger position, ATR %, volume z-score, 12-candle momentum.
@@ -60,13 +88,20 @@ Try other markets: `node data/fetch-klines.mjs ETHUSDT 4h 1000` then
 | Path | What |
 | --- | --- |
 | `data/fetch-klines.mjs` | Public klines fetch + synthetic fallback |
-| `engine/indicators.mjs` | SMA, EMA, RSI, MACD, Bollinger, ATR, VWAP-lite |
-| `engine/strategy.mjs` | Features, logistic regression, signals, risk manager |
-| `engine/backtest.mjs` | Event-driven backtester (fees + slippage) |
-| `train.mjs` | Training CLI with human-feedback weighting |
-| `run-backtest.mjs` | Walk-forward run + `RESULTS.md` |
+| `data/fetch-real.mjs` | Real public data (Coinbase/Kraken, no key) |
+| `engine/indicators.mjs` | SMA, EMA, RSI, MACD, Bollinger, ATR, ADX, VWAP-lite |
+| `engine/strategy.mjs` | v1 features, logistic regression, signals, risk manager |
+| `engine/features.mjs` | v2 causal features (35) + labels |
+| `engine/model-v2.mjs` | Gradient boosting + logistic ensemble, Platt calibration |
+| `engine/folds.mjs` | Purged walk-forward folds with embargo |
+| `engine/strategy-v2.mjs` | Confluence / Breakout / Mean-Reversion strategies |
+| `engine/backtest-v2.mjs` | Strategy backtester (next-open fills, trailing, time-stop) |
+| `engine/backtest.mjs` | v1 event-driven backtester (fees + slippage) |
+| `benchmark.mjs` | Walk-forward 93% benchmark -> `BENCHMARK.md` |
+| `train.mjs` / `train-v2.mjs` | Training CLIs with human-feedback weighting |
+| `run-backtest.mjs` | v1 walk-forward run + `RESULTS.md` |
 | `paper-trade.mjs` | Paper trading loop with decision logging |
-| `test.mjs` | Unit tests |
+| `test.mjs` | Unit tests (32) |
 
 ## Roadmap to live (only if you ever choose it)
 

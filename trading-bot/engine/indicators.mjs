@@ -85,6 +85,50 @@ export function atr(candles, period = 14) {
   return out;
 }
 
+// ADX (Wilder) with +DI / -DI. Returns {adx, plusDI, minusDI} arrays, null in warmup.
+export function adx(candles, period = 14) {
+  const n = candles.length;
+  const adxOut = new Array(n).fill(null);
+  const plusDI = new Array(n).fill(null);
+  const minusDI = new Array(n).fill(null);
+  if (n < period * 2 + 1) return { adx: adxOut, plusDI, minusDI };
+  const tr = new Array(n).fill(0), pdm = new Array(n).fill(0), mdm = new Array(n).fill(0);
+  for (let i = 1; i < n; i++) {
+    const up = candles[i].high - candles[i - 1].high;
+    const down = candles[i - 1].low - candles[i].low;
+    pdm[i] = up > down && up > 0 ? up : 0;
+    mdm[i] = down > up && down > 0 ? down : 0;
+    const pc = candles[i - 1].close;
+    tr[i] = Math.max(candles[i].high - candles[i].low, Math.abs(candles[i].high - pc), Math.abs(candles[i].low - pc));
+  }
+  // Wilder smoothing
+  let sTR = 0, sP = 0, sM = 0;
+  for (let i = 1; i <= period; i++) { sTR += tr[i]; sP += pdm[i]; sM += mdm[i]; }
+  const dx = new Array(n).fill(null);
+  for (let i = period; i < n; i++) {
+    if (i > period) {
+      sTR = sTR - sTR / period + tr[i];
+      sP = sP - sP / period + pdm[i];
+      sM = sM - sM / period + mdm[i];
+    }
+    const pdi = sTR > 0 ? (sP / sTR) * 100 : 0;
+    const mdi = sTR > 0 ? (sM / sTR) * 100 : 0;
+    plusDI[i] = pdi; minusDI[i] = mdi;
+    const denom = pdi + mdi;
+    dx[i] = denom > 0 ? (Math.abs(pdi - mdi) / denom) * 100 : 0;
+  }
+  // ADX = Wilder-smoothed DX, first value at 2*period-1
+  let adxVal = 0;
+  for (let i = period; i < 2 * period; i++) adxVal += dx[i] || 0;
+  adxVal /= period;
+  adxOut[2 * period - 1] = adxVal;
+  for (let i = 2 * period; i < n; i++) {
+    adxVal = (adxVal * (period - 1) + dx[i]) / period;
+    adxOut[i] = adxVal;
+  }
+  return { adx: adxOut, plusDI, minusDI };
+}
+
 export function vwapLite(candles, period = 24) {
   // Rolling VWAP over the last `period` candles using typical price.
   const out = new Array(candles.length).fill(null);

@@ -3,6 +3,29 @@
 > Paper trading only. Education/research tooling, not financial advice.
 > Past backtest performance does not predict future results.
 
+## v2 benchmark (real data, strategy-based) — see BENCHMARK.md
+
+Pipeline v2 (35 causal features, gradient-boosted trees + logistic ensemble,
+Platt calibration, purged walk-forward with 24-candle embargo, all tuning on
+validation only) was benchmarked on **real** Coinbase BTC-USD hourly data
+(9,000 candles, 2025-12-10 → 2026-12-20). Headline honest numbers:
+
+- Model: overall directional accuracy **47.5%**, selective accuracy **46.4%**
+  at 64% coverage (majority baseline 50.7%). The 93% model target was **not** hit.
+- Strategies (win rate on taken trades): Confluence **38.0%** (79 trades,
+  selectivity 1.50%, PF 0.43), Breakout Momentum **44.0%** (25 trades, PF 0.56),
+  Mean Reversion **16.7%** (12 trades), model-only baseline **36.4%** (505 trades).
+  The 93% strategy win-rate target was **not** hit on real data; closest is
+  Breakout Momentum. All strategies lost money after costs on this data;
+  buy-and-hold over the same test spans was -40.87%.
+- Synthetic sanity run: model selective 90.6%, Confluence win rate 91.4%
+  (35 trades) — pipeline validation only, **not** market evidence.
+
+Full per-fold tables, confidence intervals, methodology and verdict:
+[BENCHMARK.md](BENCHMARK.md). Run it yourself: `node data/fetch-real.mjs && node benchmark.mjs`.
+
+## v1 results (synthetic data, for history)
+
 - **Data:** BTCUSDT 1h, 1000 candles, synthetic=true (SYNTHETIC fallback — Binance public API returned HTTP 451 from this network; metrics below demonstrate the pipeline, not real market behaviour)
 - **Walk-forward:** trained on first 70% (700 candles), tested on last 30% (300 candles)
 - **Model:** logistic regression on 7 features (RSI, MACD hist, EMA cross, Bollinger position, ATR%, volume z-score, momentum)

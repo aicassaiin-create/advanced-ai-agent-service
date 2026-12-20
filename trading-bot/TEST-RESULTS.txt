@@ -12,5 +12,23 @@ PASS risk blocks oversize
 PASS risk blocks max trades/day
 PASS risk kill-switch on 20% drawdown
 PASS stops: SL=96 TP=106
+PASS adx trend > chop
+PASS features causal (future truncation invariant)
+PASS labels null in final horizon
+PASS label sign correct
+PASS walk-forward makes 5 folds
+PASS embargo respected in all folds
+PASS inner folds embargo respected
+PASS gbdt XOR held-out accuracy > 0.85 (got 1.00)
+PASS shuffled-label accuracy near chance < 0.62 (got 0.51)
+PASS true-label accuracy >> shuffled (got 0.95)
+PASS platt outputs in [0,1]
+PASS platt brier <= raw brier + 0.02
+PASS selective metrics coverage/accuracy
+PASS regime range when ADX low
+PASS confluence blocked in range regime
+PASS backtest entry at next open
+PASS backtest time-stop exit
+PASS strategy metrics selectivity
 
-14 passed, 0 failed
+32 passed, 0 failed
