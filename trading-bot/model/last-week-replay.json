@@ -1,0 +1,209 @@
+{
+ "label": "last-week",
+ "window": {
+  "startUtc": "2026-12-14T00:00:00.000Z",
+  "firstCandleUtc": "2026-12-14T00:00:00.000Z",
+  "lastCandleUtc": "2026-12-18T21:00:00.000Z",
+  "lastCandleCloseUtc": "2026-12-18T22:00:00.000Z",
+  "candleCount": 115,
+  "totalSeriesCandles": 10965
+ },
+ "engineSummary": {
+  "processedCandles": 10965,
+  "newSignals": 3,
+  "entries": 3,
+  "exits": 3,
+  "skips": {}
+ },
+ "portfolios": {
+  "CHAMPION-1R": {
+   "config": {
+    "entry": "edge",
+    "targetR": 1,
+    "metaFilter": true,
+    "partial": false
+   },
+   "signals": {
+    "seen": 1,
+    "took": 1,
+    "skipped": {},
+    "preWindowFormationsExpiredUntouched": 0
+   },
+   "trades": [
+    {
+     "tradeId": "PAPER-CHAMPION-1R-1797530400000-long",
+     "portfolio": "CHAMPION-1R",
+     "direction": "long",
+     "entryTimeUtc": "2026-12-17T23:00:00.000Z",
+     "entryTimeIst": "2026-12-18 04:30 IST",
+     "exitTimeUtc": "2026-12-18T02:00:00.000Z",
+     "exitTimeIst": "2026-12-18 07:30 IST",
+     "entry": 3716.4,
+     "stop": 3698.56,
+     "target": 3734.24,
+     "exit": 3698.56,
+     "exitReason": "stop",
+     "targetHit": false,
+     "partialTaken": false,
+     "metaProb": 0.4295,
+     "rGross": -1,
+     "costR": 0.0168,
+     "rNet": -1.0168,
+     "resultUsd": -101.68,
+     "equityAfter": 9898.32
+    }
+   ],
+   "openTrade": null,
+   "pendingEntry": null,
+   "stats": {
+    "closedTrades": 1,
+    "wins": 0,
+    "winRate": 0,
+    "targetHitRate": 0,
+    "profitFactor": 0,
+    "expectancyR": -1.0168,
+    "sumR": -1.0168,
+    "maxDrawdownPct": 1.02,
+    "equityRealized": 9898.32,
+    "returnPctRealized": -1.02,
+    "equityMarked": 9898.32
+   }
+  },
+  "PARTIAL-12": {
+   "config": {
+    "entry": "q25",
+    "targetR": 2,
+    "metaFilter": false,
+    "partial": true
+   },
+   "signals": {
+    "seen": 1,
+    "took": 1,
+    "skipped": {},
+    "preWindowFormationsExpiredUntouched": 0
+   },
+   "trades": [
+    {
+     "tradeId": "PAPER-PARTIAL-12-1797530400000-long",
+     "portfolio": "PARTIAL-12",
+     "direction": "long",
+     "entryTimeUtc": "2026-12-17T23:00:00.000Z",
+     "entryTimeIst": "2026-12-18 04:30 IST",
+     "exitTimeUtc": "2026-12-18T02:00:00.000Z",
+     "exitTimeIst": "2026-12-18 07:30 IST",
+     "entry": 3716.4,
+     "stop": 3698.56,
+     "target": 3752.08,
+     "exit": 3698.56,
+     "exitReason": "stop",
+     "targetHit": false,
+     "partialTaken": false,
+     "metaProb": null,
+     "rGross": -1,
+     "costR": 0.0168,
+     "rNet": -1.0168,
+     "resultUsd": -101.68,
+     "equityAfter": 9898.32
+    }
+   ],
+   "openTrade": null,
+   "pendingEntry": null,
+   "stats": {
+    "closedTrades": 1,
+    "wins": 0,
+    "winRate": 0,
+    "targetHitRate": 0,
+    "profitFactor": 0,
+    "expectancyR": -1.0168,
+    "sumR": -1.0168,
+    "maxDrawdownPct": 1.02,
+    "equityRealized": 9898.32,
+    "returnPctRealized": -1.02,
+    "equityMarked": 9898.32
+   }
+  },
+  "PURE-2R": {
+   "config": {
+    "entry": "edge",
+    "targetR": 2,
+    "metaFilter": true,
+    "partial": false
+   },
+   "signals": {
+    "seen": 1,
+    "took": 1,
+    "skipped": {},
+    "preWindowFormationsExpiredUntouched": 0
+   },
+   "trades": [
+    {
+     "tradeId": "PAPER-PURE-2R-1797530400000-long",
+     "portfolio": "PURE-2R",
+     "direction": "long",
+     "entryTimeUtc": "2026-12-17T23:00:00.000Z",
+     "entryTimeIst": "2026-12-18 04:30 IST",
+     "exitTimeUtc": "2026-12-18T02:00:00.000Z",
+     "exitTimeIst": "2026-12-18 07:30 IST",
+     "entry": 3716.4,
+     "stop": 3698.56,
+     "target": 3752.08,
+     "exit": 3698.56,
+     "exitReason": "stop",
+     "targetHit": false,
+     "partialTaken": false,
+     "metaProb": 0.4295,
+     "rGross": -1,
+     "costR": 0.0168,
+     "rNet": -1.0168,
+     "resultUsd": -101.68,
+     "equityAfter": 9898.32
+    }
+   ],
+   "openTrade": null,
+   "pendingEntry": null,
+   "stats": {
+    "closedTrades": 1,
+    "wins": 0,
+    "winRate": 0,
+    "targetHitRate": 0,
+    "profitFactor": 0,
+    "expectancyR": -1.0168,
+    "sumR": -1.0168,
+    "maxDrawdownPct": 1.02,
+    "equityRealized": 9898.32,
+    "returnPctRealized": -1.02,
+    "equityMarked": 9898.32
+   }
+  }
+ },
+ "equityCurve": [
+  {
+   "ts": 1797206400000,
+   "iso": "2026-12-14T00:00:00.000Z",
+   "CHAMPION-1R": 10000,
+   "PARTIAL-12": 10000,
+   "PURE-2R": 10000
+  },
+  {
+   "ts": 1797559200000,
+   "iso": "2026-12-18T02:00:00.000Z",
+   "CHAMPION-1R": 9898.32,
+   "PARTIAL-12": 10000,
+   "PURE-2R": 10000
+  },
+  {
+   "ts": 1797559200000,
+   "iso": "2026-12-18T02:00:00.000Z",
+   "CHAMPION-1R": 9898.32,
+   "PARTIAL-12": 9898.32,
+   "PURE-2R": 10000
+  },
+  {
+   "ts": 1797559200000,
+   "iso": "2026-12-18T02:00:00.000Z",
+   "CHAMPION-1R": 9898.32,
+   "PARTIAL-12": 9898.32,
+   "PURE-2R": 9898.32
+  }
+ ]
+}
