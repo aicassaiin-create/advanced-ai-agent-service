@@ -3,6 +3,9 @@
 > Paper trading only. Education/research tooling, not financial advice.
 > Past backtest performance does not predict future results.
 
+Paper-to-live gates (what must be true before any real funds):
+[LIVE-READINESS.md](LIVE-READINESS.md).
+
 ## v4 benchmark (pooled meta-labeling; gold ICT-A + MSS/displacement FVG primary) — see BENCHMARK-V4.md
 
 Pipeline v4 pools candidate events across assets/timeframes (gold ICT-A/C
