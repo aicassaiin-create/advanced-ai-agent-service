@@ -62,6 +62,82 @@ Example conversation:
 Prices are service pricing for setup and care; LLM/API usage and hosting
 are billed at cost or bundled with agreed limits.
 
+## WhatsApp channel
+
+The agent runs on WhatsApp through Meta's official WhatsApp Business
+Platform (Cloud API) — customers message the business number, the agent
+answers inside the 24-hour service window, and approved templates handle
+confirmations and follow-ups outside it. The full pack is in
+[`whatsapp/`](whatsapp/):
+
+- [`whatsapp/WHATSAPP-SETUP.md`](whatsapp/WHATSAPP-SETUP.md) — step-by-step
+  setup: Meta app, WhatsApp Business Account, webhook bridge to the
+  Flowise prediction endpoint, templates, 24-hour window rules, opt-in
+  compliance, costs, and a testing checklist.
+- [`whatsapp/lead-webhook-spec.md`](whatsapp/lead-webhook-spec.md) — the
+  lead JSON schema, example payloads, and how to receive leads in Google
+  Sheets/CRM with retry + idempotency rules.
+- [`whatsapp/message-templates.txt`](whatsapp/message-templates.txt) —
+  copy-paste templates (greeting, listing match, visit confirmation and
+  reminder, day 1/3/7 follow-ups, document-check reminder, human handoff)
+  in English, Hinglish, and Kanglish.
+
+Setup needs the client's own Meta account and business verification;
+no unofficial WhatsApp automation is used. Included in the **Premium**
+tier (guided setup), available as an add-on to Standard.
+
+## Lead Intelligence Dashboard
+
+Every conversation emits a structured lead (see
+`whatsapp/lead-webhook-spec.md`). The companion **Lead Intelligence
+Dashboard** turns those leads into a working pipeline for the broker:
+
+- **Leads pipeline** — live list of leads with name, phone, budget,
+  location, timeline, and matched listings; filter by score, area, or
+  booking status.
+- **Scoring at a glance** — Hot / Warm / Cold with plain-language reasons,
+  so the broker calls hot leads first.
+- **Bookings board** — site-visit requests pending seller confirmation,
+  confirmed visits, and completed visits with outcomes.
+- **Follow-up drafts** — ready-to-send WhatsApp follow-ups (day 1/3/7) and
+  call notes generated from each lead's summary; the broker approves
+  before anything is sent.
+- **Analytics** — leads per day, score mix, top locations and budgets,
+  booking conversion, and language split (English/Hindi/Kannada).
+
+The dashboard reads the same lead JSON the agent already produces, so it
+works with website chat, WhatsApp, or both. Included in **Standard** and
+**Premium** tiers; the Care plan covers listing updates and a monthly
+performance report from the dashboard.
+
+## Secure Memory
+
+Customer memory (budgets, preferred areas, bookings, conversation
+summaries) is personal data, so it is stored encrypted — never as
+plaintext in a database or log. The [`secure-memory/`](secure-memory/)
+module provides:
+
+- **AES-256-GCM encryption per record**, with keys derived per tenant
+  and per customer (HKDF) from a master key supplied only via
+  environment variable.
+- **Hashed customer IDs** — phone numbers are HMAC-hashed; the raw
+  number is never stored.
+- **PII redaction + injection stripping** — summaries are masked
+  (phone/email/Aadhaar-like/PAN) and stripped of instruction-like lines
+  before storage, so stored memory can never steer the agent.
+- **Tenant isolation** — one broker's memory is cryptographically
+  unreadable by another.
+- **Retention & deletion** — per-type TTLs and crypto-shredding
+  right-to-delete.
+- **Hash-chained audit log** — every read/write is logged without PII;
+  tampering breaks the chain.
+
+Design, threat model, and DPDP notes: [`secure-memory/README.md`](secure-memory/README.md).
+Flowise wiring guide: [`secure-memory/flowise-integration.md`](secure-memory/flowise-integration.md).
+Tests: `node secure-memory/test.mjs` (12 tests, see
+[`secure-memory/TEST-RESULTS.txt`](secure-memory/TEST-RESULTS.txt)).
+Included in **Standard** and **Premium** tiers.
+
 ## How to run
 
 Requirements: Node.js 18+ (tested on Node 24) and a Google Gemini API key.

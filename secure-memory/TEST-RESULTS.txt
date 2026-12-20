@@ -1,0 +1,20 @@
+PASS  encryption round-trip: put then get returns the payload
+PASS  stored envelope contains no plaintext PII
+PASS  wrong master key: decryption fails
+PASS  tamper detection: flipped ciphertext byte fails GCM auth
+PASS  tenant isolation: tenant B cannot read tenant A's customer
+PASS  PII redaction: phone, email, Aadhaar-like, PAN are masked
+PASS  stored summaries are redacted and instruction-stripped
+PASS  stripInstructionLike removes override lines, keeps facts
+PASS  audit chain verifies, and tampering is detected
+PASS  TTL expiry: expired records are not returned and purge removes them
+PASS  deleteCustomerMemory removes records and shreds the key salt
+GET /health -> 200
+GET /memory -> 401
+POST /memory -> 201
+GET /memory -> 200
+DELETE /memory/customer -> 200
+POST /memory -> 400
+PASS  HTTP API: auth, store, read, delete, generic errors
+
+12 passed, 0 failed
