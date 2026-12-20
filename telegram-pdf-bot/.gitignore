@@ -1,0 +1,2 @@
+# Runtime state — contains Telegram user IDs + payment records. Never commit.
+entitlements.json

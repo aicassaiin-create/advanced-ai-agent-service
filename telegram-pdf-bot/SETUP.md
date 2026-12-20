@@ -45,12 +45,26 @@ Still in @BotFather, select your bot:
   ```
   start - Open PDF Kit
   tools - List all PDF tools
+  pro - ToolKit Pro plans (Stars)
+  status - Your Pro status
+  invite - Your referral link
   help - How PDF Kit works
   about - About PDF Kit
   ```
 - `/setmenubutton` → choose your bot → send the Mini App URL → button text:
   `Open PDF Kit`. This puts a permanent Mini App button next to the
-  message box.
+  message box. (Note: the menu button can't carry per-user Pro state — the
+  bot's own Open buttons do. Menu-button launches open in free mode.)
+
+### Payments note — Telegram Stars need no BotFather setup
+
+ToolKit Pro (`/pro`) uses **Telegram Stars** (`currency: "XTR"`, empty
+`provider_token`). There is **no provider token to obtain and no payments
+section to configure in BotFather** — Stars invoices work for any bot as
+soon as `bot.mjs` is running. Do NOT connect a fiat payment provider for
+these plans. Earned Stars are withdrawn later via Fragment (TON wallet);
+see README for the economics. Optional env vars: `BOT_USERNAME` (else
+fetched via `getMe`), `ENTITLEMENTS_PATH`, `REFERRAL_STARS_PERCENT`.
 
 ## 4. Run the bot
 
@@ -79,11 +93,21 @@ function. Long polling is fine to launch.
 - [ ] Theme follows your Telegram light/dark mode
 - [ ] Sending 25 quick messages triggers the friendly rate-limit reply
 - [ ] Bot works in a group chat via `/start@your_bot_username`
+- [ ] `/pro` shows both plans; buying (use a second account / small test)
+      completes and `/status` then shows Pro with an expiry date
+- [ ] After payment, the confirmation's Open button launches the Mini App
+      with Pro UI enabled (`startapp=pro-1-…`)
+- [ ] `/invite` link opened by another account records the referral
+      (`/status` count goes up)
+- [ ] `entitlements.json` appears next to `bot.mjs` on the host and is
+      NOT committed to git
 
 ## 6. Going further (optional)
 
-- **Payments:** add Telegram Stars invoices for tips/premium unlock —
-  follow Telegram's payments docs and verify current revenue-share terms.
+- **Payments hardening:** Pro gating in the static Mini App is UX-only
+  (URL param). Before gating anything valuable, add a small backend that
+  validates Telegram `initData` (HMAC) and checks `entitlements.json`
+  server-side. Verify current Stars terms in Telegram's docs.
 - **Analytics:** log anonymous tool-usage counts from `web_app_data`
   (tool name only — never file contents).
 - **Scale:** move to webhooks + a queue if traffic grows; the Mini App

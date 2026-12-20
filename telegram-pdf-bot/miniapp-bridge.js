@@ -77,6 +77,26 @@
     }
   }
 
+  // Pro entitlement (UX gating only) -------------------------------------------
+  // The bot appends ?startapp=pro-1-<proUntilEpochSec> (or pro-0) to its
+  // web_app buttons; Telegram t.me launches expose the same value as
+  // initDataUnsafe.start_param. The page uses it ONLY to show/hide Pro UI.
+  // It is NOT proof of payment — anyone can edit a URL. The entitlement in
+  // the bot's entitlements.json is the source of truth; real enforcement
+  // needs a backend validating Telegram initData (HMAC). See README.
+  function readProParam() {
+    let raw = "";
+    try { raw = new URLSearchParams(location.search).get("startapp") || ""; } catch (e) {}
+    if (!raw && inTelegram && tg.initDataUnsafe) raw = tg.initDataUnsafe.start_param || "";
+    const m = /^pro-1-(\d+)$/.exec(raw);
+    if (m) {
+      const untilMs = Number(m[1]) * 1000;
+      return { pro: untilMs > Date.now(), proUntil: untilMs };
+    }
+    return { pro: false, proUntil: null };
+  }
+  const entitlement = readProParam();
+
   // Public surface for the Mini App code ---------------------------------------
   window.PdfKitBridge = {
     inTelegram,
@@ -85,6 +105,7 @@
     setMainButtonLoading,
     haptic,
     reportResult,
+    entitlement, // { pro: bool, proUntil: ms|null } — UX gating only, see above
     user: inTelegram && tg.initDataUnsafe ? tg.initDataUnsafe.user || null : null,
     close() { if (inTelegram) tg.close(); },
   };

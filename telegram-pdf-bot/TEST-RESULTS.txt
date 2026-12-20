@@ -1,6 +1,6 @@
 PASS start: sends message
 PASS start: greets by name
-PASS start: web_app button URL from env
+PASS start: web_app button URL from env + free startapp
 PASS tools: lists 12 tools
 PASS webapp: parses payload
 PASS webapp: rejects garbage
@@ -10,5 +10,31 @@ PASS callback: sends tools
 PASS ratelimit: blocks after 20/min
 PASS ratelimit: other user unaffected
 PASS unknown: guides to /tools
+PASS invoice once: XTR + empty provider_token
+PASS invoice once: 150 Stars, payload pro_once
+PASS invoice once: no subscription_period
+PASS invoice monthly: 250 Stars + subscription_period 2592000
+PASS invoice: unknown plan rejected
+PASS pro: shows both plans
+PASS pro: buy callback sends Stars invoice
+PASS precheckout: approves valid payload
+PASS precheckout: rejects wrong amount
+PASS precheckout: rejects unknown payload
+PASS payment: subscription grants +30d
+PASS payment: renewal stacks on remaining time
+PASS payment: lifetime unlock
+PASS payment: unknown payload grants nothing
+PASS payment: expired entitlement is not Pro
+PASS payment update: confirms + persists
+PASS payment update: open button carries pro-1 startapp
+PASS status: reports Pro with expiry date
+PASS referral: records referrer on /start
+PASS referral: self-referral rejected
+PASS referral: first-touch wins
+PASS referral: link format
+PASS invite: sends personal link
+PASS startapp: free user is pro-0
+PASS startapp: pro user encodes expiry
+PASS startapp: expired user is pro-0
 
-12 passed, 0 failed
+38 passed, 0 failed
