@@ -1,0 +1,14 @@
+# Security
+
+## API keys are never stored in this repository
+
+- No API keys, tokens, or passwords exist in this repo, its flow JSON, or its git history. This was verified by code search on 20 Dec 2026.
+- The Gemini API key belongs only in Flowise's encrypted credential store (Flowise UI -> Credentials -> Google Generative AI). The exported flow in `demo/advanced-real-estate-agent-flow.json` ships with empty credential fields.
+- `.env` files and Flowise runtime data are git-ignored.
+
+## If you deploy this
+
+1. Create your own Gemini API key in Google AI Studio.
+2. Paste it only into the Flowise credential screen of your own instance — never into files, chat, or commits.
+3. Restrict the key in Google AI Studio (API restriction: Generative Language API) and rotate it if you ever suspect exposure.
+4. Run Flowise behind HTTPS with authentication enabled for production use.
