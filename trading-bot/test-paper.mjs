@@ -5,7 +5,8 @@
 import { readFileSync } from "node:fs";
 import {
   PAPER_CONFIG, PORTFOLIOS, HTF_PORTFOLIOS, STACK_F_NAME, STACK_F_MAX_CONCURRENT,
-  createState, ensureHtfPortfolios, ensureStackF, portfolioStart,
+  H1_NAME, H1_PORTFOLIO,
+  createState, ensureHtfPortfolios, ensureStackF, ensureHtfH1, portfolioStart,
   processNewCandles, stepTrade, candidateFeatures, depthTouchIdx, predictPaperProb,
   predictPaperProbV2, portfolioStats, statusReport, trainStackF, s5PassesFilters,
 } from "./engine/paper-forward.mjs";
@@ -528,6 +529,147 @@ check("F S1 taken trades pass meta tau", fPf.closedTrades.filter((t) => t.stream
   check("status F s5 filters surfaced", JSON.stringify(f.s5Filters) === JSON.stringify(stackFLong.s5Greedy.filters));
   check("status F per-stream stats present", f.perStream && f.perStream.S1 && f.perStream.S5);
   check("status stackF block present", rep.stackF?.s5Filters !== undefined && rep.stackFAdded === fState.stackFAddedIso);
+}
+
+// ---------- HTF-H1 (v12 H1: 40%@1R -> BE -> 3R runner) ----------
+// Unit: H exit accounting (40/60 split, 3R runner, BE next candle)
+{
+  const mkH = () => ({
+    side: 1, entry: 100, stop: 90, risk: 10, targetR: 3, partial: true,
+    partialFrac: 0.4, beTriggerR: 1, runnerR: 3,
+    partialTaken: false, partialR: 0, entryIdx: 0, timeStopEndIdx: 24, costR: 0.3 / 10,
+  });
+  const c = (o, h, l, cl) => ({ openTime: 0, open: o, high: h, low: l, close: cl, volume: 0 });
+  // +1R banks 40% (0.4R), stays open; 2R level does NOT close (runner is 3R)
+  let tr = mkH();
+  let r = stepTrade(tr, c(102, 111, 99, 110), 1);
+  check("H partial: +1R banks 40% (0.4R), stays open", !r.closed && r.partialFilled && tr.partialTaken && Math.abs(tr.partialR - 0.4) < 1e-9);
+  r = stepTrade(tr, c(115, 121, 112, 120), 2);
+  check("H partial: 2R level does not close (runner 3R)", !r.closed);
+  r = stepTrade(tr, c(125, 131, 122, 130), 3);
+  check("H partial: runner to 3R = 0.4 + 0.6*3 = +2.2R gross", r.closed && r.reason === "target" && Math.abs(r.rGross - 2.2) < 1e-9 && r.targetHit);
+  check("H partial: net R subtracts costR once", Math.abs((r.rGross - tr.costR) - 2.17) < 1e-9);
+  // BE stop after partial -> +0.4R gross
+  tr = mkH();
+  stepTrade(tr, c(102, 111, 99, 110), 1);
+  r = stepTrade(tr, c(105, 108, 99.5, 101), 2);
+  check("H partial: BE stop closes at +0.4R gross", r.closed && r.reason === "be-stop" && Math.abs(r.rGross - 0.4) < 1e-9);
+  // BE does not apply on the trigger candle itself (dip to entry same candle, no runner)
+  tr = mkH();
+  r = stepTrade(tr, c(102, 111, 99.5, 105), 1);
+  check("H partial: BE stop not active on trigger candle", !r.closed && tr.partialTaken);
+  // trigger + runner same candle -> +2.2R
+  tr = mkH();
+  r = stepTrade(tr, c(100, 131, 99, 128), 1);
+  check("H partial: trigger+runner same candle = +2.2R", r.closed && r.reason === "target" && Math.abs(r.rGross - 2.2) < 1e-9);
+  // stop before partial (SL-first) -> -1R; stop wins over trigger on double-touch
+  tr = mkH();
+  r = stepTrade(tr, c(100, 115, 85, 95), 1);
+  check("H partial: SL-first before partial = -1R", r.closed && r.reason === "stop" && r.rGross === -1);
+  // time exit after partial -> 0.4 + 0.6 * (close-entry)/risk
+  tr = mkH();
+  stepTrade(tr, c(102, 111, 99, 110), 1);
+  r = stepTrade(tr, c(106, 108, 102, 104), 24);
+  check("H partial: time exit blends 40% banked + 60% mark", r.closed && r.reason === "time" && Math.abs(r.rGross - (0.4 + 0.6 * 0.4)) < 1e-9);
+  // time exit before partial -> full mark
+  tr = mkH();
+  r = stepTrade(tr, c(101, 103, 99, 102), 24);
+  check("H partial: time exit pre-partial = full mark", r.closed && r.reason === "time" && Math.abs(r.rGross - 0.2) < 1e-9);
+  // short side mirror: runner 3R below
+  tr = { ...mkH(), side: -1, stop: 110 };
+  stepTrade(tr, c(98, 101, 89, 90), 1);
+  r = stepTrade(tr, c(75, 78, 69, 70), 2);
+  check("H partial short: runner to 3R = +2.2R", r.closed && r.reason === "target" && Math.abs(r.rGross - 2.2) < 1e-9);
+  // defaults unchanged: legacy partial trade (no geometry fields) still 50/2R
+  tr = { side: 1, entry: 100, stop: 90, risk: 10, targetR: 2, partial: true, partialTaken: false, partialR: 0, entryIdx: 0, timeStopEndIdx: 24, costR: 0.03 };
+  stepTrade(tr, c(102, 111, 99, 110), 1);
+  r = stepTrade(tr, c(115, 121, 112, 120), 2);
+  check("legacy partial defaults unchanged (+1.5R)", r.closed && Math.abs(r.rGross - 1.5) < 1e-9 && tr.partialR === 0.5);
+  check("H config: 40/3R/mP/htfStack", H1_PORTFOLIO.partialFrac === 0.4 && H1_PORTFOLIO.runnerR === 3 && H1_PORTFOLIO.targetR === 3 && H1_PORTFOLIO.metaLabel === "mP" && H1_PORTFOLIO.htfStack === true && H1_PORTFOLIO.entry === "edge");
+}
+// H historical run (long window): selection invariants + accounting
+const hState = createState(fLongStart, modelObj.version);
+ensureHtfPortfolios(hState, fLongStart);
+ensureStackF(hState, fLongStart);
+check("ensureHtfH1 adds H once", ensureHtfH1(hState, fLongStart) === true && ensureHtfH1(hState, fLongStart + 999 * H) === false && portfolioStart(hState, H1_NAME) === fLongStart);
+const hrr = processNewCandles(hState, GC, modelObj, modelV2, stackFLong);
+const hRows = hrr.rows.filter((r) => r.setup_type === "MSS+disp FVG [HTF-H1]");
+const hPf = hState.portfolios[H1_NAME];
+const hStats = portfolioStats(hPf);
+console.log(`  [info] HTF-H1 long: trades=${hStats.trades} winRate=${hStats.winRate} PF=${hStats.profitFactor} expR=${hStats.expectancyR} equity=${hStats.equity} open=${!!hPf.openTrade}`);
+check("H historical run produced signals", hRows.length > 0);
+check("H produced closed trades", hPf.closedTrades.length > 0);
+check("H accounting rNet=rGross-costR", hPf.closedTrades.every((t) => Math.abs(t.rNet - (t.rGross - t.costR)) < 0.001));
+check("H equity consistent", Math.abs(hPf.equity - hPf.closedTrades[hPf.closedTrades.length - 1].equityAfter) < 0.01);
+check("H trades entered after H start", hPf.closedTrades.every((t) => Date.parse(t.entryTime) + H > fLongStart));
+check("H target exits gross +2.2R", hPf.closedTrades.filter((t) => t.reason === "target").every((t) => Math.abs(t.rGross - 2.2) < 0.001 && t.partialTaken && t.targetHit));
+check("H be-stop exits gross +0.4R", hPf.closedTrades.filter((t) => t.reason === "be-stop").every((t) => Math.abs(t.rGross - 0.4) < 0.001));
+check("H stop exits gross -1R", hPf.closedTrades.filter((t) => t.reason === "stop").every((t) => Math.abs(t.rGross + 1) < 0.001));
+check("H partial exits gross in {0.4,2.2} or time-blend", hPf.closedTrades.filter((t) => t.partialTaken).every((t) => t.reason === "time" || Math.abs(t.rGross - 0.4) < 0.001 || Math.abs(t.rGross - 2.2) < 0.001));
+check("H taken trades metaProb >= mP tau", hPf.closedTrades.every((t) => t.metaProb >= modelV2.models.mP.tau - 1e-9));
+check("H target_R=3 on entry rows", hRows.filter((r) => r.decision === "taken" && r.entry_simulated_or_actual !== "").every((r) => Number(r.target_R) === 3));
+{
+  // Selection invariants from rows + live candidates (mirror HTF checks)
+  const live = buildLiveCandidatesV8(GC, { asset: "GC", tf: "1h" });
+  const liveByForm = new Map(live.map((l) => [`${GC[l.formIdx].openTime}-${l.side === 1 ? "long" : "short"}`, l]));
+  const liveFor = (tradeId) => liveByForm.get(tradeId.replace(/^PAPER-HTF-H1-/, ""));
+  let selOk = true, htfSkipOk = true, metaSkipOk = true;
+  for (const r of hRows) {
+    const lc = liveFor(r.trade_id);
+    if (!lc || !lc.feat) continue;
+    const isEntry = r.decision === "taken" && r.entry_simulated_or_actual !== "";
+    if (isEntry && !htfStackPass(lc.feat)) selOk = false;
+    if (r.skip_reason.startsWith("htf-stack") && htfStackPass(lc.feat)) htfSkipOk = false;
+    if (r.skip_reason.startsWith("metaMoney<tau") && !(Number(r.meta_prob) < Number(r.tau_threshold))) metaSkipOk = false;
+  }
+  check("H entries all pass htfStack", selOk);
+  check("H htf-stack skips really fail the stack", htfSkipOk);
+  check("H metaMoney skips really below tau", metaSkipOk);
+  // H selection == D selection on shared signals (same stack+tau; busy may differ)
+  const dTaken = new Set(hrr.rows.filter((r) => r.setup_type === "MSS+disp FVG [HTF-PARTIAL]" && r.decision === "taken" && r.entry_simulated_or_actual !== "").map((r) => r.signal_time_utc + r.direction));
+  const hTaken = new Set(hRows.filter((r) => r.decision === "taken" && r.entry_simulated_or_actual !== "").map((r) => r.signal_time_utc + r.direction));
+  check("H/D taken signals overlap (shared S1 selection)", [...hTaken].some((k) => dTaken.has(k)) || hTaken.size === 0);
+}
+// H idempotency
+{
+  const snap = JSON.stringify(hState);
+  const hr3 = processNewCandles(hState, GC, modelObj, modelV2, stackFLong);
+  check("H idempotent re-run", hr3.summary.processedCandles === 0 && hr3.rows.length === 0 && JSON.stringify(hState) === snap);
+}
+// A-F regression with H present (same starts as F long run)
+{
+  const afRows = hrr.rows.filter((r) => r.setup_type !== "MSS+disp FVG [HTF-H1]");
+  check("A-F rows identical with H present", JSON.stringify(afRows) === JSON.stringify(fr.rows));
+  for (const name of [...Object.keys(PORTFOLIOS), ...Object.keys(HTF_PORTFOLIOS), STACK_F_NAME]) {
+    check(`A-F regression ${name}: closed trades identical with H`, JSON.stringify(hState.portfolios[name].closedTrades) === JSON.stringify(fState.portfolios[name].closedTrades));
+    check(`A-F regression ${name}: equity identical with H`, hState.portfolios[name].equity === fState.portfolios[name].equity);
+  }
+  const afSeen = (s) => Object.fromEntries(Object.entries(s.seen).filter(([k]) => !k.startsWith(`${H1_NAME}:`)));
+  check("A-F seen decisions identical with H", JSON.stringify(afSeen(hState)) === JSON.stringify(afSeen(fState)));
+}
+// H no-backfill: late H start gates H only
+{
+  const lateTs = GC[9000].openTime + H;
+  const st = createState(startTs, modelObj.version);
+  ensureHtfPortfolios(st, startTs);
+  ensureStackF(st, startTs);
+  ensureHtfH1(st, lateTs);
+  check("ensureHtfH1 idempotent (late)", ensureHtfH1(st, lateTs + 999 * H) === false && portfolioStart(st, H1_NAME) === lateTs);
+  const rr = processNewCandles(st, GC, modelObj, modelV2, stackF);
+  const lateHRows = rr.rows.filter((r) => r.setup_type === "MSS+disp FVG [HTF-H1]");
+  check("H no-backfill: no H row at/before H start", lateHRows.every((r) => Date.parse(r.signal_time_utc) + H > lateTs));
+  check("H no-backfill: H trades entered after H start", st.portfolios[H1_NAME].closedTrades.every((t) => Date.parse(t.entryTime) + H > lateTs));
+  check("H late start: A-F unaffected", JSON.stringify(st.portfolios["HTF-PARTIAL"].closedTrades) === JSON.stringify(htfState.portfolios["HTF-PARTIAL"].closedTrades) && JSON.stringify(st.portfolios[STACK_F_NAME].closedTrades) === JSON.stringify((() => { const s2 = createState(startTs, modelObj.version); ensureHtfPortfolios(s2, startTs); ensureStackF(s2, startTs); processNewCandles(s2, GC, modelObj, modelV2, stackF); return s2.portfolios[STACK_F_NAME].closedTrades; })()));
+}
+// status: 7 portfolios + H gate2/frequency/geometry
+{
+  const rep = statusReport(hState, GC, modelV2, stackFLong);
+  check("status shows 7 portfolios", Object.keys(rep.portfolios).length === 7);
+  const h = rep.portfolios[H1_NAME];
+  check("status H gate2 + backtest ref", h.gate2 && h.gate2.backtestRef?.pf === 3.43 && h.gate2.tradesNeeded === 30 && h.gate2.pfCriterion === ">1.2");
+  check("status H frequency caveat present", typeof h.frequencyNote === "string" && h.frequencyNote.includes("5.7 trades/year"));
+  check("status H exit geometry surfaced", typeof h.exitGeometry === "string" && h.exitGeometry.includes("40%"));
+  check("status hAdded surfaced", rep.hAdded === hState.hAddedIso);
 }
 
 console.log(`\ntest-paper: ${pass} pass, ${fail} fail`);

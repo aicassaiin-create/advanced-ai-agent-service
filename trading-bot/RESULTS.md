@@ -152,6 +152,18 @@ expectation ~12 trades/year, so Gate 2's 30-trade minimum takes
 ~2.5 years on GC alone — F is a quality portfolio, not a frequency
 solution. A–E state/log untouched by the wiring (hash-verified).
 
+**HTF-H1 added 2026-12-20T05:47:34Z** (v12 H1 improved geometry):
+S1 selection (htfStack + metaMoney mP @tau, model v2, edge entry)
+with exits 40% @+1R -> breakeven -> 60% runner to +3R, time stop
+24, win = net R > 0. Backtest reference: v12 spot 76.5% money-win,
+34 trades, PF 3.43, +0.598R, DD 2.0% (semi-clean geometry;
+selection-clean track 71.1%/PF 2.87; 80% not hit selection-clean).
+Frequency expectation ~5.7 trades/year on spot (GC similar order),
+so Gate 2's 30-trade minimum takes ~5+ years — H is a quality
+portfolio. A–F state/log untouched by the wiring (hash-verified);
+the generalized partial-exit stepper defaults reproduce A–F
+50%@1R→BE→2R accounting exactly (regression-tested).
+
 ## v7 benchmark (SCALPING: MSS/displacement FVG on gold 5m/15m vs costs) — see BENCHMARK-V7-SCALP.md
 
 Siddarth asked for scalping (2026-12-20). v7 tests the proven

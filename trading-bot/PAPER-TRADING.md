@@ -41,15 +41,18 @@ outcome is known.
 candle closes after the recorded start timestamp. Historical candles
 are context for features only.
 
-## The five portfolios
+## The seven portfolios
 
 Each starts at **$10,000 paper equity, 1% risk per trade**
 (compounding), one open trade at a time (lab busy rule: a signal
-arriving while a trade is open is skipped and logged as `busy`).
+arriving while a trade is open is skipped and logged as `busy`;
+STACK-F runs two streams under its own concurrency rule below).
 Portfolios A–C started 2026-12-20T04:27:26Z; D–E (the v8 htfStack
-family) were added 2026-12-20T05:03:28Z with their own $10,000 and
-their own forward start — A–C state, equity and log history were
-not disturbed (additive migration, verified by hash).
+family) were added 2026-12-20T05:03:28Z, F (v10 R6 stack) at
+2026-12-20T05:39:59Z and H (v12 H1 geometry) at
+2026-12-20T05:47:34Z, each with its own $10,000 and forward start —
+earlier portfolios' state, equity and log history were not
+disturbed by any addition (additive migrations, verified by hash).
 
 | Portfolio | Entry | Exit | Filter | Backtest reference |
 | --- | --- | --- | --- | --- |
@@ -58,6 +61,8 @@ not disturbed (additive migration, verified by hash).
 | **PURE-2R** | FVG edge (<= 20 candles) | 2R target, zone stop +0.1 ATR, time stop 24 | pooled meta p >= tau (model v1) | v6: 40.9% target-hit, 22 trades, PF 1.17 |
 | **HTF-PARTIAL** | FVG edge (<= 20 candles) | 50% at +1R, stop -> breakeven, runner to 2R, time stop 24 | htfStack + metaMoney (mP) p >= tau (model v2) | v8 spot: 76.7% money-win, 30 trades, PF 2.95, +0.477R (semi-clean) |
 | **HTF-1R** | FVG edge (<= 20 candles) | 1R target, zone stop +0.1 ATR, time stop 24 | htfStack + metaMoney (m1R) p >= tau (model v2) | v8 spot: 67.7% win, 31 trades, PF 2.43, +0.385R (semi-clean) |
+| **STACK-F** | FVG edge (<= 20 candles), streams S1+S5 | S1 partial (as HTF-PARTIAL); S5 pure 2R | S1: htfStack + metaMoney (mP); S5: greedy filters {htfCombo} | v10 spot R6: 48.6% win, 142 trades, PF 1.40, +0.207R (semi-clean subset) |
+| **HTF-H1** | FVG edge (<= 20 candles) | 40% at +1R, stop -> breakeven, runner (60%) to 3R, time stop 24 | htfStack + metaMoney (mP) p >= tau (model v2) | v12 spot H1: 76.5% money-win, 34 trades, PF 3.43, +0.598R (semi-clean geometry) |
 
 **htfStack** (v8): 4h EMA50-slope aligned with the trade side AND
 4h BOS trend aligned AND ATR percentile (trailing 500) >= 0.5,
@@ -183,17 +188,29 @@ Gate 2 pass conditions are the same pre-stated ones below (win
 within CI, PF > 1.2, DD within 1.5x of 11.1%, >= 90% compliance)
 with the 30-trade minimum understood to take ~2.5 years on GC.
 
-### Portfolio H — S1 improved geometry (SPEC ONLY, not wired)
+### Portfolio H — S1 improved geometry (WIRED, live since 2026-12-20T05:47:34Z)
 
 v12 ([BENCHMARK-V12.md](BENCHMARK-V12.md)) pushed the S1 config
 (htfStack+metaMoney partial, 76.7%/30tr/PF 2.95) toward 80%.
 **80% was not hit selection-clean** (validation-selected track:
 71.1%/38tr/PF 2.87; all 7 S1 losers are full stops that never
 reached +0.8R, so no exit tweak flips them). The best improved
-config, **H1**, materially improves PF/expectancy at >= 30 trades
-and is specified here for forward paper confirmation. **H is not
-wired** — wiring is the parent's decision; this section is the
-complete spec.
+config, **H1**, materially improves PF/expectancy at >= 30 trades.
+H was wired into the live paper engine on 2026-12-20 (start
+2026-12-20T05:47:34Z, 11:17 IST) as **HTF-H1**: $10,000, trades
+only from signals whose touch candle closes after the H start;
+A–F state, equity and log history were not disturbed (additive
+migration, hash-verified: A–F portfolio sections, seen decisions,
+equity curve and log file byte-identical across the wiring runs;
+second run idempotent). The engine's partial-exit stepper was
+generalized to (partialFrac, beTriggerR, runnerR) with defaults
+(0.5, 1, targetR) reproducing the A–F 50%@1R→BE→2R accounting
+exactly (regression-tested byte-identical); H uses (0.4, 1, 3)
+per the v12 `partialGeneral` semantics (SL-first, BE effective
+the candle after the trigger, runner may fill on the trigger
+candle). `status` reports H with Gate-2 progress, the frequency
+caveat and its exit geometry; log rows carry setup_type
+`MSS+disp FVG [HTF-H1]`, target_R 3.
 
 **Exact rules (H1):**
 

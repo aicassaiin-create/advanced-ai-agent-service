@@ -52,6 +52,18 @@
 //                timestamp; A-E untouched (additive migration,
 //                hash-verified).
 //
+// Added 2026-12-20 (v12 H1 improved geometry, BENCHMARK-V12.md;
+// spec in PAPER-TRADING.md):
+//
+//   HTF-H1       S1 selection (htfStack + metaMoney mP @tau model
+//                v2, edge entry) with H1 exits: bank 40% at +1R,
+//                stop to breakeven, runner (60%) to +3R, time stop
+//                24; win = net R > 0. v12 spot: 76.5% money-win,
+//                34 trades, PF 3.43, +0.598R (semi-clean geometry;
+//                forward paper is the confirmation test). H starts
+//                at its wiring timestamp; A-F untouched (additive
+//                migration, hash-verified).
+//
 // Each portfolio: $10,000 paper equity, 1% risk/trade (compounding),
 // one open trade at a time (lab fvgPortfolio busy semantics). Costs:
 // round-trip spread equivalent of 0.30 USD/oz, converted to R at entry
@@ -127,7 +139,15 @@ export const HTF_PORTFOLIOS = {
   "HTF-PARTIAL": { entry: "edge", targetR: 2, metaFilter: true, partial: true, model: "v2", metaLabel: "mP", htfStack: true },
   "HTF-1R": { entry: "edge", targetR: 1, metaFilter: true, partial: false, model: "v2", metaLabel: "m1R", htfStack: true },
 };
-export const ALL_PORTFOLIOS = { ...PORTFOLIOS, ...HTF_PORTFOLIOS };
+// Portfolio H (v12 H1): S1 selection with improved exit geometry —
+// bank 40% at +1R, stop to breakeven, runner (60%) to +3R (v12
+// partialGeneral semantics: SL-first, BE effective the candle after
+// the trigger, runner may fill on the trigger candle).
+export const H1_NAME = "HTF-H1";
+export const H1_PORTFOLIO = { entry: "edge", targetR: 3, metaFilter: true, partial: true, partialFrac: 0.4, beTriggerR: 1, runnerR: 3, model: "v2", metaLabel: "mP", htfStack: true };
+export const ALL_PORTFOLIOS = { ...PORTFOLIOS, ...HTF_PORTFOLIOS, [H1_NAME]: H1_PORTFOLIO };
+// Portfolios decided through the v8 live-candidate HTF path.
+export const HTF_DECISION_NAMES = [...Object.keys(HTF_PORTFOLIOS), H1_NAME];
 
 // Portfolio F (v10 R6 {S1,S5}): one account, two streams. S1 reuses
 // the HTF-PARTIAL selection/exits (model v2 mP); S5 is the greedy
@@ -151,6 +171,7 @@ export const BACKTEST_REFS = {
   "HTF-PARTIAL": { winRate: 0.767, pf: 2.95, trades: 30, source: "v8 spot htfStack+metaMoney (semi-clean)" },
   "HTF-1R": { winRate: 0.677, pf: 2.43, trades: 31, source: "v8 spot htfStack+metaMoney (semi-clean)" },
   "STACK-F": { winRate: 0.486, pf: 1.40, trades: 142, source: "v10 spot R6 {S1,S5} fixed stack (semi-clean subset; selection-clean PF 1.23)" },
+  "HTF-H1": { winRate: 0.765, pf: 3.43, trades: 34, source: "v12 spot H1 40%@1R->BE->3R runner (semi-clean geometry; selection-clean track 71.1%/PF 2.87)" },
 };
 
 export const CSV_COLUMNS = [
@@ -592,6 +613,29 @@ export function ensureStackF(state, nowTs) {
   return true;
 }
 
+// Additive migration: add HTF-H1 (v12 H1 improved geometry) without
+// touching A-F portfolio sections, the equity curve history or seen
+// decisions. H uses the standard single-position shape and the v8
+// HTF decision path (htfStack + metaMoney mP, model v2). Idempotent;
+// returns true when H was added.
+export function ensureHtfH1(state, nowTs) {
+  if (!state.portfolioStarts) {
+    state.portfolioStarts = Object.fromEntries(Object.keys(state.portfolios).map((k) => [k, state.startTs]));
+  }
+  if (state.portfolios[H1_NAME]) return false;
+  state.portfolios[H1_NAME] = {
+    equity: PAPER_CONFIG.startEquity,
+    openTrade: null,
+    pendingEntry: null,
+    closedTrades: [],
+  };
+  state.portfolioStarts[H1_NAME] = nowTs;
+  state.hAddedTs = nowTs;
+  state.hAddedIso = isoUtc(nowTs);
+  state.hVersion = 1;
+  return true;
+}
+
 // ---------- trade stepping (one candle; mirrors bracketTrade/partialBeTrade) ----------
 // trade: {side, entry, stop, risk, targetR, partial, partialTaken, partialR,
 //         entryIdx, timeStopEndIdx, costR, ...}
@@ -614,27 +658,39 @@ export function stepTrade(trade, candle, idx) {
     return { closed: false };
   }
 
-  // PARTIAL-12: 50% at +1R, stop -> breakeven, runner to +2R.
+  // Partial exits (v12 partialGeneral semantics): bank partialFrac
+  // at +beTriggerR, stop -> breakeven (effective next candle),
+  // runner (1 - partialFrac) to +runnerR. Defaults reproduce the
+  // lab 50%@1R -> BE -> 2R structure exactly (PARTIAL-12,
+  // HTF-PARTIAL, STACK-F S1); HTF-H1 uses 40%@1R -> BE -> 3R.
+  const frac = trade.partialFrac ?? 0.5;
+  const beTrig = trade.beTriggerR ?? 1;
+  const runnerR = trade.runnerR ?? trade.targetR;
+  const trigPrice = entry + side * beTrig * risk;
+  const runnerPrice = entry + side * runnerR * risk;
+  const bankedR = frac * beTrig;
+  const runnerHitR = bankedR + (1 - frac) * runnerR;
+  const closeR = (side * (candle.close - entry)) / risk;
   if (!trade.partialTaken) {
     if (hitStop) return { closed: true, rGross: -1, exitPrice: stop, reason: "stop", targetHit: false };
-    const hitOne = side === 1 ? candle.high >= oneR : candle.low <= oneR;
-    if (hitOne) {
+    const hitTrig = side === 1 ? candle.high >= trigPrice : candle.low <= trigPrice;
+    if (hitTrig) {
       trade.partialTaken = true;
-      trade.partialR = 0.5;
+      trade.partialR = bankedR;
       trade.partialIdx = idx;
-      const hitTwo = side === 1 ? candle.high >= twoR : candle.low <= twoR;
-      if (hitTwo) return { closed: true, rGross: 1.5, exitPrice: twoR, reason: "target", targetHit: true, partialFilled: true };
-      if (timeOut) return { closed: true, rGross: 0.5 + 0.5 * ((side * (candle.close - entry)) / risk), exitPrice: candle.close, reason: "time", targetHit: false, partialFilled: true };
+      const hitRunner = side === 1 ? candle.high >= runnerPrice : candle.low <= runnerPrice;
+      if (hitRunner) return { closed: true, rGross: runnerHitR, exitPrice: runnerPrice, reason: "target", targetHit: true, partialFilled: true };
+      if (timeOut) return { closed: true, rGross: bankedR + (1 - frac) * closeR, exitPrice: candle.close, reason: "time", targetHit: false, partialFilled: true };
       return { closed: false, partialFilled: true };
     }
-    if (timeOut) return { closed: true, rGross: (side * (candle.close - entry)) / risk, exitPrice: candle.close, reason: "time", targetHit: false };
+    if (timeOut) return { closed: true, rGross: closeR, exitPrice: candle.close, reason: "time", targetHit: false };
     return { closed: false };
   }
   const hitBe = side === 1 ? candle.low <= entry : candle.high >= entry;
-  if (hitBe) return { closed: true, rGross: 0.5, exitPrice: entry, reason: "be-stop", targetHit: false };
-  const hitTwo = side === 1 ? candle.high >= twoR : candle.low <= twoR;
-  if (hitTwo) return { closed: true, rGross: 1.5, exitPrice: twoR, reason: "target", targetHit: true };
-  if (timeOut) return { closed: true, rGross: 0.5 + 0.5 * ((side * (candle.close - entry)) / risk), exitPrice: candle.close, reason: "time", targetHit: false };
+  if (hitBe) return { closed: true, rGross: bankedR, exitPrice: entry, reason: "be-stop", targetHit: false };
+  const hitRunner = side === 1 ? candle.high >= runnerPrice : candle.low <= runnerPrice;
+  if (hitRunner) return { closed: true, rGross: runnerHitR, exitPrice: runnerPrice, reason: "target", targetHit: true };
+  if (timeOut) return { closed: true, rGross: bankedR + (1 - frac) * closeR, exitPrice: candle.close, reason: "time", targetHit: false };
   return { closed: false };
 }
 
@@ -728,7 +784,7 @@ export function rowToCsv(row) {
 export function processNewCandles(state, candles, modelObj, modelV2Obj = null, stackFObj = null) {
   const rows = [];
   const summary = { processedCandles: 0, newSignals: 0, entries: 0, exits: 0, skips: {} };
-  const htfNames = Object.keys(HTF_PORTFOLIOS).filter((n) => state.portfolios[n]);
+  const htfNames = HTF_DECISION_NAMES.filter((n) => state.portfolios[n]);
   if (htfNames.length && !modelV2Obj) summary.modelV2Missing = true;
   const fPf = state.portfolios[STACK_F_NAME] || null;
   const fActive = !!fPf && !!stackFObj && !!modelV2Obj;
@@ -805,7 +861,7 @@ export function processNewCandles(state, candles, modelObj, modelV2Obj = null, s
       exit_reason: res.reason,
       result_R: round(rNet),
       result_usd: round(resultUsd, 2),
-      notes: `EXIT rGross=${round(res.rGross)} costR=${round(tr.costR)} (spread $${PAPER_CONFIG.spreadUsd}/stopDist)${tr.partialTaken ? " partial 50%@1R taken" : ""}`,
+      notes: `EXIT rGross=${round(res.rGross)} costR=${round(tr.costR)} (spread $${PAPER_CONFIG.spreadUsd}/stopDist)${tr.partialTaken ? ` partial ${Math.round((tr.partialFrac ?? 0.5) * 100)}%@${tr.beTriggerR ?? 1}R taken` : ""}`,
     });
   };
 
@@ -893,6 +949,9 @@ export function processNewCandles(state, candles, modelObj, modelV2Obj = null, s
         tradeId: pend.tradeId, candId: pend.candId, side: pend.side,
         entry, stop: pend.stop, risk, costR, riskUsd,
         targetR: pend.targetR, partial: ALL_PORTFOLIOS[pName].partial,
+        partialFrac: ALL_PORTFOLIOS[pName].partialFrac ?? 0.5,
+        beTriggerR: ALL_PORTFOLIOS[pName].beTriggerR ?? 1,
+        runnerR: ALL_PORTFOLIOS[pName].runnerR ?? pend.targetR,
         partialTaken: false, partialR: 0, partialIdx: null,
         entryIdx: i, timeStopEndIdx: i + PAPER_CONFIG.timeStop,
         metaProb: pend.metaProb, logBase,
@@ -1238,6 +1297,10 @@ export function statusReport(state, candles, modelV2Obj = null, stackFObj = null
       s.frequencyNote = "v10 GC expectation ~12 trades/year (spot 23.8/yr); the 30-trade Gate-2 minimum takes ~2.5 years on GC alone — F is a quality portfolio, not a frequency solution (150-200/yr infeasible at 1h with these families)";
       if (stackFObj) s.s5Filters = stackFObj.s5Greedy.filters;
     }
+    if (name === H1_NAME) {
+      s.frequencyNote = "v12 spot expectation ~5.7 trades/year (GC similar order); the 30-trade Gate-2 minimum takes ~5+ years — H is a quality portfolio, not a frequency solution";
+      s.exitGeometry = "40% @+1R -> breakeven -> 60% runner to +3R, time stop 24 (v12 H1)";
+    }
     portfolios[name] = s;
   }
   const out = {
@@ -1250,6 +1313,7 @@ export function statusReport(state, candles, modelV2Obj = null, stackFObj = null
   };
   if (state.htfAddedIso) out.htfAdded = state.htfAddedIso;
   if (state.stackFAddedIso) out.stackFAdded = state.stackFAddedIso;
+  if (state.hAddedIso) out.hAdded = state.hAddedIso;
   if (stackFObj) {
     out.stackF = {
       version: stackFObj.version, trainedAt: stackFObj.trainedAt,
@@ -1382,6 +1446,7 @@ async function cmdRun() {
   const stackFAddedNow = ensureStackF(state, now);
   const stackFObj = ensureStackFModel(state.stackFAddedTs ?? now, merged);
   state.stackFVersion = stackFObj.version;
+  const hAddedNow = ensureHtfH1(state, now);
 
   const { rows, summary } = processNewCandles(state, merged, modelObj, modelV2Obj, stackFObj);
   appendRows(rows);
@@ -1396,6 +1461,8 @@ async function cmdRun() {
     stackFAddedNow,
     stackFStart: state.stackFAddedIso || null,
     stackFS5Filters: stackFObj.s5Greedy.filters,
+    hAddedNow,
+    hStart: state.hAddedIso || null,
     fetch: { newCandles, totalCandles: merged.length, lastCandle: isoUtc(merged[merged.length - 1].openTime), error: fetchError },
     processedCandles: summary.processedCandles,
     newSignals: summary.newSignals,
