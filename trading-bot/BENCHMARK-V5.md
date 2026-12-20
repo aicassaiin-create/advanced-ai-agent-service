@@ -34,6 +34,8 @@ Generated: 2026-12-20T04:46:33.472Z
 | XAUT 15m | 15m FVG (training only) | **missing** | — | — | — |
 
 Training additions built: long-gold: 260 additions from XAUUSD-1h-long.json (260 built); 15m: PAXGUSDT-15m.json 1027 events, XAUUSD-15m-long.json 1087 events, GC-15m.json 7 events; PAXG/XAUT 1h: 463 events (194 PAXG + 269 XAUT).
+
+Repo note: data files larger than ~4 MB (XAUUSD-1h-long.json 5.8 MB, PAXGUSDT-1h.json 5.2 MB, PAXG-USD-15m.json 5.6 MB, PAXGUSDT-15m.json 21 MB, XAUUSD-15m-long.json 24 MB) exceed the GitHub push tool's request limit (HTTP 413) and are not stored in the repo; XAUT-USDT-1h.json (3.7 MB) is. Reproduce all of them with `node data/fetch-v5.mjs` (public sources, no keys; Dukascopy via plain HTTP — HTTPS returns empty replies from this VM). File hashes are recorded in model/benchmark-v5-results.json.
 Long-gold instrument is a non-GC gold series (XAUUSD): all its FVG events are training-only additions; its test-window events are scored only in the spot-transfer arena row, never in the GC arena.
 
 Train-eligible counts per family per fold (primary variant (v) ALL; purge labelEndTime <= testStart asserted):
