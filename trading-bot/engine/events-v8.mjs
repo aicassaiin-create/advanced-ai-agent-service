@@ -204,9 +204,15 @@ function htfEmaSlopeSeries(candles, candleMs) {
 
 const RELEASES = buildReleaseCalendar(2019, 2026);
 
+// htfStack filter (v8): 4h EMA50-slope aligned AND 4h BOS aligned AND
+// ATR percentile (trailing 500) >= 0.5. Components predeclared from v6;
+// the stack config itself is semi-clean (see BENCHMARK-V8.md disclosure).
+export function htfStackPass(feat) {
+  return !!feat && feat.htfAligned === 1 && feat.htfBosAligned === 1 && feat.atrPctile >= 0.5;
+}
+
 // ---------- candidate builder ----------
-export function buildSpotCandidates(candles, { asset = "XAU", tf = "1h", maxAge = null, maxGapMs = null } = {}) {
-  const n = candles.length;
+function v8Bundle(candles, { tf = "1h", maxAge = null, maxGapMs = null } = {}) {
   const is15 = tf === "15m";
   const age = maxAge ?? (is15 ? 80 : 20);
   const gap = maxGapMs ?? (is15 ? 30 * 60000 : 2 * 3600000);
@@ -223,18 +229,16 @@ export function buildSpotCandidates(candles, { asset = "XAU", tf = "1h", maxAge 
   const htfEmaSlope = htfEmaSlopeSeries(candles, candleMs).slope;
   const closes = candles.map((c) => c.close);
   const ema21 = ema(closes, 21), ema55 = ema(closes, 55);
+  return { is15, age, gap, candleMs, fctx, ictCtx, atrArr, htfFactor, htfMs, htfCandles, htfCtx, dailySlope, htfEmaSlope, ema21, ema55 };
+}
 
-  const candidates = [];
-  const acc = { mssDispFvgs: 0, candidates: 0, noEdgeTouch: 0, incompleteWindow: 0, droppedFeatures: 0 };
-
-  for (const f of fctx.fvgs) {
-    if (!(f.mssLinked && f.displacement)) continue;
-    if (f.sizeAtr < 0.1) continue;
-    acc.mssDispFvgs++;
-    const edgeTouch = entryTouchIdx(candles, f, "edge", age);
-    if (edgeTouch === null) { acc.noEdgeTouch++; continue; }
-    if (f.idx + age + 1 + V8_TIME_STOP >= n) { acc.incompleteWindow++; continue; }
-
+// Causal v8 feature vector + named features for one FVG at its edge
+// touch. Shared by buildSpotCandidates (training/backtest, requires a
+// complete outcome window) and buildLiveCandidatesV8 (forward paper,
+// touch may be near the series end). Returns null when features drop.
+function v8FeaturesAt(candles, B, f, edgeTouch, asset) {
+  const { age, candleMs, ictCtx, atrArr, htfCandles, htfCtx, htfMs, dailySlope, htfEmaSlope, ema21, ema55, is15 } = B;
+  {
     const side = f.side;
     const aTouch = atrArr[edgeTouch] || f.atr;
     const stopEdge = side === 1 ? f.lo - 0.1 * aTouch : f.hi + 0.1 * aTouch;
@@ -304,7 +308,31 @@ export function buildSpotCandidates(candles, { asset = "XAU", tf = "1h", maxAge 
       poolSession, poolEqual,
       is15 ? 1 : 0, asset === "GC" ? 1 : 0,
     ];
-    if (!x.every(Number.isFinite) || x.length !== FEATURE_NAMES_V8.length) { acc.droppedFeatures++; continue; }
+    if (!x.every(Number.isFinite) || x.length !== FEATURE_NAMES_V8.length) return null;
+    return { feat, x, stopEdge, atrTouch: aTouch };
+  }
+}
+
+export function buildSpotCandidates(candles, { asset = "XAU", tf = "1h", maxAge = null, maxGapMs = null } = {}) {
+  const n = candles.length;
+  const B = v8Bundle(candles, { tf, maxAge, maxGapMs });
+  const { age, candleMs, fctx, atrArr } = B;
+
+  const candidates = [];
+  const acc = { mssDispFvgs: 0, candidates: 0, noEdgeTouch: 0, incompleteWindow: 0, droppedFeatures: 0 };
+
+  for (const f of fctx.fvgs) {
+    if (!(f.mssLinked && f.displacement)) continue;
+    if (f.sizeAtr < 0.1) continue;
+    acc.mssDispFvgs++;
+    const edgeTouch = entryTouchIdx(candles, f, "edge", age);
+    if (edgeTouch === null) { acc.noEdgeTouch++; continue; }
+    if (f.idx + age + 1 + V8_TIME_STOP >= n) { acc.incompleteWindow++; continue; }
+
+    const side = f.side;
+    const fv = v8FeaturesAt(candles, B, f, edgeTouch, asset);
+    if (!fv) { acc.droppedFeatures++; continue; }
+    const { feat, x } = fv;
 
     const entries = {};
     for (const depth of V8_ENTRIES) {
@@ -343,6 +371,36 @@ export function buildSpotCandidates(candles, { asset = "XAU", tf = "1h", maxAge 
   }
   candidates.sort((a, b) => a.decisionTime - b.decisionTime);
   return { candidates, accounting: acc };
+}
+
+// Live candidates for forward paper trading: same eligible family and
+// causal features as buildSpotCandidates, but WITHOUT the complete-
+// outcome-window requirement, so a candidate whose edge touch is the
+// latest closed candle is decidable now. No-touch candidates are
+// returned too (edgeTouchIdx null) so the caller can log expiries.
+// Outcomes are never computed here — forward outcomes are unknown.
+export function buildLiveCandidatesV8(candles, { asset = "GC", tf = "1h", maxAge = null, maxGapMs = null } = {}) {
+  const B = v8Bundle(candles, { tf, maxAge, maxGapMs });
+  const { age, fctx } = B;
+  const out = [];
+  for (const f of fctx.fvgs) {
+    if (!(f.mssLinked && f.displacement)) continue;
+    if (f.sizeAtr < 0.1) continue;
+    const edgeTouch = entryTouchIdx(candles, f, "edge", age);
+    const base = {
+      id: `${asset}-${tf}-FVG8-${f.idx}-${f.side}`,
+      key: `${candles[f.idx].openTime}:${f.side}`,
+      asset, tf, side: f.side, formIdx: f.idx, f,
+      edgeTouchIdx: edgeTouch, expiryIdx: f.idx + age,
+      decisionTime: edgeTouch !== null ? candles[edgeTouch].openTime : null,
+    };
+    if (edgeTouch === null) { out.push({ ...base, feat: null, x: null, stop: null, atrTouch: null }); continue; }
+    const fv = v8FeaturesAt(candles, B, f, edgeTouch, asset);
+    if (!fv) { out.push({ ...base, feat: null, x: null, stop: null, atrTouch: null }); continue; }
+    out.push({ ...base, feat: fv.feat, x: fv.x, stop: fv.stopEdge, atrTouch: fv.atrTouch });
+  }
+  out.sort((a, b) => a.formIdx - b.formIdx || a.side - b.side);
+  return out;
 }
 
 // ---------- portfolio + stats (time-based busy rule; works across TFs) ----------

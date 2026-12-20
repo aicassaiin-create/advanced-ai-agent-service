@@ -1,9 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "startTs": 1797740846298,
  "startIso": "2026-12-20T04:27:26.298Z",
  "modelVersion": 1,
- "lastProcessedOpenTime": 1797627600000,
+ "lastProcessedOpenTime": 1797631196000,
  "seen": {},
  "portfolios": {
   "CHAMPION-1R": {
@@ -23,6 +23,18 @@
    "openTrade": null,
    "pendingEntry": null,
    "closedTrades": []
+  },
+  "HTF-PARTIAL": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "closedTrades": []
+  },
+  "HTF-1R": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "closedTrades": []
   }
  },
  "equityCurve": [
@@ -33,5 +45,15 @@
    "PARTIAL-12": 10000,
    "PURE-2R": 10000
   }
- ]
+ ],
+ "portfolioStarts": {
+  "CHAMPION-1R": 1797740846298,
+  "PARTIAL-12": 1797740846298,
+  "PURE-2R": 1797740846298,
+  "HTF-PARTIAL": 1797743008121,
+  "HTF-1R": 1797743008121
+ },
+ "htfAddedTs": 1797743008121,
+ "htfAddedIso": "2026-12-20T05:03:28.121Z",
+ "modelV2Version": 2
 }

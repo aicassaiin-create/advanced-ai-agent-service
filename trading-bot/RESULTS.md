@@ -57,6 +57,20 @@ versioned): [PAPER-TRADING.md](PAPER-TRADING.md). Gate 2 needs
 >= 30 fresh trades and PF > 1.2 before it can pass — early numbers
 are not evidence.
 
+**HTF portfolios added 2026-12-20T05:03:28Z** (v8 htfStack family,
+the semi-clean closest-to-80 configs): **HTF-PARTIAL** (htfStack +
+metaMoney mP, partial exits; v8 spot 76.7% money-win / 30tr /
+PF 2.95) and **HTF-1R** (htfStack + metaMoney m1R, pure 1R; v8 spot
+67.7% / 31tr / PF 2.43), each $10,000 from its own start, trading
+the same live GC=F feed (v8 GC transfer: htfStack 60.0%@2R /
+80.0%@1R / 80.0% partial on 10 trades — directional, small-n).
+Frozen metaMoney model v2 (v8 recipe: money labels, pooled spot 1h
++ GC, ensemble + Platt; tau 0.55 both labels tuned on GC validation,
+validation AUC 0.531 pooled / 0.631 GC subset). A–C state/log
+untouched by the addition (hash-verified). D/E are the forward
+confirmation test for the semi-clean htfStack numbers under the
+same Gate-2 criteria (>= 30 trades, PF > 1.2).
+
 ## v7 benchmark (SCALPING: MSS/displacement FVG on gold 5m/15m vs costs) — see BENCHMARK-V7-SCALP.md
 
 Siddarth asked for scalping (2026-12-20). v7 tests the proven

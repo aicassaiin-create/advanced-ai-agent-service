@@ -23,7 +23,10 @@ outcome is known.
    entry-depth touch lands on that candle are scored with causal
    features at the touch candle (same code paths as v4.1:
    `buildGoldSeriesContext` + `buildFvgContext` + `assembleX`) and the
-   frozen pooled meta model. Entry fills at the **next candle open**.
+   frozen pooled meta model. HTF portfolios decide at the edge touch
+   with v8 causal features (`buildLiveCandidatesV8`, identical to the
+   v8 training-candidate features), the htfStack filter and the
+   frozen metaMoney model v2. Entry fills at the **next candle open**.
 3. **Track** — open paper trades are stepped candle by candle
    (stop/target/time barriers, SL-first on double-touch, breakeven
    stop applies from the candle after the +1R partial trigger — the
@@ -38,22 +41,53 @@ outcome is known.
 candle closes after the recorded start timestamp. Historical candles
 are context for features only.
 
-## The three portfolios
+## The five portfolios
 
 Each starts at **$10,000 paper equity, 1% risk per trade**
 (compounding), one open trade at a time (lab busy rule: a signal
 arriving while a trade is open is skipped and logged as `busy`).
+Portfolios A–C started 2026-12-20T04:27:26Z; D–E (the v8 htfStack
+family) were added 2026-12-20T05:03:28Z with their own $10,000 and
+their own forward start — A–C state, equity and log history were
+not disturbed (additive migration, verified by hash).
 
 | Portfolio | Entry | Exit | Filter | Backtest reference |
 | --- | --- | --- | --- | --- |
-| **CHAMPION-1R** | FVG edge (<= 20 candles) | 1R target, zone stop +0.1 ATR, time stop 24 | pooled meta p >= tau | v4.1: 68.8% win, 32 trades, PF 1.75, +0.255R |
+| **CHAMPION-1R** | FVG edge (<= 20 candles) | 1R target, zone stop +0.1 ATR, time stop 24 | pooled meta p >= tau (model v1) | v4.1: 68.8% win, 32 trades, PF 1.75, +0.255R |
 | **PARTIAL-12** | q25 depth (<= 10 candles) | 50% at +1R, stop -> breakeven, runner to 2R, time stop 24 | none (v6 descriptive config) | v6: 63.2% money-win, 38 trades, PF 1.24 |
-| **PURE-2R** | FVG edge (<= 20 candles) | 2R target, zone stop +0.1 ATR, time stop 24 | pooled meta p >= tau | v6: 40.9% target-hit, 22 trades, PF 1.17 |
+| **PURE-2R** | FVG edge (<= 20 candles) | 2R target, zone stop +0.1 ATR, time stop 24 | pooled meta p >= tau (model v1) | v6: 40.9% target-hit, 22 trades, PF 1.17 |
+| **HTF-PARTIAL** | FVG edge (<= 20 candles) | 50% at +1R, stop -> breakeven, runner to 2R, time stop 24 | htfStack + metaMoney (mP) p >= tau (model v2) | v8 spot: 76.7% money-win, 30 trades, PF 2.95, +0.477R (semi-clean) |
+| **HTF-1R** | FVG edge (<= 20 candles) | 1R target, zone stop +0.1 ATR, time stop 24 | htfStack + metaMoney (m1R) p >= tau (model v2) | v8 spot: 67.7% win, 31 trades, PF 2.43, +0.385R (semi-clean) |
+
+**htfStack** (v8): 4h EMA50-slope aligned with the trade side AND
+4h BOS trend aligned AND ATR percentile (trailing 500) >= 0.5,
+evaluated causally at the edge-touch candle.
 
 Win definitions stay separate, as in the lab: CHAMPION-1R / PURE-2R
-wins are net R > 0 after costs (PURE-2R also tracks the stricter
-target-hit rate); PARTIAL-12's win is net R > 0 after the partial
-structure. They are never blended.
+/ HTF-1R wins are net R > 0 after costs (PURE-2R also tracks the
+stricter target-hit rate); PARTIAL-12's and HTF-PARTIAL's win is
+net R > 0 after the partial structure. They are never blended.
+
+### HTF portfolios: why they exist, and their disclosure
+
+v8 ([BENCHMARK-V8.md](BENCHMARK-V8.md)) found htfStack+metaMoney
+the closest configs to the 80% milestone on spot XAUUSD
+(76.7% partial money-win; 67.7% @1R) — but the stack is
+**semi-clean**: its components were predeclared from v6, yet the
+decision to headline the combined config followed v8 run 1's
+descriptive ablation on spot test data. Per BENCHMARK-V8.md, those
+numbers are hypotheses until forward paper confirms them. D/E are
+that confirmation test, running under Gate 2 with the same
+pre-stated pass criteria as A–C.
+
+D/E trade the **live GC=F 1h feed** (same as A–C), not spot:
+Dukascopy spot has no live feed in this setup. The transfer basis
+is v8's GC check (window >= 2025-07-01, 37 filled trades):
+htfStack scored 60.0% @2R / 80.0% @1R / 80.0% partial money-win on
+10 GC trades — directionally consistent with spot, small-n, not
+independent confirmation. Forward results on GC are therefore the
+evidence that matters for D/E; the v8 spot numbers are the
+reference, not a promise.
 
 ## Costs (stated assumption)
 
@@ -89,12 +123,46 @@ version as `paper-meta-model-v<N>.json`). A retrain restarts the
 forward-evidence clock for the new version: stats are reported per
 model version, never pooled across versions to manufacture a pass.
 
+## Frozen model v2 (HTF portfolios)
+
+`model/paper-meta-model-v2.json`, trained 2026-12-20 with the v8
+metaMoney recipe: money labels (P(net R > 0 after the 0.30 USD/oz
+spread), edge-entry outcomes) — **mP** (partialBE exit) for
+HTF-PARTIAL and **m1R** (pure1R exit) for HTF-1R — GBDT (v4-baseline
+hyperparams) + logistic + RF-200 ensemble averaged, Platt
+calibration on the validation split, seed 42. Pool: spot XAUUSD 1h
++ GC=F 1h MSS+disp candidates with v8 features (42, incl. HTF bias
+and ATR percentile); 70/30 time split with label-end purge; only
+candidates whose label window ended at/before the HTF start
+(2026-12-20T05:03:28Z) were used (**302 candidates**: 254 spot, 48
+GC; fit 210, validation 92). Tau per label uses v8's tuneTau (win
+objective, >= 20 validation trades, PF > 1 gate) on the **GC
+validation** candidates — the traded arena, mirroring v8 tuning tau
+on its spot arena — with the htfStack filter applied on top at
+decision time, as in v8. (v8's benchmark pool also included spot
+15m training events; the forward pool is spot 1h + GC — the 15m
+arena cleared no config at PF > 1 in v8.)
+
+- **tau (mP) = 0.55** (GC validation: 33 trades, 60.6% money-win, PF 1.64)
+- **tau (m1R) = 0.55** (GC validation: 33 trades, 60.6% win, PF 1.48)
+- Validation AUC: pooled 0.531 · GC subset 0.631 · spot subset 0.458
+- Note: the mP and m1R money labels agree on all 302 pool
+  candidates (at these stop distances, partialBE and pure1R money
+  wins coincide), so the two label models are near-identical; they
+  are kept separate to mirror the v8 label definitions.
+
+Ranking skill remains modest — D/E forward stats, not the
+validation AUC, decide whether the htfStack family clears Gate 2.
+Model v2 retrains follow the same monthly-review policy
+(`node engine/paper-forward.mjs train-v2 --force`).
+
 ## Commands
 
 ```bash
 node engine/paper-forward.mjs run     # fetch + process new candles, JSON summary
 node engine/paper-forward.mjs status  # portfolios, open trades, stats, equity curve
 node engine/paper-forward.mjs train   # frozen-model info / retrain (--force, monthly review only)
+node engine/paper-forward.mjs train-v2 # metaMoney model v2 info / retrain (--force, monthly review only)
 node test-paper.mjs                   # engine tests (causality, idempotency, accounting, busy, no-backfill)
 ```
 
@@ -107,17 +175,24 @@ on weekends; weekend runs simply find no new candles.
 
 `status` reports per portfolio: equity, return %, closed trades, win
 rate, target-hit rate, profit factor, expectancy (R), max drawdown,
-open/pending trades, and the equity curve. Early numbers mean little:
+open/pending trades, the equity curve, and **Gate-2 progress**
+(trades so far vs the >= 30 requirement, PF vs the > 1.2 criterion,
+and the portfolio's backtest reference). Early numbers mean little:
 at ~2 filled MSS+disp setups/month on 1h gold, the first month may
-produce only a handful of trades. Judge nothing before 30 trades.
+produce only a handful of trades; HTF portfolios trade rarer still
+(v8 spot htfStack ran ~0.5 trades/month). Judge nothing before 30
+trades.
 
 Log rows: one row per signal at decision time (`decision=taken` rows
 are written when the entry candle fills, with `signal_time_utc` = the
 touch candle), skipped signals carry `skip_reason`
-(`meta<tau`, `busy`, `invalid-entry`, `no-touch-expiry`,
-`features-dropped`), and each closed trade gets a second row with the
-same `trade_id` and the exit fields filled (`notes` starts with
-`EXIT`). The log is append-only; past rows are never edited.
+(`meta<tau`, `metaMoney<tau`, `htf-stack`, `busy`, `invalid-entry`,
+`no-touch-expiry`, `features-dropped`), and each closed trade gets a
+second row with the same `trade_id` and the exit fields filled
+(`notes` starts with `EXIT`). The `setup_type` column names the
+portfolio (`MSS+disp FVG [HTF-PARTIAL]` etc.); HTF rows record the
+stack components and metaMoney probability in `notes`. The log is
+append-only; past rows are never edited.
 
 ## Weekly review checklist (Gate 2)
 
@@ -127,7 +202,9 @@ each week:
 - [ ] All signals from the week logged? Any gaps — why? (Check the
       hourly runs actually happened.)
 - [ ] Win rate / PF / expectancy so far vs backtest CI — inside?
-      (CHAMPION-1R reference: 68.8% [51–82], PF 1.75.)
+      (CHAMPION-1R reference: 68.8% [51–82], PF 1.75. HTF-PARTIAL:
+      76.7% money-win, PF 2.95 — semi-clean v8 spot reference;
+      HTF-1R: 67.7%, PF 2.43.)
 - [ ] Drawdown so far vs backtest max DD (2.1% for CHAMPION-1R) —
       inside 1.5x?
 - [ ] Skipped-signal mix sane (meta<tau / busy / no-touch)? Any

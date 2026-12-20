@@ -11,6 +11,25 @@
 //                unfiltered, as in the v6 descriptive grid).
 //   PURE-2R      edge entry, 2R target, pooled meta @tau filter.
 //
+// Added 2026-12-20 (v8 htfStack family, BENCHMARK-V8.md; semi-clean
+// config — forward paper is its confirmation test):
+//
+//   HTF-PARTIAL  edge entry, htfStack filter (4h EMA50-slope + BOS
+//                aligned AND ATR percentile >= 0.5) + metaMoney (mP)
+//                @tau filter (frozen model v2), partial exits (50% at
+//                +1R -> breakeven -> 2R runner, time stop 24);
+//                win = net R > 0. v8 spot: 76.7% money-win, 30
+//                trades, PF 2.95, +0.477R.
+//   HTF-1R       same selection, pure 1R target; metaMoney (m1R).
+//                v8 spot: 67.7%, 31 trades, PF 2.43, +0.385R.
+//
+// D/E run on the same live GC=F 1h feed as A/B/C (v8 GC transfer was
+// directionally consistent: htfStack 60.0%@2R / 80.0%@1R / 80.0%
+// partial money-win on 10 trades; spot Dukascopy has no live feed in
+// this setup). D/E start at their addition timestamp with $10,000
+// each; A/B/C state, equity and log history are untouched by the
+// addition (additive schema migration, verified by hash).
+//
 // Each portfolio: $10,000 paper equity, 1% risk/trade (compounding),
 // one open trade at a time (lab fvgPortfolio busy semantics). Costs:
 // round-trip spread equivalent of 0.30 USD/oz, converted to R at entry
@@ -46,6 +65,12 @@ import {
 } from "./events-v4.mjs";
 import { trainMetaV4, predictMetaV4, tuneTau, aucScore, makeInnerTimeFolds } from "./meta-v4.mjs";
 import { buildFvgContext, entryTouchIdx } from "./fvg-v5.mjs";
+import {
+  buildSpotCandidates, buildLiveCandidatesV8, htfStackPass,
+  portfolioV8, statsV8, outcomeOf, FEATURE_NAMES_V8,
+} from "./events-v8.mjs";
+import { trainGBDT, predictGBDT, plattFit, plattApply, brierScore } from "./model-v2.mjs";
+import { trainLogisticV6, predictLogisticV6, trainRF, predictRF } from "./meta-v6.mjs";
 import { parseYahooChart } from "../data/fetch-xau.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -66,9 +91,29 @@ export const PAPER_CONFIG = {
 };
 
 export const PORTFOLIOS = {
-  "CHAMPION-1R": { entry: "edge", targetR: 1, metaFilter: true, partial: false },
-  "PARTIAL-12": { entry: "q25", targetR: 2, metaFilter: false, partial: true },
-  "PURE-2R": { entry: "edge", targetR: 2, metaFilter: true, partial: false },
+  "CHAMPION-1R": { entry: "edge", targetR: 1, metaFilter: true, partial: false, model: "v1" },
+  "PARTIAL-12": { entry: "q25", targetR: 2, metaFilter: false, partial: true, model: "v1" },
+  "PURE-2R": { entry: "edge", targetR: 2, metaFilter: true, partial: false, model: "v1" },
+};
+
+// v8 htfStack family (added 2026-12-20). Selection: htfStack filter +
+// metaMoney @tau (frozen model v2; mP = partialBE money label,
+// m1R = pure1R money label, as in BENCHMARK-V8.md). Edge entry (the
+// v8 GC transfer check used edge entry).
+export const HTF_PORTFOLIOS = {
+  "HTF-PARTIAL": { entry: "edge", targetR: 2, metaFilter: true, partial: true, model: "v2", metaLabel: "mP", htfStack: true },
+  "HTF-1R": { entry: "edge", targetR: 1, metaFilter: true, partial: false, model: "v2", metaLabel: "m1R", htfStack: true },
+};
+export const ALL_PORTFOLIOS = { ...PORTFOLIOS, ...HTF_PORTFOLIOS };
+
+// Backtest references for Gate-2 comparison (win rate / PF). HTF refs
+// are the v8 spot numbers (semi-clean; forward paper is the test).
+export const BACKTEST_REFS = {
+  "CHAMPION-1R": { winRate: 0.688, pf: 1.75, trades: 32, source: "v4.1 GC walk-forward" },
+  "PARTIAL-12": { winRate: 0.632, pf: 1.24, trades: 38, source: "v6 GC (descriptive)" },
+  "PURE-2R": { winRate: 0.409, pf: 1.17, trades: 22, source: "v6 GC pooled meta" },
+  "HTF-PARTIAL": { winRate: 0.767, pf: 2.95, trades: 30, source: "v8 spot htfStack+metaMoney (semi-clean)" },
+  "HTF-1R": { winRate: 0.677, pf: 2.43, trades: 31, source: "v8 spot htfStack+metaMoney (semi-clean)" },
 };
 
 export const CSV_COLUMNS = [
@@ -190,6 +235,154 @@ export function predictPaperProb(modelObj, x) {
   return probs[0];
 }
 
+// ---------- frozen metaMoney model v2 (v8 recipe, HTF portfolios) ----------
+// Money labels: P(net R > 0 after 0.30 USD/oz spread) on edge-entry
+// outcomes — mP for the partialBE exit (HTF-PARTIAL), m1R for pure1R
+// (HTF-1R), exactly the v8 label definitions. Ensemble: GBDT (v4
+// baseline hyperparams) + logistic + RF-200 averaged, Platt on the
+// validation split. Pool: spot XAUUSD 1h + GC=F 1h candidates (v8
+// features incl. HTF bias + ATR percentile); train split 70/30 by
+// time with label-end purge, as in v8. Tau: v8 tuneTau (win
+// objective, >= 20 validation trades, PF > 1 gate with disclosed
+// fallbacks) on the TRADED arena's validation candidates at edge
+// entry, without the htfStack filter — v8 tuned tau on spot
+// validation because spot was its traded arena; the forward engine
+// trades GC=F live, so tau is tuned on GC validation candidates.
+// The stack is applied on top at decision time, as in v8's
+// htfStack+metaMoney config. (v8's benchmark pool
+// also included spot 15m training events; the forward v2 pool is
+// spot 1h + GC per the addition spec — the 15m arena cleared no
+// config at PF > 1 in v8 and has no live feed here.)
+const V8_GBDT_CFG = { trees: 180, maxDepth: 2, lr: 0.05, minLeaf: 15, maxFeatures: 16, subsample: 0.85, lambda: 1.0 };
+const V2_LABELS = [
+  { id: "mP", exit: "partialBE", portfolio: "HTF-PARTIAL" },
+  { id: "m1R", exit: "pure1R", portfolio: "HTF-1R" },
+];
+
+function trainEnsembleV8(X, y, seed = 42) {
+  return {
+    gbdt: trainGBDT(X, y, { ...V8_GBDT_CFG, seed }),
+    logi: trainLogisticV6(X, y, {}),
+    rf: trainRF(X, y, { trees: 200, maxDepth: 6, minLeaf: 5, seed }),
+  };
+}
+function predictEnsembleV8(model, X) {
+  const a = predictGBDT(model.gbdt, X), b = predictLogisticV6(model.logi, X), c = predictRF(model.rf, X);
+  return X.map((_, i) => (a[i] + b[i] + c[i]) / 3);
+}
+function moneyLabelV8(cand, exit) {
+  const o = outcomeOf(cand, "edge", exit);
+  return o ? (o.r > 0 ? 1 : 0) : null;
+}
+// v8 tuneTau (win objective) on validation candidates, edge entry.
+export function tuneTauV8(valCands, scores, { exit, minTrades = 20 } = {}) {
+  const scored = valCands.map((c, i) => ({ c, p: scores[i] })).filter((s) => s.p !== null && s.p !== undefined);
+  const scoreOf = new Map(scored.map((s) => [s.c, s.p]));
+  const winOf = (st) => (exit === "partialBE" ? st.moneyRate : st.targetRate);
+  const evalTau = (tau) => statsV8(portfolioV8(valCands, (c) => (scoreOf.get(c) ?? -1) >= tau, "edge", exit).trades);
+  const pick = (requirePf) => {
+    let best = null;
+    for (let v = 0.05; v <= 0.901; v += 0.025) {
+      const tau = Number(v.toFixed(3));
+      const st = evalTau(tau);
+      if (st.trades < minTrades) continue;
+      if (requirePf && !(st.pf > 1)) continue;
+      const key = winOf(st);
+      if (!best || key > best.key || (key === best.key && st.expR > best.tie)) best = { tau, key, tie: st.expR, stats: st };
+    }
+    return best;
+  };
+  let best = pick(true);
+  if (best) return { tau: best.tau, fallback: false, valStats: best.stats };
+  best = pick(false);
+  if (best) return { tau: best.tau, fallback: true, fallbackKind: "pf-gate-dropped", valStats: best.stats };
+  const ps = scored.map((s) => s.p).sort((a, b) => b - a);
+  const tau = ps.length ? ps[Math.min(ps.length - 1, Math.max(0, Math.floor(0.6 * ps.length) - 1))] : 0.5;
+  return { tau, fallback: true, fallbackKind: "quantile-60", valStats: evalTau(tau) };
+}
+
+export function trainPaperModelV2({ spotCandles, gcCandles, nowTs }) {
+  const spot = buildSpotCandidates(spotCandles, { asset: "XAU", tf: "1h" }).candidates;
+  const gc = buildSpotCandidates(gcCandles, { asset: "GC", tf: "1h" }).candidates;
+  const poolAll = [...spot, ...gc].filter((c) => c.labelEndTime <= nowTs && moneyLabelV8(c, "pure2R") !== null);
+  poolAll.sort((a, b) => a.decisionTime - b.decisionTime);
+  const cut = Math.floor(poolAll.length * 0.7);
+  const valStart = poolAll.length ? poolAll[cut].decisionTime : nowTs;
+  const fit = poolAll.filter((c) => c.labelEndTime <= valStart);
+  const val = poolAll.filter((c) => c.decisionTime >= valStart);
+  const valSpot = val.filter((c) => c.asset === "XAU");
+  const valGc = val.filter((c) => c.asset === "GC");
+  const models = {};
+  for (const ld of V2_LABELS) {
+    const mk = (set) => set.map((c) => ({ c, y: moneyLabelV8(c, ld.exit) })).filter((r) => r.y !== null);
+    const fitRows = mk(fit), valRows = mk(val);
+    const model = trainEnsembleV8(fitRows.map((r) => r.c.x), fitRows.map((r) => r.y), 42);
+    const valRaw = predictEnsembleV8(model, valRows.map((r) => r.c.x));
+    const valY = valRows.map((r) => r.y);
+    const platt = plattFit(valRaw, valY);
+    const valCal = plattApply(platt, valRaw);
+    const parts = {
+      gbdt: predictGBDT(model.gbdt, valRows.map((r) => r.c.x)),
+      logi: predictLogisticV6(model.logi, valRows.map((r) => r.c.x)),
+      rf: predictRF(model.rf, valRows.map((r) => r.c.x)),
+    };
+    const spotScores = plattApply(platt, predictEnsembleV8(model, valSpot.map((c) => c.x)));
+    const gcScores = plattApply(platt, predictEnsembleV8(model, valGc.map((c) => c.x)));
+    const tauDetail = tuneTauV8(valGc, gcScores, { exit: ld.exit });
+    const spotRows = valSpot.map((c, i) => ({ p: spotScores[i], y: moneyLabelV8(c, ld.exit) })).filter((r) => r.y !== null);
+    const gcRows = valGc.map((c, i) => ({ p: gcScores[i], y: moneyLabelV8(c, ld.exit) })).filter((r) => r.y !== null);
+    models[ld.id] = {
+      exit: ld.exit, portfolio: ld.portfolio,
+      model, platt,
+      tau: tauDetail.tau,
+      tauDetail: {
+        fallback: tauDetail.fallback, fallbackKind: tauDetail.fallbackKind || null,
+        valTrades: tauDetail.valStats.trades, valWinRate: round(ld.exit === "partialBE" ? tauDetail.valStats.moneyRate : tauDetail.valStats.targetRate),
+        valPf: round(tauDetail.valStats.pf), valExpR: round(tauDetail.valStats.expR),
+        tunedOn: "GC validation candidates (traded arena), edge entry, win objective, min 20 trades, PF>1 gate (v8 tuneTau)",
+      },
+      valAuc: round(aucScore(valCal, valY), 4),
+      valAucParts: { gbdt: round(aucScore(parts.gbdt, valY), 4), logi: round(aucScore(parts.logi, valY), 4), rf: round(aucScore(parts.rf, valY), 4) },
+      valSpotAuc: round(aucScore(spotRows.map((r) => r.p), spotRows.map((r) => r.y)), 4),
+      valGcAuc: round(aucScore(gcRows.map((r) => r.p), gcRows.map((r) => r.y)), 4),
+      valBrier: round(brierScore(valCal, valY), 4),
+      valBaseRate: round(valY.reduce((s, v) => s + v, 0) / valY.length, 4),
+      fitCount: fitRows.length, valCount: valRows.length,
+    };
+  }
+  const counts = {};
+  for (const c of poolAll) counts[c.asset] = (counts[c.asset] || 0) + 1;
+  return {
+    kind: "paper-meta-v2",
+    version: 2,
+    trainedAt: isoUtc(Date.now()),
+    paperStartTs: nowTs,
+    paperStartIso: isoUtc(nowTs),
+    models,
+    meta: {
+      recipe: "v8 metaMoney: GBDT(v4-baseline)+logistic+RF200 ensemble, Platt on validation, money labels (net R>0 after 0.30 spread, edge entry), pooled spot XAUUSD 1h + GC=F 1h candidates, 70/30 time split with label-end purge, seed 42; tau per label tuned on GC validation (traded arena; v8 tuneTau, win objective)",
+      entry: "edge",
+      htfStack: "htfAligned (4h EMA50 slope == side) AND htfBosAligned (4h BOS trend == side) AND atrPctile (trailing 500) >= 0.5 — applied at decision time on top of metaMoney @tau",
+      trainCandidates: poolAll.length,
+      countsByAsset: counts,
+      fitCandidates: fit.length, valCandidates: val.length, valSpotCandidates: valSpot.length, valGcCandidates: valGc.length,
+      valStartIso: isoUtc(valStart),
+      featureNames: FEATURE_NAMES_V8,
+      dataRange: {
+        spotFirst: isoUtc(spotCandles[0].openTime), spotLast: isoUtc(spotCandles[spotCandles.length - 1].openTime),
+        gcFirst: isoUtc(gcCandles[0].openTime), gcLast: isoUtc(gcCandles[gcCandles.length - 1].openTime),
+      },
+      gcTransferBasis: "v8 GC transfer check (window >=2025-07-01, 37 filled): htfStack 60.0%@2R / 80.0%@1R / 80.0% partial money-win on 10 trades — directional consistency, small-n; live feed is GC=F because spot Dukascopy has no live feed in this setup",
+    },
+  };
+}
+
+export function predictPaperProbV2(modelV2, labelId, x) {
+  const m = modelV2?.models?.[labelId];
+  if (!m) return null;
+  return plattApply(m.platt, predictEnsembleV8(m.model, [x]))[0];
+}
+
 // ---------- state ----------
 export function createState(startTs, modelVersion = 1) {
   const portfolios = {};
@@ -202,15 +395,52 @@ export function createState(startTs, modelVersion = 1) {
     };
   }
   return {
-    version: 1,
+    version: 2,
     startTs,
     startIso: isoUtc(startTs),
     modelVersion,
+    portfolioStarts: Object.fromEntries(Object.keys(PORTFOLIOS).map((n) => [n, startTs])),
     lastProcessedOpenTime: null,
     seen: {}, // `${portfolio}:${candidateId}` -> decision string
     portfolios,
     equityCurve: [{ ts: startTs, iso: isoUtc(startTs), ...Object.fromEntries(Object.keys(PORTFOLIOS).map((n) => [n, PAPER_CONFIG.startEquity])) }],
   };
+}
+
+// Per-portfolio forward start: A/B/C use the original paper start;
+// HTF portfolios use their addition timestamp. Trades only come from
+// signals whose touch candle closes after the portfolio's own start.
+export function portfolioStart(state, name) {
+  return state.portfolioStarts?.[name] ?? state.startTs;
+}
+
+// Additive migration: add HTF-PARTIAL / HTF-1R to an existing state
+// without touching A/B/C portfolio sections, the equity curve history
+// or seen decisions. Idempotent; returns true when portfolios added.
+export function ensureHtfPortfolios(state, nowTs) {
+  if (!state.portfolioStarts) {
+    state.portfolioStarts = Object.fromEntries(Object.keys(state.portfolios).map((k) => [k, state.startTs]));
+  }
+  let added = false;
+  for (const name of Object.keys(HTF_PORTFOLIOS)) {
+    if (!state.portfolios[name]) {
+      state.portfolios[name] = {
+        equity: PAPER_CONFIG.startEquity,
+        openTrade: null,
+        pendingEntry: null,
+        closedTrades: [],
+      };
+      state.portfolioStarts[name] = nowTs;
+      added = true;
+    }
+  }
+  if (added) {
+    state.version = 2;
+    state.htfAddedTs = nowTs;
+    state.htfAddedIso = isoUtc(nowTs);
+    state.modelV2Version = 2;
+  }
+  return added;
 }
 
 // ---------- trade stepping (one candle; mirrors bracketTrade/partialBeTrade) ----------
@@ -261,7 +491,7 @@ export function stepTrade(trade, candle, idx) {
 
 // ---------- CSV rows ----------
 function baseRow(portfolio, candles, f, touch, extra = {}) {
-  const cfg = PORTFOLIOS[portfolio];
+  const cfg = ALL_PORTFOLIOS[portfolio];
   const signalMs = candles[touch].openTime;
   return {
     trade_id: tradeIdFor(portfolio, candles, f),
@@ -306,9 +536,11 @@ export function rowToCsv(row) {
 }
 
 // ---------- core processing ----------
-export function processNewCandles(state, candles, modelObj) {
+export function processNewCandles(state, candles, modelObj, modelV2Obj = null) {
   const rows = [];
   const summary = { processedCandles: 0, newSignals: 0, entries: 0, exits: 0, skips: {} };
+  const htfNames = Object.keys(HTF_PORTFOLIOS).filter((n) => state.portfolios[n]);
+  if (htfNames.length && !modelV2Obj) summary.modelV2Missing = true;
   const noteSkip = (reason) => { summary.skips[reason] = (summary.skips[reason] || 0) + 1; };
   const n = candles.length;
   if (!n) return { state, rows, summary };
@@ -332,6 +564,20 @@ export function processNewCandles(state, candles, modelObj) {
     else { const e = c.f.idx + PAPER_CONFIG.q25MaxAge; if (!byQ25Expiry.has(e)) byQ25Expiry.set(e, []); byQ25Expiry.get(e).push(c); }
   }
 
+  // v8 live candidates for HTF portfolios (edge-touch decisions).
+  const liveByTouch = new Map(), liveByExpiry = new Map();
+  if (htfNames.length && modelV2Obj) {
+    for (const lc of buildLiveCandidatesV8(candles, { asset: "GC", tf: "1h" })) {
+      if (lc.edgeTouchIdx !== null) {
+        if (!liveByTouch.has(lc.edgeTouchIdx)) liveByTouch.set(lc.edgeTouchIdx, []);
+        liveByTouch.get(lc.edgeTouchIdx).push(lc);
+      } else {
+        if (!liveByExpiry.has(lc.expiryIdx)) liveByExpiry.set(lc.expiryIdx, []);
+        liveByExpiry.get(lc.expiryIdx).push(lc);
+      }
+    }
+  }
+
   const tau = modelObj.tauFvg;
   const closeTrade = (pName, pf, res, idx) => {
     const tr = pf.openTrade;
@@ -352,7 +598,7 @@ export function processNewCandles(state, candles, modelObj) {
     summary.exits++;
     state.equityCurve.push({
       ts: candles[idx].openTime, iso: isoUtc(candles[idx].openTime),
-      ...Object.fromEntries(Object.keys(PORTFOLIOS).map((k) => [k, round(state.portfolios[k].equity, 2)])),
+      ...Object.fromEntries(Object.keys(state.portfolios).map((k) => [k, round(state.portfolios[k].equity, 2)])),
     });
     rows.push({
       ...tr.logBase,
@@ -407,7 +653,7 @@ export function processNewCandles(state, candles, modelObj) {
       pf.openTrade = {
         tradeId: pend.tradeId, candId: pend.candId, side: pend.side,
         entry, stop: pend.stop, risk, costR, riskUsd,
-        targetR: pend.targetR, partial: PORTFOLIOS[pName].partial,
+        targetR: pend.targetR, partial: ALL_PORTFOLIOS[pName].partial,
         partialTaken: false, partialR: 0, partialIdx: null,
         entryIdx: i, timeStopEndIdx: i + PAPER_CONFIG.timeStop,
         metaProb: pend.metaProb, logBase,
@@ -418,13 +664,15 @@ export function processNewCandles(state, candles, modelObj) {
       if (res.closed) closeTrade(pName, pf, res, i);
     }
 
-    // 3) New decisions: touches on this candle (touch must close after start).
+    // 3) New decisions: touches on this candle (touch must close after
+    // the portfolio's own forward start).
     if (candleClose > state.startTs) {
       const decide = (pName, cnd, touch) => {
+        if (candleClose <= portfolioStart(state, pName)) return;
         const key = `${pName}:${cnd.id}`;
         if (state.seen[key]) return;
         const pf = state.portfolios[pName];
-        const cfg = PORTFOLIOS[pName];
+        const cfg = ALL_PORTFOLIOS[pName];
         const { x, stop, atrTouch } = candidateFeatures(candles, ctx4, fctx, cnd.f, touch);
         const logBase = baseRow(pName, candles, cnd.f, touch, { stop_loss: round(stop, 2) });
         summary.newSignals++;
@@ -461,16 +709,70 @@ export function processNewCandles(state, candles, modelObj) {
       for (const cnd of byEdgeTouch.get(i) || []) { decide("CHAMPION-1R", cnd, i); decide("PURE-2R", cnd, i); }
       for (const cnd of byQ25Touch.get(i) || []) decide("PARTIAL-12", cnd, i);
 
-      // 4) No-touch expiries for candidates formed after paper start.
+      // HTF decisions (v8 live candidates, edge touch).
+      const decideHtf = (pName, lc, touch) => {
+        if (candleClose <= portfolioStart(state, pName)) return;
+        const key = `${pName}:${lc.key}`;
+        if (state.seen[key]) return;
+        const pf = state.portfolios[pName];
+        const cfg = ALL_PORTFOLIOS[pName];
+        const logBase = baseRow(pName, candles, lc.f, touch, { stop_loss: lc.stop !== null ? round(lc.stop, 2) : "" });
+        summary.newSignals++;
+        if (!lc.x || !lc.feat) {
+          state.seen[key] = "skipped:features-dropped"; noteSkip("features-dropped");
+          rows.push({ ...logBase, decision: "skipped", skip_reason: "features-dropped" });
+          return;
+        }
+        const tauV2 = modelV2Obj.models[cfg.metaLabel].tau;
+        const p = predictPaperProbV2(modelV2Obj, cfg.metaLabel, lc.x);
+        logBase.meta_prob = p === null ? "" : round(p);
+        logBase.tau_threshold = tauV2;
+        const htfNote = `htfStack: htfAligned=${lc.feat.htfAligned} htfBosAligned=${lc.feat.htfBosAligned} atrPctile=${round(lc.feat.atrPctile, 3)}; metaMoney(${cfg.metaLabel}) p=${p === null ? "null" : round(p)} tau=${tauV2}`;
+        if (!htfStackPass(lc.feat)) {
+          state.seen[key] = "skipped:htf-stack"; noteSkip("htf-stack");
+          rows.push({ ...logBase, decision: "skipped", skip_reason: `htf-stack (need htfAligned=1, htfBosAligned=1, atrPctile>=0.5)`, notes: htfNote });
+          return;
+        }
+        if (p === null || p < tauV2) {
+          state.seen[key] = "skipped:metaMoney<tau"; noteSkip("metaMoney<tau");
+          rows.push({ ...logBase, decision: "skipped", skip_reason: `metaMoney_prob ${p === null ? "null" : round(p)} < tau ${tauV2}`, notes: htfNote });
+          return;
+        }
+        if (pf.openTrade || pf.pendingEntry) {
+          state.seen[key] = "skipped:busy"; noteSkip("busy");
+          rows.push({ ...logBase, decision: "skipped", skip_reason: "busy (one open trade at a time)", notes: htfNote });
+          return;
+        }
+        state.seen[key] = "taken";
+        logBase.notes = htfNote;
+        pf.pendingEntry = {
+          candId: lc.key, tradeId: logBase.trade_id, side: lc.side,
+          entryIdx: touch + 1, stop: lc.stop, atrTouch: lc.atrTouch, targetR: cfg.targetR,
+          metaProb: round(p), logBase,
+        };
+      };
+      for (const lc of liveByTouch.get(i) || []) for (const pName of htfNames) decideHtf(pName, lc, i);
+
+      // 4) No-touch expiries for candidates formed after the
+      // portfolio's forward start.
       const expire = (pName, cnd, maxAge) => {
         const key = `${pName}:${cnd.id}`;
         if (state.seen[key]) return;
-        if (candles[cnd.f.idx].openTime + HOUR <= state.startTs) return; // formed pre-start: not a forward signal
+        if (candles[cnd.f.idx].openTime + HOUR <= portfolioStart(state, pName)) return; // formed pre-start: not a forward signal
         state.seen[key] = "skipped:no-touch-expiry"; noteSkip("no-touch-expiry");
-        rows.push({ ...baseRow(pName, candles, cnd.f, cnd.f.idx), decision: "skipped", skip_reason: `no-touch-expiry (no ${PORTFOLIOS[pName].entry} touch within ${maxAge} candles)` });
+        rows.push({ ...baseRow(pName, candles, cnd.f, cnd.f.idx), decision: "skipped", skip_reason: `no-touch-expiry (no ${ALL_PORTFOLIOS[pName].entry} touch within ${maxAge} candles)` });
       };
       for (const cnd of byEdgeExpiry.get(i) || []) { expire("CHAMPION-1R", cnd, PAPER_CONFIG.edgeMaxAge); expire("PURE-2R", cnd, PAPER_CONFIG.edgeMaxAge); }
       for (const cnd of byQ25Expiry.get(i) || []) expire("PARTIAL-12", cnd, PAPER_CONFIG.q25MaxAge);
+      for (const lc of liveByExpiry.get(i) || []) {
+        for (const pName of htfNames) {
+          const key = `${pName}:${lc.key}`;
+          if (state.seen[key]) continue;
+          if (candles[lc.formIdx].openTime + HOUR <= portfolioStart(state, pName)) continue;
+          state.seen[key] = "skipped:no-touch-expiry"; noteSkip("no-touch-expiry");
+          rows.push({ ...baseRow(pName, candles, lc.f, lc.formIdx), decision: "skipped", skip_reason: `no-touch-expiry (no edge touch within ${PAPER_CONFIG.edgeMaxAge} candles)` });
+        }
+      }
     }
 
     state.lastProcessedOpenTime = c.openTime;
@@ -501,14 +803,28 @@ export function portfolioStats(pf) {
   };
 }
 
-export function statusReport(state, candles) {
+export function statusReport(state, candles, modelV2Obj = null) {
   const portfolios = {};
   for (const [name, pf] of Object.entries(state.portfolios)) {
     const s = portfolioStats(pf);
     if (pf.openTrade) s.openTrade.entryTime = isoUtc(candles[pf.openTrade.entryIdx].openTime);
+    const ref = BACKTEST_REFS[name] || null;
+    s.startIso = isoUtc(portfolioStart(state, name));
+    s.gate2 = {
+      tradesNeeded: 30,
+      tradesSoFar: s.trades,
+      pfCriterion: ">1.2",
+      pf: s.profitFactor,
+      winRate: s.winRate,
+      backtestRef: ref,
+      // Gate 2 also needs 4-6 weeks, win within backtest CI, DD within
+      // 1.5x and >=90% process compliance (LIVE-READINESS.md); this
+      // flag covers only the countable trades+PF part.
+      tradesAndPfPass: s.trades >= 30 && typeof s.profitFactor === "number" && s.profitFactor > 1.2,
+    };
     portfolios[name] = s;
   }
-  return {
+  const out = {
     paperStart: state.startIso,
     modelVersion: state.modelVersion,
     lastProcessedCandle: state.lastProcessedOpenTime ? isoUtc(state.lastProcessedOpenTime) : null,
@@ -516,6 +832,14 @@ export function statusReport(state, candles) {
     portfolios,
     equityCurve: state.equityCurve,
   };
+  if (state.htfAddedIso) out.htfAdded = state.htfAddedIso;
+  if (modelV2Obj) {
+    out.modelV2 = {
+      version: modelV2Obj.version, trainedAt: modelV2Obj.trainedAt,
+      labels: Object.fromEntries(Object.entries(modelV2Obj.models).map(([k, m]) => [k, { portfolio: m.portfolio, exit: m.exit, tau: m.tau, valAuc: m.valAuc, valSpotAuc: m.valSpotAuc, valGcAuc: m.valGcAuc, tauFallback: m.tauDetail.fallback }])),
+    };
+  }
+  return out;
 }
 
 // ---------- IO: data fetch + merge ----------
@@ -524,7 +848,9 @@ const PATHS = {
   btc: join(root, "data", "BTC-USD-1h-3y.json"),
   eth: join(root, "data", "ETH-USD-1h-3y.json"),
   paperCache: join(root, "data", "paper-gc-1h.json"),
+  spot1h: join(root, "data", "XAUUSD-1h-long.json"),
   model: join(root, "model", "paper-meta-model.json"),
+  modelV2: join(root, "model", "paper-meta-model-v2.json"),
   state: join(root, "model", "paper-state.json"),
   log: join(root, "paper-forward-log.csv"),
 };
@@ -579,6 +905,17 @@ function ensureModel(startTs, merged) {
   return modelObj;
 }
 
+function ensureModelV2(nowTs, merged) {
+  if (existsSync(PATHS.modelV2)) return loadJson(PATHS.modelV2);
+  const modelV2 = trainPaperModelV2({
+    spotCandles: loadJson(PATHS.spot1h).candles,
+    gcCandles: merged,
+    nowTs,
+  });
+  writeFileSync(PATHS.modelV2, JSON.stringify(modelV2));
+  return modelV2;
+}
+
 function appendRows(rows) {
   if (!existsSync(PATHS.log)) writeFileSync(PATHS.log, CSV_COLUMNS.join(",") + "\n");
   if (rows.length) appendFileSync(PATHS.log, rows.map(rowToCsv).join("\n") + "\n");
@@ -602,14 +939,20 @@ async function cmdRun() {
   else state = createState(now, 1);
   const modelObj = ensureModel(state.startTs, merged);
   state.modelVersion = modelObj.version;
+  const htfAddedNow = ensureHtfPortfolios(state, now);
+  const modelV2Obj = ensureModelV2(state.htfAddedTs ?? now, merged);
+  state.modelV2Version = modelV2Obj.version;
 
-  const { rows, summary } = processNewCandles(state, merged, modelObj);
+  const { rows, summary } = processNewCandles(state, merged, modelObj, modelV2Obj);
   appendRows(rows);
   writeFileSync(PATHS.state, JSON.stringify(state, null, 1));
 
   const out = {
     ranAt: isoUtc(now),
     paperStart: state.startIso,
+    htfAddedNow,
+    htfStart: state.htfAddedIso || null,
+    modelV2: Object.fromEntries(Object.entries(modelV2Obj.models).map(([k, m]) => [k, { tau: m.tau, valAuc: m.valAuc }])),
     fetch: { newCandles, totalCandles: merged.length, lastCandle: isoUtc(merged[merged.length - 1].openTime), error: fetchError },
     processedCandles: summary.processedCandles,
     newSignals: summary.newSignals,
@@ -628,7 +971,24 @@ function cmdStatus() {
   if (!existsSync(PATHS.state)) { console.log(JSON.stringify({ error: "paper trading not started; run: node engine/paper-forward.mjs run" })); return; }
   const state = loadJson(PATHS.state);
   const { merged } = loadSeries();
-  console.log(JSON.stringify(statusReport(state, merged), null, 1));
+  const modelV2Obj = existsSync(PATHS.modelV2) ? loadJson(PATHS.modelV2) : null;
+  console.log(JSON.stringify(statusReport(state, merged, modelV2Obj), null, 1));
+}
+
+function cmdTrainV2(force) {
+  const now = Date.now();
+  const { merged } = loadSeries();
+  let startTs = now;
+  if (existsSync(PATHS.state)) { const st = loadJson(PATHS.state); startTs = st.htfAddedTs ?? now; }
+  if (existsSync(PATHS.modelV2) && !force) {
+    const prev = loadJson(PATHS.modelV2);
+    console.log(JSON.stringify({ error: `model v2 already frozen at ${prev.trainedAt}; retrain only at monthly review with --force (archives previous version)` }));
+    return;
+  }
+  if (existsSync(PATHS.modelV2)) copyFileSync(PATHS.modelV2, join(root, "model", "paper-meta-model-v2-prev.json"));
+  const modelV2 = trainPaperModelV2({ spotCandles: loadJson(PATHS.spot1h).candles, gcCandles: merged, nowTs: startTs });
+  writeFileSync(PATHS.modelV2, JSON.stringify(modelV2));
+  console.log(JSON.stringify({ trained: true, version: 2, labels: Object.fromEntries(Object.entries(modelV2.models).map(([k, m]) => [k, { tau: m.tau, valAuc: m.valAuc, valSpotAuc: m.valSpotAuc, tauFallback: m.tauDetail.fallback, fit: m.fitCount, val: m.valCount }])), trainCandidates: modelV2.meta.trainCandidates }, null, 1));
 }
 
 function cmdTrain(force) {
@@ -658,5 +1018,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (cmd === "run") cmdRun().catch((e) => { console.error(e); process.exit(1); });
   else if (cmd === "status") cmdStatus();
   else if (cmd === "train") cmdTrain(process.argv.includes("--force"));
-  else { console.error(`unknown command: ${cmd} (use run|status|train)`); process.exit(1); }
+  else if (cmd === "train-v2") cmdTrainV2(process.argv.includes("--force"));
+  else { console.error(`unknown command: ${cmd} (use run|status|train|train-v2)`); process.exit(1); }
 }
