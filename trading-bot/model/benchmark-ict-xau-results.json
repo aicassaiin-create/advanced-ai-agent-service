@@ -1,0 +1,1472 @@
+{
+  "generatedAt": "2026-12-20T03:44:04.720Z",
+  "data": {
+    "gc": {
+      "candles": 10965,
+      "first": "2025-01-19T23:00:00.000Z",
+      "last": "2026-12-18T21:00:00.000Z"
+    },
+    "paxg": {
+      "candles": 14356,
+      "first": "2025-05-01T00:00:00.000Z",
+      "last": "2026-12-20T03:00:00.000Z"
+    },
+    "gc4hCandles": 2863
+  },
+  "results": {
+    "GC1h-A-KZ": {
+      "strategy": "A",
+      "killzoneFilter": true,
+      "trades": 16,
+      "wins": 8,
+      "winRate": 0.5,
+      "ci95": [
+        0.2799923761135083,
+        0.7200076238864916
+      ],
+      "selectivityPct": 0.24319805441556466,
+      "profitFactor": 1.5341584258240977,
+      "expectancyR": 0.2867546170218659,
+      "avgWinR": 1.6471780302607406,
+      "avgLossR": -1.073668796217009,
+      "totalR": 4.588073872349854,
+      "returnPct": 4.523884319216842,
+      "maxDrawdownPct": 4.374981864203383,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 6,
+          "testTrades": 5,
+          "testWinRate": 0.6
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 9,
+          "testTrades": 3,
+          "testWinRate": 1
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 11,
+          "testTrades": 4,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 12,
+          "testTrades": 3,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 13,
+          "testTrades": 1,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "GC1h-A-noKZ": {
+      "strategy": "A",
+      "killzoneFilter": false,
+      "trades": 24,
+      "wins": 13,
+      "winRate": 0.5416666666666666,
+      "ci95": [
+        0.35074553553106635,
+        0.7210894164831857
+      ],
+      "selectivityPct": 0.364797081623347,
+      "profitFactor": 2.0548996540149758,
+      "expectancyR": 0.34301726315427034,
+      "avgWinR": 1.2335686851394423,
+      "avgLossR": -0.7094525991918418,
+      "totalR": 8.232414315702488,
+      "returnPct": 8.38753313225451,
+      "maxDrawdownPct": 3.236701239915759,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 10,
+          "testTrades": 6,
+          "testWinRate": 0.6666666666666666
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 13,
+          "testTrades": 6,
+          "testWinRate": 0.6666666666666666
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 18,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 19,
+          "testTrades": 7,
+          "testWinRate": 0.2857142857142857
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 21,
+          "testTrades": 3,
+          "testWinRate": 0.6666666666666666
+        }
+      ]
+    },
+    "GC1h-B": {
+      "strategy": "B",
+      "killzoneFilter": true,
+      "trades": 10,
+      "wins": 5,
+      "winRate": 0.5,
+      "ci95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ],
+      "selectivityPct": 0.15199878400972794,
+      "profitFactor": 0.8523499779915459,
+      "expectancyR": -0.08256283868743741,
+      "avgWinR": 0.9532329596825591,
+      "avgLossR": -1.1183586370574339,
+      "totalR": -0.8256283868743741,
+      "returnPct": -0.8920001554112322,
+      "maxDrawdownPct": 2.3952490031213025,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 3,
+          "testWinRate": 0.3333333333333333
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 7,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 6,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 9,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        }
+      ]
+    },
+    "GC1h-C-KZ": {
+      "strategy": "C",
+      "killzoneFilter": true,
+      "trades": 23,
+      "wins": 8,
+      "winRate": 0.34782608695652173,
+      "ci95": [
+        0.18811054636982238,
+        0.5511002309310836
+      ],
+      "selectivityPct": 0.34959720322237425,
+      "profitFactor": 1.3228788207632696,
+      "expectancyR": 0.2590969338731943,
+      "avgWinR": 3.0519725818930414,
+      "avgLossR": -1.230436745070724,
+      "totalR": 5.9592294790834694,
+      "returnPct": 5.24015003738092,
+      "maxDrawdownPct": 8.404700970747726,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 4,
+          "testWinRate": 0.25
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 13,
+          "testTrades": 5,
+          "testWinRate": 0.2
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 24,
+          "testTrades": 5,
+          "testWinRate": 0.6
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 13,
+          "testTrades": 5,
+          "testWinRate": 0.2
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 17,
+          "testTrades": 4,
+          "testWinRate": 0.5
+        }
+      ]
+    },
+    "GC1h-C-noKZ": {
+      "strategy": "C",
+      "killzoneFilter": false,
+      "trades": 21,
+      "wins": 7,
+      "winRate": 0.3333333333333333,
+      "ci95": [
+        0.17194536432683688,
+        0.5462692434278971
+      ],
+      "selectivityPct": 0.31919744642042863,
+      "profitFactor": 0.7289941929400485,
+      "expectancyR": -0.2134886758102063,
+      "avgWinR": 1.7228266059590995,
+      "avgLossR": -1.1816463166948592,
+      "totalR": -4.483262192014332,
+      "returnPct": -4.579084015266021,
+      "maxDrawdownPct": 6.8545825707808845,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 11,
+          "testTrades": 4,
+          "testWinRate": 0.25
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 26,
+          "testTrades": 10,
+          "testWinRate": 0.3
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 3,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 3,
+          "testWinRate": 0.6666666666666666
+        }
+      ]
+    },
+    "GC1h-D-KZ": {
+      "strategy": "D",
+      "killzoneFilter": true,
+      "trades": 20,
+      "wins": 6,
+      "winRate": 0.3,
+      "ci95": [
+        0.14547527396899385,
+        0.5189767762289793
+      ],
+      "selectivityPct": 0.3039975680194559,
+      "profitFactor": 0.6152057323512713,
+      "expectancyR": -0.3078933452023255,
+      "avgWinR": 1.6408573519793632,
+      "avgLossR": -1.143072215423049,
+      "totalR": -6.15786690404651,
+      "returnPct": -6.153346504685608,
+      "maxDrawdownPct": 9.178547494379421,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 6,
+          "testTrades": 7,
+          "testWinRate": 0.42857142857142855
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 9,
+          "testTrades": 4,
+          "testWinRate": 0.25
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 10,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 11,
+          "testTrades": 3,
+          "testWinRate": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 13,
+          "testTrades": 5,
+          "testWinRate": 0.2
+        }
+      ]
+    },
+    "GC1h-D-noKZ": {
+      "strategy": "D",
+      "killzoneFilter": false,
+      "trades": 43,
+      "wins": 16,
+      "winRate": 0.37209302325581395,
+      "ci95": [
+        0.2437613889377433,
+        0.5214046173472684
+      ],
+      "selectivityPct": 0.6535947712418301,
+      "profitFactor": 0.8539077122853953,
+      "expectancyR": -0.09527538737144149,
+      "avgWinR": 1.4966244717750459,
+      "avgLossR": -1.0386234520508413,
+      "totalR": -4.096841656971984,
+      "returnPct": -4.406773713406609,
+      "maxDrawdownPct": 12.810233915227432,
+      "buyHoldPct": -9.837439858297358,
+      "testCandles": 6579,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 12,
+          "testTrades": 11,
+          "testWinRate": 0.45454545454545453
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 14,
+          "testTrades": 8,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 16,
+          "testTrades": 4,
+          "testWinRate": 0.25
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 20,
+          "testTrades": 6,
+          "testWinRate": 0.3333333333333333
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 23,
+          "testTrades": 14,
+          "testWinRate": 0.2857142857142857
+        }
+      ]
+    },
+    "GC4h-A-KZ": {
+      "strategy": "A",
+      "killzoneFilter": true,
+      "trades": 3,
+      "wins": 2,
+      "winRate": 0.6666666666666666,
+      "ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "selectivityPct": 0.17462165308498254,
+      "profitFactor": 2.2760532998085337,
+      "expectancyR": 0.43983973643099583,
+      "avgWinR": 1.1767909894213209,
+      "avgLossR": -1.0340627695496543,
+      "totalR": 1.3195192092929875,
+      "returnPct": 1.3047424477049763,
+      "maxDrawdownPct": 1.0340627695496702,
+      "buyHoldPct": -10.827897909120077,
+      "testCandles": 1718,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 3,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 4,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 6,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 6,
+          "testTrades": 1,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "GC4h-A-noKZ": {
+      "strategy": "A",
+      "killzoneFilter": false,
+      "trades": 4,
+      "wins": 2,
+      "winRate": 0.5,
+      "ci95": [
+        0.15003570882017148,
+        0.8499642911798285
+      ],
+      "selectivityPct": 0.23282887077997672,
+      "profitFactor": 1.3629947446565613,
+      "expectancyR": 0.15670234474263134,
+      "avgWinR": 1.1767909894213209,
+      "avgLossR": -0.8633862999360582,
+      "totalR": 0.6268093789705254,
+      "returnPct": 0.6029945381868851,
+      "maxDrawdownPct": 1.034062769549658,
+      "buyHoldPct": -10.827897909120077,
+      "testCandles": 1718,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 7,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 7,
+          "testTrades": 1,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "GC4h-D-KZ": {
+      "strategy": "D",
+      "killzoneFilter": true,
+      "trades": 4,
+      "wins": 1,
+      "winRate": 0.25,
+      "ci95": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "selectivityPct": 0.23282887077997672,
+      "profitFactor": 0.610456306788395,
+      "expectancyR": -0.31105300695785526,
+      "avgWinR": 1.9498122870624406,
+      "avgLossR": -1.0646747716312872,
+      "totalR": -1.244212027831421,
+      "returnPct": -1.27195175805348,
+      "maxDrawdownPct": 2.1481920043326728,
+      "buyHoldPct": -10.827897909120077,
+      "testCandles": 1718,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 1,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 2,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 2,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 3,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 4,
+          "testTrades": 1,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "GC4h-D-noKZ": {
+      "strategy": "D",
+      "killzoneFilter": false,
+      "trades": 6,
+      "wins": 1,
+      "winRate": 0.16666666666666666,
+      "ci95": [
+        0.03005258587173032,
+        0.563509436563646
+      ],
+      "selectivityPct": 0.3492433061699651,
+      "profitFactor": 0.3639243065116075,
+      "expectancyR": -0.5679881688189616,
+      "avgWinR": 1.9498122870624406,
+      "avgLossR": -1.071548259995242,
+      "totalR": -3.40792901291377,
+      "returnPct": -3.3965970778364163,
+      "maxDrawdownPct": 3.3965970778364163,
+      "buyHoldPct": -10.827897909120077,
+      "testCandles": 1718,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 4,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 4,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 4,
+          "testTrades": 2,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 2,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "PAXG1h-A-KZ": {
+      "strategy": "A",
+      "killzoneFilter": true,
+      "trades": 14,
+      "wins": 5,
+      "winRate": 0.35714285714285715,
+      "ci95": [
+        0.16344490737202735,
+        0.6123599531785959
+      ],
+      "selectivityPct": 0.162526120269329,
+      "profitFactor": 0.6908063009999327,
+      "expectancyR": -0.20310523093513297,
+      "avgWinR": 1.2705881345557952,
+      "avgLossR": -1.021823767318982,
+      "totalR": -2.8434732330918617,
+      "returnPct": -2.9070166497752292,
+      "maxDrawdownPct": 5.015911316206608,
+      "buyHoldPct": -19.733932667052002,
+      "testCandles": 8614,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 5,
+          "testTrades": 8,
+          "testWinRate": 0.375
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 9,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 8,
+          "testTrades": 4,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 9,
+          "testTrades": 1,
+          "testWinRate": 0
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 12,
+          "testTrades": 0,
+          "testWinRate": 0
+        }
+      ]
+    },
+    "PAXG1h-A-noKZ": {
+      "strategy": "A",
+      "killzoneFilter": false,
+      "trades": 35,
+      "wins": 12,
+      "winRate": 0.34285714285714286,
+      "ci95": [
+        0.20831495282688925,
+        0.5084835312726328
+      ],
+      "selectivityPct": 0.4063153006733225,
+      "profitFactor": 0.6063038287533303,
+      "expectancyR": -0.28393046744774597,
+      "avgWinR": 1.2753456796150635,
+      "avgLossR": -1.097465848523994,
+      "totalR": -9.93756636067111,
+      "returnPct": -9.752484691656294,
+      "maxDrawdownPct": 13.081770873735248,
+      "buyHoldPct": -19.733932667052002,
+      "testCandles": 8614,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 9,
+          "testWinRate": 0.4444444444444444
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 11,
+          "testTrades": 3,
+          "testWinRate": 0
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.5,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 13,
+          "testTrades": 11,
+          "testWinRate": 0.2727272727272727
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "oppLiq"
+          },
+          "valTrades": 22,
+          "testTrades": 8,
+          "testWinRate": 0.5
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 3,
+            "targetMode": "2R"
+          },
+          "valTrades": 33,
+          "testTrades": 4,
+          "testWinRate": 0.25
+        }
+      ]
+    },
+    "PAXG1h-B": {
+      "strategy": "B",
+      "killzoneFilter": true,
+      "trades": 6,
+      "wins": 4,
+      "winRate": 0.6666666666666666,
+      "ci95": [
+        0.29998832134152864,
+        0.9032306674407831
+      ],
+      "selectivityPct": 0.06965405154399815,
+      "profitFactor": 3.874806527665834,
+      "expectancyR": 0.883484494377853,
+      "avgWinR": 1.7862061949016035,
+      "avgLossR": -0.9219589066696479,
+      "totalR": 5.300906966267118,
+      "returnPct": 5.367154731423041,
+      "maxDrawdownPct": 1.047928546143514,
+      "buyHoldPct": -19.733932667052002,
+      "testCandles": 8614,
+      "folds": [
+        {
+          "fold": 0,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 7,
+          "testTrades": 3,
+          "testWinRate": 0.6666666666666666
+        },
+        {
+          "fold": 1,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 2,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 9,
+          "testTrades": 0,
+          "testWinRate": 0
+        },
+        {
+          "fold": 3,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.25,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 1,
+          "testWinRate": 1
+        },
+        {
+          "fold": 4,
+          "params": {
+            "dispK": 1.2,
+            "fvgMinAtr": 0.1,
+            "fractalN": 2,
+            "targetMode": "2R"
+          },
+          "valTrades": 8,
+          "testTrades": 1,
+          "testWinRate": 0
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "GC1h-A-KZ": {
+      "trades": 16,
+      "wins": 8,
+      "winRate": 0.5,
+      "ci95": [
+        0.2799923761135083,
+        0.7200076238864916
+      ],
+      "selectivityPct": 0.24319805441556466,
+      "profitFactor": 1.4783730072353807,
+      "expectancyR": 0.2627253729826395,
+      "avgWinR": 1.62386294317927,
+      "avgLossR": -1.098412197213991,
+      "totalR": 4.203605967722232
+    },
+    "GC1h-A-noKZ": {
+      "trades": 24,
+      "wins": 12,
+      "winRate": 0.5,
+      "ci95": [
+        0.31427131627763083,
+        0.6857286837223692
+      ],
+      "selectivityPct": 0.364797081623347,
+      "profitFactor": 1.9510295407478313,
+      "expectancyR": 0.3196656478338326,
+      "avgWinR": 1.3115830694295345,
+      "avgLossR": -0.6722517737618691,
+      "totalR": 7.671975548011983
+    },
+    "GC1h-B": {
+      "trades": 10,
+      "wins": 5,
+      "winRate": 0.5,
+      "ci95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ],
+      "selectivityPct": 0.15199878400972794,
+      "profitFactor": 0.8168247607831755,
+      "expectancyR": -0.10513785189364518,
+      "avgWinR": 0.9376725925345019,
+      "avgLossR": -1.1479482963217924,
+      "totalR": -1.0513785189364517
+    }
+  },
+  "m15": {
+    "params": {
+      "dispK": 1.2,
+      "fvgMinAtr": 0.1,
+      "fractalN": 3,
+      "targetMode": "2R"
+    },
+    "trades": 0,
+    "wins": 0,
+    "winRate": 0,
+    "ci95": [
+      0,
+      0
+    ],
+    "selectivityPct": 0,
+    "profitFactor": 0,
+    "expectancyR": 0,
+    "avgWinR": 0,
+    "avgLossR": 0,
+    "totalR": 0,
+    "setupsTest": 3,
+    "noKz": {
+      "trades": 1,
+      "wins": 1,
+      "winRate": 1,
+      "ci95": [
+        0.20654329147389294,
+        1
+      ],
+      "selectivityPct": 0.05405405405405406,
+      "profitFactor": null,
+      "expectancyR": 1.8574086542667307,
+      "avgWinR": 1.8574086542667307,
+      "avgLossR": 0,
+      "totalR": 1.8574086542667307
+    },
+    "candles": 3699,
+    "range": [
+      "2026-10-22T03:30:00.000Z",
+      "2026-12-18T21:45:00.000Z"
+    ]
+  },
+  "diagnostics": {
+    "sessionSweeps": 2423,
+    "pReversalAfterSessionSweep": 0.5356995460173339,
+    "roundSweeps": 8737,
+    "pReversalAfterRoundSweep": 0.533592766395788,
+    "sweepByKind": {
+      "round10": {
+        "n": 8737,
+        "pReversal6": 0.534
+      },
+      "priorDayHigh": {
+        "n": 290,
+        "pReversal6": 0.531
+      },
+      "asianHigh": {
+        "n": 432,
+        "pReversal6": 0.535
+      },
+      "londonHigh": {
+        "n": 557,
+        "pReversal6": 0.535
+      },
+      "londonLow": {
+        "n": 619,
+        "pReversal6": 0.523
+      },
+      "equalLows": {
+        "n": 304,
+        "pReversal6": 0.49
+      },
+      "round50": {
+        "n": 2764,
+        "pReversal6": 0.516
+      },
+      "priorDayLow": {
+        "n": 381,
+        "pReversal6": 0.483
+      },
+      "asianLow": {
+        "n": 419,
+        "pReversal6": 0.53
+      },
+      "equalHighs": {
+        "n": 245,
+        "pReversal6": 0.51
+      }
+    },
+    "fvgCount": 1023,
+    "pFvgFill24": 0.8377321603128055,
+    "bosCount": 591,
+    "pContinuationAfterBos": 0.5025380710659898,
+    "pContinuationAfterDispBos": 0.5327102803738317,
+    "kzSplit": {
+      "inKZ": {
+        "trades": 9,
+        "wins": 4,
+        "winRate": 0.4444444444444444,
+        "ci95": [
+          0.188775429471914,
+          0.7333526542559703
+        ],
+        "selectivityPct": 0,
+        "profitFactor": 1.4897537041820892,
+        "expectancyR": 0.2306823506646102,
+        "avgWinR": 1.5788236776553126,
+        "avgLossR": -0.8478307109279516,
+        "totalR": 2.076141155981492
+      },
+      "notKZ": {
+        "trades": 15,
+        "wins": 9,
+        "winRate": 0.6,
+        "ci95": [
+          0.357464427565077,
+          0.8017577191740534
+        ],
+        "selectivityPct": 0,
+        "profitFactor": 2.726949596891369,
+        "expectancyR": 0.4104182106480663,
+        "avgWinR": 1.0801220217990553,
+        "avgLossR": -0.5941375060784171,
+        "totalR": 6.156273159720994
+      }
+    },
+    "hourHeat": {
+      "0": {
+        "n": 3,
+        "expR": 0.985,
+        "winRate": 0.67
+      },
+      "1": {
+        "n": 5,
+        "expR": 1.246,
+        "winRate": 0.8
+      },
+      "2": {
+        "n": 8,
+        "expR": 0.152,
+        "winRate": 0.5
+      },
+      "3": {
+        "n": 7,
+        "expR": 0.197,
+        "winRate": 0.43
+      },
+      "4": {
+        "n": 6,
+        "expR": -0.246,
+        "winRate": 0.5
+      },
+      "6": {
+        "n": 6,
+        "expR": -0.447,
+        "winRate": 0.17
+      },
+      "8": {
+        "n": 4,
+        "expR": 0.832,
+        "winRate": 0.75
+      },
+      "9": {
+        "n": 1,
+        "expR": 1.528,
+        "winRate": 1
+      },
+      "10": {
+        "n": 2,
+        "expR": -1.085,
+        "winRate": 0
+      },
+      "11": {
+        "n": 1,
+        "expR": 1.948,
+        "winRate": 1
+      },
+      "12": {
+        "n": 5,
+        "expR": -0.499,
+        "winRate": 0.2
+      },
+      "13": {
+        "n": 3,
+        "expR": -0.542,
+        "winRate": 0.33
+      },
+      "14": {
+        "n": 5,
+        "expR": -0.276,
+        "winRate": 0.2
+      },
+      "15": {
+        "n": 4,
+        "expR": -1.257,
+        "winRate": 0
+      },
+      "16": {
+        "n": 4,
+        "expR": 0.983,
+        "winRate": 1
+      },
+      "17": {
+        "n": 7,
+        "expR": -0.244,
+        "winRate": 0.29
+      },
+      "18": {
+        "n": 4,
+        "expR": -0.335,
+        "winRate": 0.25
+      },
+      "19": {
+        "n": 3,
+        "expR": -0.776,
+        "winRate": 0
+      },
+      "20": {
+        "n": 3,
+        "expR": -0.283,
+        "winRate": 0.33
+      },
+      "21": {
+        "n": 1,
+        "expR": 1.98,
+        "winRate": 1
+      },
+      "22": {
+        "n": 2,
+        "expR": 0.376,
+        "winRate": 0.5
+      },
+      "23": {
+        "n": 4,
+        "expR": -0.627,
+        "winRate": 0.25
+      }
+    },
+    "roundPoolShareOfASweeps": 0.879
+  },
+  "verdict": {
+    "hit": [],
+    "closest": "GC1h-A-noKZ",
+    "bestPF": "GC1h-A-noKZ"
+  }
+}
