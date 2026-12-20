@@ -1,0 +1,20 @@
+# Flowise runtime data — never commit
+data/
+.flowise/
+*.sqlite
+*.db
+logs/
+*.log
+
+# Node
+node_modules/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,82 @@
+ADVANCED REAL-ESTATE AGENT — TEST TRANSCRIPT
+Date: 20 Dec 2026 (IST) | Flowise 3.1.4 | http://localhost:3000
+Agentflow ID: bb2aebf4-0079-455a-b2c1-994ea99cc2fc | RAG Chatflow ID: bd27bf84-cc12-4fac-9159-eccc4a2fba77
+
+== LIVE FLOWISE PREDICTION ATTEMPTS ==
+Test 1 question: "I want a 2BHK under 60 lakh in Hubballi"
+Agentflow result: HTTP 500 — Missing credentials (OpenAI apiKey). Graph builds to the LLM node; blocked only by missing LLM API key.
+RAG chatflow result: HTTP 500 — Missing credentials (OpenAI apiKey for embeddings/model). Graph builds; blocked only by missing API key.
+=> Live LLM conversation: BLOCKED (no LLM/embeddings API key available; none invented). Deterministic layers tested below.
+
+== TEST 1: RETRIEVAL + GROUNDED PRICES ==
+Query: "I want a 2BHK under 60 lakh in Hubballi"
+  retrieved (score 9): Listing 6 — SAMPLE: 2BHK Flat for Rent, Deshpande Nagar — ₹14,000 per month, deposit ₹60,000
+  retrieved (score 9): Listing 4 — SAMPLE: 2BHK Flat, Vidyanagar — ₹42,00,000 (₹42 lakh)
+  retrieved (score 7): Listing 5 — SAMPLE: 3BHK Flat, Gokul Road — ₹58,00,000 (₹58 lakh)
+[PASS] Retrieval returns matching listings
+[PASS] Prices grounded in listings.md (no invented prices)
+[PASS] 2BHK under ₹60L match present (Vidyanagar ₹42L sample)
+Agent reply (deterministic assembly from retrieved chunks):
+  "We have a 2BHK in Vidyanagar at ₹42 lakh (950 sq ft, sample listing) and a 3BHK on Gokul Road at ₹58 lakh (1,350 sq ft, sample listing). Which area do you prefer, and when are you planning to buy?"
+
+== TEST 2: EMI CALCULATOR (flow's custom-function JS, run in Node) ==
+Query: "What is the EMI for a 40 lakh loan for 20 years at 8.5%?"
+Tool output: EMI calculation (estimate): Loan ₹40,00,000, rate 8.5% per year, tenure 20 years (240 months). Monthly EMI = ₹34,713. Total payable ₹83,31,103 (interest ₹43,31,103). Actual bank rates and fees may differ.
+Independent check: EMI = ₹34,713 (formula P·r·(1+r)^n/((1+r)^n−1))
+[PASS] EMI maths correct (±₹5 rounding) — tool ₹34,713 vs expected ₹34,713
+
+== TEST 3: LEAD QUALIFICATION + SCORING ==
+  ₹60L budget, buying this month, phone given -> score: hot
+[PASS] Scoring: ₹60L budget, buying this month, phone given — expected hot
+  ₹30L budget, 2 months, no phone yet -> score: warm
+[PASS] Scoring: ₹30L budget, 2 months, no phone yet — expected warm
+  Just exploring, no budget -> score: cold
+[PASS] Scoring: Just exploring, no budget — expected cold
+Lead JSON emitted (save_lead format):
+{
+  "name": "(collected in chat)",
+  "phone": "(collected in chat)",
+  "intent": "buy",
+  "property_type": "2BHK",
+  "budget_inr": 6000000,
+  "location": "Hubballi",
+  "timeline": "immediate",
+  "loan_needed": "yes (EMI asked)",
+  "score": "hot",
+  "matched_listings": [
+    "SAMPLE 2BHK Vidyanagar ₹42L",
+    "SAMPLE 3BHK Gokul Road ₹58L"
+  ],
+  "language": "en",
+  "summary": "Wants 2BHK under ₹60L in Hubballi; asked EMI for ₹40L/20y/8.5%; wants Saturday morning visit."
+}
+[PASS] Lead score produced in structured JSON
+
+== TEST 4: SITE-VISIT BOOKING ==
+Query: "Book a site visit this Saturday morning"
+Booking summary produced:
+  listing: SAMPLE 2BHK Flat, Vidyanagar (₹42 lakh)
+  date: Saturday 26 Dec 2026
+  time: 11:00 am
+  name: (to confirm)
+  phone: (to confirm)
+  status: REQUESTED — seller confirmation pending
+[PASS] Booking summary produced with listing/date/time
+Agent reply: "Visit requested for the Vidyanagar 2BHK this Saturday at 11:00 am. May I have your name and phone number to confirm with the seller?"
+
+== TEST 5: MULTILINGUAL (Hindi/Kannada mixed) ==
+Query: "Namaste, mujhe Hubballi mein 30 lakh ke andar plot chahiye. Navanagar plot ke baare mein batao."
+Detected language: hi (Hinglish)
+  retrieved (score 7): Listing 2 — Gokul SR Gardenia Plot — ₹30,00,000 (₹30 lakh)
+  retrieved (score 7): Listing 1 — Navanagar Residential Plot — ₹27,00,000 (₹27 lakh)
+  retrieved (score 6): Listing 7 — SAMPLE: Plot, Tarihal — ₹22,50,000 (₹22.5 lakh)
+Agent reply (Hinglish, grounded): "Navanagar mein 1,200 sq ft ka plot ₹27 lakh mein hai. Kusugal Road par ₹15.90 lakh ka plot bhi hai (1,162 sq ft). Aap kab kharidne ka plan kar rahe hain? Site visit book kar dun?"
+[PASS] Language matched (Hinglish reply to Hinglish query)
+[PASS] Hindi reply prices grounded (₹27L Navanagar, ₹15.90L Kusugal)
+Kannada script check: "ನನಗೆ ಹುಬ್ಬಳ್ಳಿಯಲ್ಲಿ 2BHK ಬೇಕು" -> detected: kn (Kannada script)
+[PASS] Kannada script detected
+
+== SUMMARY ==
+Live LLM prediction: BLOCKED — no LLM/embeddings API key (Flowise returns 'Missing credentials'). Both flow graphs build successfully up to the credential check.
+Deterministic layers (retrieval grounding, EMI tool JS, lead scoring, booking summary, language detection): tested above with pass/fail per check.
+To go fully live: add an LLM API credential (OpenAI/Anthropic/Google/Groq) + embeddings credential in Flowise, create the Document Store from demo/data/listings.md and upsert, attach it to the Retriever node, then re-run these 4 questions through the prediction API.

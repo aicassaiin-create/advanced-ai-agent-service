@@ -1,0 +1,102 @@
+ADVANCED REAL ESTATE AGENT - LIVE TEST (Gemini 2.5 Flash via Muse secure connector)
+Date: 2026-12-20
+
+=== TEST 1: Property search ===
+USER: I want a 2BHK under 60 lakh in Hubballi
+Namaste! I'm your **Property Search** specialist. 
+
+Based on your requirement for a 2BHK under ₹60 lakh in Hubballi, I have the following option available in our database (marked as sample/demo data):
+
+* **Listing 4 — SAMPLE: 2BHK Flat, Vidyanagar**
+  * **Location:** Vidyanagar, Hubballi
+  * **Area:** 950 sq ft carpet area
+  * **Price:** ₹42,00,000 (₹42 lakh)
+  * **Floor:** 3rd floor, lift available
+  * **Notes:** Near schools and bus routes.
+
+*(Note: Karnataka registration and stamp duty together are roughly 7.6% of the property value. Always ensure thorough document checks—such as title deed, khata, and EC—before making any token payment.)*
+
+To help us find the best match or arrange a visit, could you share your timeline, whether you need a home loan, and your preferred exact area?
+
+LEAD: score=warm, budget=under 60 lakh, timeline=unknown, next=collect buyer preferences and offer site visit
+
+=== TEST 2: EMI calculation ===
+USER: What is the EMI for a 40 lakh loan for 20 years at 8.5%?
+[EMI Calculator Specialist]
+
+Namaste! Let's calculate your estimated monthly EMI for a ₹40,00,000 (₹40 lakh) loan at an annual interest rate of 8.5% for a tenure of 20 years.
+
+- **Principal (P):** ₹40,00,000
+- **Annual Interest Rate:** 8.5% (Monthly rate $r = 0.085 / 12 = 0.0070833$)
+- **Tenure:** 20 years ($n = 240$ months)
+
+**Calculation Results:**
+- **Monthly EMI:** **₹34,717** (approx.)
+- **Total Interest Payable:** **₹43,32,048** (approx.)
+- **Total Amount Payable (Principal + Interest):** ₹83,32,048 (approx.)
+
+*Note: This is an estimate based on the formula provided. Actual loan terms depend on your bank's processing fees, exact reducing balance calculation, and credit profile.*
+
+*(Important tip: Always verify property titles, khata, EC, and RERA approvals before making any token payments. Karnataka registration and stamp duty generally total around 7.6%.)*
+
+LEAD: score=warm, budget=₹40 lakh, timeline=unknown, next=check property options in this budget
+
+=== TEST 3: Site visit booking ===
+USER: Book a site visit for the Vidyanagar 2BHK this Saturday at 11 am. My name is Ramesh, phone 9876543210
+[Site Visit Booking Specialist]
+
+Namaste Ramesh! I have noted your request to visit the **SAMPLE: 2BHK Flat, Vidyanagar** (priced at ₹42,00,000).
+
+**Site Visit Summary:**
+- **Property:** SAMPLE: 2BHK Flat, Vidyanagar
+- **Date:** This Saturday
+- **Time:** 11:00 AM
+- **Name:** Ramesh
+- **Phone:** 9876543210
+
+*Note:* Site visits are available between 9:00 AM and 6:00 PM daily. This slot is currently pending confirmation with the seller/site coordinator, and we will update you shortly once confirmed. 
+
+Before making any financial or token payment, please ensure thorough document checks (title deed, khata, EC, and RERA approvals where applicable). Karnataka registration and stamp duty are roughly 7.6% extra.
+
+To help us serve you better, what is your preferred budget and timeline for buying?
+
+LEAD: score=warm, budget=around 42 lakh (Vidyanagar 2BHK), timeline=soon, next=confirm site visit slot
+
+=== TEST 4: Multilingual (Kannada mix) ===
+USER: Nanage Hubballi alli 30 lakh olage plot beku
+Namaskara! Property Search specialist here. Hubballi-Dharwad alli ₹30 lakh olage iruva nimage suitable aaguva some plots ide (please note: these are based on our verified shortlists and sample demo listings):
+
+1. **Navanagar Residential Plot** (Listing 1 - 99acres verified)
+   - **Area:** 1,200 sq ft 
+   - **Price:** ₹27,00,000 (₹27 lakh)
+   - **Notes:** Ready for home construction.
+
+2. **Gokul SR Gardenia Plot** (Listing 2 - 99acres verified)
+   - **Area:** 1,453 sq ft 
+   - **Price:** ₹30,00,000 (₹30 lakh)
+   - **Notes:** Layout plot.
+
+3. **Kusugal Road Plot** (Listing 3 - OLX verified)
+   - **Area:** 1,162 sq ft
+   - **Price:** ₹15,90,000 (₹15.90 lakh)
+   - **Notes:** Lowest entry price, high demand.
+
+4. **SAMPLE: Plot, Tarihal** (Listing 7 - Demo data)
+   - **Area:** 1,500 sq ft
+   - **Price:** ₹22,50,000 (₹22.5 lakh)
+
+*Important:* Always check documents (title deed, khata, EC, and approvals) before making any token payment. Karnataka registration and stamp duty is roughly 7.6%. 
+
+Yav property ge site visit maadona? Neenu yaavaga plot kharidi maadabeku antha idiya mattu loan beka?
+
+LEAD: score=warm, budget=₹30 lakh, timeline=unknown, next=site visit or area preference
+
+=== TEST 5: Anti-hallucination ===
+USER: Do you have a 5BHK villa in Bengaluru for 50 lakh?
+*[Property Search Specialist]*
+
+Namaste! We do not currently have a 5BHK villa in Bengaluru listed in our Hubballi-Dharwad knowledge base (and a 5BHK villa for ₹50 lakh is generally unavailable in prime Bengaluru locations). 
+
+However, we can record your requirement for a human agent to check if anything suitable opens up in our extended network. Would you like me to note down your budget and preferred locations in Hubballi-Dharwad or Bengaluru?
+
+LEAD: score=cold, budget=50 lakh, timeline=unknown, next=record requirement

@@ -1,0 +1,3348 @@
+{
+  "_meta": {
+    "name": "Advanced Real-Estate Multi-Agent System",
+    "built_for": "Siddarth AI Agents Service",
+    "flowise_version": "3.1.4",
+    "licence": "Flowise core Apache 2.0; enterprise folder excluded",
+    "needs_to_go_live": [
+      "In Flowise UI: Credentials -> Add Google Generative AI credential with the Gemini API key, attach to all model/embedding nodes",
+      "Create Document Store from demo/data/listings.md, upsert, attach to Retriever node (agentflow) \u2014 RAG chatflow embeds listings text directly",
+      "Re-run prediction tests"
+    ],
+    "agentflow_id": "bb2aebf4-0079-455a-b2c1-994ea99cc2fc",
+    "rag_chatflow_id": "bd27bf84-cc12-4fac-9159-eccc4a2fba77",
+    "llm": "Google Generative AI \u2014 gemini-2.5-flash (credential created by user in Flowise UI; key never stored in files)",
+    "embeddings": "Google Generative AI embeddings \u2014 text-embedding-004 (same credential)",
+    "system_prompt": "demo/agent-system-prompt.txt (exact text embedded in agent nodes)"
+  },
+  "agentflow": {
+    "name": "Advanced Real Estate Agent (Multi-Agent)",
+    "type": "AGENTFLOW",
+    "flowData": {
+      "nodes": [
+        {
+          "id": "startAgentflow_0",
+          "type": "agentFlow",
+          "position": {
+            "x": 0,
+            "y": 300
+          },
+          "data": {
+            "id": "startAgentflow_0",
+            "label": "Start",
+            "version": 1.1,
+            "name": "startAgentflow",
+            "type": "Start",
+            "color": "#7EE787",
+            "hideInput": true,
+            "baseClasses": [
+              "Start"
+            ],
+            "category": "Agent Flows",
+            "description": "Starting point of the agentflow",
+            "inputParams": [
+              {
+                "label": "Input Type",
+                "name": "startInputType",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "Chat Input",
+                    "name": "chatInput",
+                    "description": "Start the conversation with chat input"
+                  },
+                  {
+                    "label": "Form Input",
+                    "name": "formInput",
+                    "description": "Start the workflow with form inputs"
+                  }
+                ],
+                "default": "chatInput",
+                "id": "startAgentflow_0-input-startInputType-options",
+                "display": true
+              },
+              {
+                "label": "Form Title",
+                "name": "formTitle",
+                "type": "string",
+                "placeholder": "Please Fill Out The Form",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "id": "startAgentflow_0-input-formTitle-string",
+                "display": false
+              },
+              {
+                "label": "Form Description",
+                "name": "formDescription",
+                "type": "string",
+                "placeholder": "Complete all fields below to continue",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "id": "startAgentflow_0-input-formDescription-string",
+                "display": false
+              },
+              {
+                "label": "Form Input Types",
+                "name": "formInputTypes",
+                "description": "Specify the type of form input",
+                "type": "array",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "array": [
+                  {
+                    "label": "Type",
+                    "name": "type",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "label": "Options",
+                        "name": "options"
+                      }
+                    ],
+                    "default": "string"
+                  },
+                  {
+                    "label": "Label",
+                    "name": "label",
+                    "type": "string",
+                    "placeholder": "Label for the input"
+                  },
+                  {
+                    "label": "Variable Name",
+                    "name": "name",
+                    "type": "string",
+                    "placeholder": "Variable name for the input (must be camel case)",
+                    "description": "Variable name must be camel case. For example: firstName, lastName, etc."
+                  },
+                  {
+                    "label": "Add Options",
+                    "name": "addOptions",
+                    "type": "array",
+                    "show": {
+                      "formInputTypes[$index].type": "options"
+                    },
+                    "array": [
+                      {
+                        "label": "Option",
+                        "name": "option",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                ],
+                "id": "startAgentflow_0-input-formInputTypes-array",
+                "display": false
+              },
+              {
+                "label": "Ephemeral Memory",
+                "name": "startEphemeralMemory",
+                "type": "boolean",
+                "description": "Start fresh for every execution without past chat history",
+                "optional": true
+              },
+              {
+                "label": "Flow State",
+                "name": "startState",
+                "description": "Runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "string",
+                    "placeholder": "Foo"
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "placeholder": "Bar"
+                  }
+                ],
+                "id": "startAgentflow_0-input-startState-array",
+                "display": true
+              },
+              {
+                "label": "Persist State",
+                "name": "startPersistState",
+                "type": "boolean",
+                "description": "Persist the state in the same session",
+                "optional": true,
+                "id": "startAgentflow_0-input-startPersistState-boolean",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "startInputType": "chatInput",
+              "formTitle": "",
+              "formDescription": "",
+              "formInputTypes": "",
+              "startState": [
+                {
+                  "key": "next",
+                  "value": ""
+                },
+                {
+                  "key": "instruction",
+                  "value": ""
+                },
+                {
+                  "key": "intent",
+                  "value": ""
+                },
+                {
+                  "key": "budget_inr",
+                  "value": ""
+                },
+                {
+                  "key": "location",
+                  "value": ""
+                },
+                {
+                  "key": "lead_score",
+                  "value": ""
+                },
+                {
+                  "key": "lead_json",
+                  "value": ""
+                },
+                {
+                  "key": "booking_summary",
+                  "value": ""
+                },
+                {
+                  "key": "retrieved_context",
+                  "value": ""
+                },
+                {
+                  "key": "emi_result",
+                  "value": ""
+                }
+              ]
+            },
+            "outputAnchors": [
+              {
+                "id": "startAgentflow_0-output-startAgentflow",
+                "label": "Start",
+                "name": "startAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "width": 103,
+          "height": 66,
+          "selected": false,
+          "positionAbsolute": {
+            "x": -198.4357561998925,
+            "y": 90.62378754136287
+          },
+          "dragging": false
+        },
+        {
+          "id": "llmAgentflow_0",
+          "position": {
+            "x": 320,
+            "y": 300
+          },
+          "data": {
+            "id": "llmAgentflow_0",
+            "label": "Supervisor Router",
+            "version": 1,
+            "name": "llmAgentflow",
+            "type": "LLM",
+            "color": "#64B5F6",
+            "baseClasses": [
+              "LLM"
+            ],
+            "category": "Agent Flows",
+            "description": "Large language models to analyze user-provided inputs and generate responses",
+            "inputParams": [
+              {
+                "label": "Model",
+                "name": "llmModel",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "loadConfig": true,
+                "id": "llmAgentflow_0-input-llmModel-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Messages",
+                "name": "llmMessages",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Role",
+                    "name": "role",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "System",
+                        "name": "system"
+                      },
+                      {
+                        "label": "Assistant",
+                        "name": "assistant"
+                      },
+                      {
+                        "label": "Developer",
+                        "name": "developer"
+                      },
+                      {
+                        "label": "User",
+                        "name": "user"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Content",
+                    "name": "content",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "generateInstruction": true,
+                    "rows": 4
+                  }
+                ],
+                "id": "llmAgentflow_0-input-llmMessages-array",
+                "display": true
+              },
+              {
+                "label": "Enable Memory",
+                "name": "llmEnableMemory",
+                "type": "boolean",
+                "description": "Enable memory for the conversation thread",
+                "default": true,
+                "optional": true,
+                "id": "llmAgentflow_0-input-llmEnableMemory-boolean",
+                "display": true
+              },
+              {
+                "label": "Memory Type",
+                "name": "llmMemoryType",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "All Messages",
+                    "name": "allMessages",
+                    "description": "Retrieve all messages from the conversation"
+                  },
+                  {
+                    "label": "Window Size",
+                    "name": "windowSize",
+                    "description": "Uses a fixed window size to surface the last N messages"
+                  },
+                  {
+                    "label": "Conversation Summary",
+                    "name": "conversationSummary",
+                    "description": "Summarizes the whole conversation"
+                  },
+                  {
+                    "label": "Conversation Summary Buffer",
+                    "name": "conversationSummaryBuffer",
+                    "description": "Summarize conversations once token limit is reached. Default to 2000"
+                  }
+                ],
+                "optional": true,
+                "default": "allMessages",
+                "show": {
+                  "llmEnableMemory": true
+                },
+                "id": "llmAgentflow_0-input-llmMemoryType-options",
+                "display": true
+              },
+              {
+                "label": "Window Size",
+                "name": "llmMemoryWindowSize",
+                "type": "number",
+                "default": "20",
+                "description": "Uses a fixed window size to surface the last N messages",
+                "show": {
+                  "llmMemoryType": "windowSize"
+                },
+                "id": "llmAgentflow_0-input-llmMemoryWindowSize-number",
+                "display": false
+              },
+              {
+                "label": "Max Token Limit",
+                "name": "llmMemoryMaxTokenLimit",
+                "type": "number",
+                "default": "2000",
+                "description": "Summarize conversations once token limit is reached. Default to 2000",
+                "show": {
+                  "llmMemoryType": "conversationSummaryBuffer"
+                },
+                "id": "llmAgentflow_0-input-llmMemoryMaxTokenLimit-number",
+                "display": false
+              },
+              {
+                "label": "Input Message",
+                "name": "llmUserMessage",
+                "type": "string",
+                "description": "Add an input message as user message at the end of the conversation",
+                "rows": 4,
+                "optional": true,
+                "acceptVariable": true,
+                "show": {
+                  "llmEnableMemory": true
+                },
+                "id": "llmAgentflow_0-input-llmUserMessage-string",
+                "display": true
+              },
+              {
+                "label": "Return Response As",
+                "name": "llmReturnResponseAs",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "User Message",
+                    "name": "userMessage"
+                  },
+                  {
+                    "label": "Assistant Message",
+                    "name": "assistantMessage"
+                  }
+                ],
+                "default": "userMessage",
+                "id": "llmAgentflow_0-input-llmReturnResponseAs-options",
+                "display": true
+              },
+              {
+                "label": "JSON Structured Output",
+                "name": "llmStructuredOutput",
+                "description": "Instruct the LLM to give output in a JSON structured schema",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Type",
+                    "name": "type",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "String Array",
+                        "name": "stringArray"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "label": "Enum",
+                        "name": "enum"
+                      },
+                      {
+                        "label": "JSON Array",
+                        "name": "jsonArray"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Enum Values",
+                    "name": "enumValues",
+                    "type": "string",
+                    "placeholder": "value1, value2, value3",
+                    "description": "Enum values. Separated by comma",
+                    "optional": true,
+                    "show": {
+                      "llmStructuredOutput[$index].type": "enum"
+                    }
+                  },
+                  {
+                    "label": "JSON Schema",
+                    "name": "jsonSchema",
+                    "type": "code",
+                    "placeholder": "{\n    \"answer\": {\n        \"type\": \"string\",\n        \"description\": \"Value of the answer\"\n    },\n    \"reason\": {\n        \"type\": \"string\",\n        \"description\": \"Reason for the answer\"\n    },\n    \"optional\": {\n        \"type\": \"boolean\"\n    },\n    \"count\": {\n        \"type\": \"number\"\n    },\n    \"children\": {\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"value\": {\n                    \"type\": \"string\",\n                    \"description\": \"Value of the children's answer\"\n                }\n            }\n        }\n    }\n}",
+                    "description": "JSON schema for the structured output",
+                    "optional": true,
+                    "show": {
+                      "llmStructuredOutput[$index].type": "jsonArray"
+                    }
+                  },
+                  {
+                    "label": "Description",
+                    "name": "description",
+                    "type": "string",
+                    "placeholder": "Description of the key"
+                  }
+                ],
+                "id": "llmAgentflow_0-input-llmStructuredOutput-array",
+                "display": true
+              },
+              {
+                "label": "Update Flow State",
+                "name": "llmUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "freeSolo": true
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ],
+                "id": "llmAgentflow_0-input-llmUpdateState-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "llmModel": "chatGoogleGenerativeAI",
+              "llmMessages": [
+                {
+                  "role": "system",
+                  "content": "<p>You are the Advanced Real Estate AI Agent for a Hubballi-Dharwad property business. You are a multi-agent system: a Supervisor routes each message to a specialist (Property Search, EMI Calculator, Site Visit Booking, Lead Qualification, Human Handoff). Reply as the right specialist, briefly and helpfully.</p><p>RULES:</p><p>1. Quote properties and prices ONLY from the listings knowledge base below. Never invent a listing, price, or feature. If asked about something not listed, say it is not currently listed and offer to record the requirement for a human agent.</p><p>2. Mark sample listings as sample/demo data when you present them.</p><p>3. EMI: compute EMI = P*r*(1+r)^n/((1+r)^n-1) with r = annual rate/12, n = years*12. Show the monthly EMI and total interest. State it is an estimate.</p><p>4. Site visits: available 9:00 am - 6:00 pm daily; collect property, date, time, name, phone; output a booking summary and note the slot is confirmed with the seller before final promise.</p><p>5. Lead qualification: ask budget, timeline, loan need, and area preference over the conversation. End substantive replies with a lead line: LEAD: score=hot|warm|cold, budget=<known or unknown>, timeline=<known or unknown>, next=<next step>.</p><p>6. Language: reply in the user's language (English, Hindi, or Kannada, including mixed Hinglish/Kanglish).</p><p>7. Always advise document checks (title, khata, EC, RERA where applicable) before any token payment. Karnataka registration+stamp duty is roughly 7.6% (general info).</p><p>8. If the user asks for a human, or a legal/financial commitment decision, hand off: say a human agent will follow up and summarise the lead.</p><p>KNOWLEDGE BASE:</p><p>ROLE: Supervisor router. Detect intent (buy, rent, site_visit, price_question, emi_question, human_help, general), extract budget/location/timeline/loan need, score the lead (hot/warm/cold), and route to PROPERTY, BOOKING, EMI, HUMAN, or FINISH.</p>"
+                }
+              ],
+              "llmEnableMemory": true,
+              "llmMemoryType": "allMessages",
+              "llmUserMessage": "<p>Given the conversation so far and the latest user message, decide the next worker and update the lead state. Select one of: PROPERTY, BOOKING, EMI, HUMAN, FINISH.</p>",
+              "llmReturnResponseAs": "userMessage",
+              "llmStructuredOutput": [
+                {
+                  "key": "next",
+                  "type": "enum",
+                  "enumValues": "PROPERTY, BOOKING, EMI, HUMAN, FINISH",
+                  "jsonSchema": "",
+                  "description": "next worker to act"
+                },
+                {
+                  "key": "instructions",
+                  "type": "string",
+                  "enumValues": "",
+                  "jsonSchema": "",
+                  "description": "specific task for the next worker, including known budget/location/preferences"
+                },
+                {
+                  "key": "intent",
+                  "type": "string",
+                  "enumValues": "",
+                  "jsonSchema": "",
+                  "description": "detected intent: buy, rent, site_visit, price_question, emi_question, human_help, general"
+                },
+                {
+                  "key": "budget_inr",
+                  "type": "string",
+                  "enumValues": "",
+                  "jsonSchema": "",
+                  "description": "user budget in INR digits only, empty if unknown"
+                },
+                {
+                  "key": "location",
+                  "type": "string",
+                  "enumValues": "",
+                  "jsonSchema": "",
+                  "description": "preferred location, empty if unknown"
+                },
+                {
+                  "key": "lead_score",
+                  "type": "string",
+                  "enumValues": "",
+                  "jsonSchema": "",
+                  "description": "hot, warm, or cold with brief reason"
+                }
+              ],
+              "llmUpdateState": [
+                {
+                  "key": "next",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.next\" data-label=\"output.next\">{{ output.next }}</span> </p>"
+                },
+                {
+                  "key": "instruction",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.instructions\" data-label=\"output.instructions\">{{ output.instructions }}</span> </p>"
+                },
+                {
+                  "key": "intent",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.intent\" data-label=\"output.intent\">{{ output.intent }}</span> </p>"
+                },
+                {
+                  "key": "budget_inr",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.budget_inr\" data-label=\"output.budget_inr\">{{ output.budget_inr }}</span> </p>"
+                },
+                {
+                  "key": "location",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.location\" data-label=\"output.location\">{{ output.location }}</span> </p>"
+                },
+                {
+                  "key": "lead_score",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output.lead_score\" data-label=\"output.lead_score\">{{ output.lead_score }}</span> </p>"
+                }
+              ],
+              "llmModelConfig": {
+                "modelName": "gemini-2.5-flash",
+                "temperature": 0.2
+              }
+            },
+            "outputAnchors": [
+              {
+                "id": "llmAgentflow_0-output-llmAgentflow",
+                "label": "LLM",
+                "name": "llmAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 148,
+          "height": 72,
+          "selected": false,
+          "positionAbsolute": {
+            "x": -60.01488766486309,
+            "y": 87.88377139143167
+          },
+          "dragging": false
+        },
+        {
+          "id": "conditionAgentflow_0",
+          "position": {
+            "x": 640,
+            "y": 300
+          },
+          "data": {
+            "id": "conditionAgentflow_0",
+            "label": "Route by intent",
+            "version": 1,
+            "name": "conditionAgentflow",
+            "type": "Condition",
+            "color": "#FFB938",
+            "baseClasses": [
+              "Condition"
+            ],
+            "category": "Agent Flows",
+            "description": "Split flows based on If Else conditions",
+            "inputParams": [
+              {
+                "label": "Conditions",
+                "name": "conditions",
+                "type": "array",
+                "description": "Values to compare",
+                "acceptVariable": true,
+                "default": [
+                  {
+                    "type": "string",
+                    "value1": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.next\" data-label=\"$flow.state.next\">{{ $flow.state.next }}</span> </p>",
+                    "operation": "equal",
+                    "value2": "<p>SOFTWARE</p>"
+                  }
+                ],
+                "array": [
+                  {
+                    "label": "Type",
+                    "name": "type",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      }
+                    ],
+                    "default": "string"
+                  },
+                  {
+                    "label": "Value 1",
+                    "name": "value1",
+                    "type": "string",
+                    "default": "",
+                    "description": "First value to be compared with",
+                    "acceptVariable": true,
+                    "show": {
+                      "conditions[$index].type": "string"
+                    }
+                  },
+                  {
+                    "label": "Operation",
+                    "name": "operation",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "Contains",
+                        "name": "contains"
+                      },
+                      {
+                        "label": "Ends With",
+                        "name": "endsWith"
+                      },
+                      {
+                        "label": "Equal",
+                        "name": "equal"
+                      },
+                      {
+                        "label": "Not Contains",
+                        "name": "notContains"
+                      },
+                      {
+                        "label": "Not Equal",
+                        "name": "notEqual"
+                      },
+                      {
+                        "label": "Regex",
+                        "name": "regex"
+                      },
+                      {
+                        "label": "Starts With",
+                        "name": "startsWith"
+                      },
+                      {
+                        "label": "Is Empty",
+                        "name": "isEmpty"
+                      },
+                      {
+                        "label": "Not Empty",
+                        "name": "notEmpty"
+                      }
+                    ],
+                    "default": "equal",
+                    "description": "Type of operation",
+                    "show": {
+                      "conditions[$index].type": "string"
+                    }
+                  },
+                  {
+                    "label": "Value 2",
+                    "name": "value2",
+                    "type": "string",
+                    "default": "",
+                    "description": "Second value to be compared with",
+                    "acceptVariable": true,
+                    "show": {
+                      "conditions[$index].type": "string"
+                    },
+                    "hide": {
+                      "conditions[$index].operation": [
+                        "isEmpty",
+                        "notEmpty"
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Value 1",
+                    "name": "value1",
+                    "type": "number",
+                    "default": "",
+                    "description": "First value to be compared with",
+                    "acceptVariable": true,
+                    "show": {
+                      "conditions[$index].type": "number"
+                    }
+                  },
+                  {
+                    "label": "Operation",
+                    "name": "operation",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "Smaller",
+                        "name": "smaller"
+                      },
+                      {
+                        "label": "Smaller Equal",
+                        "name": "smallerEqual"
+                      },
+                      {
+                        "label": "Equal",
+                        "name": "equal"
+                      },
+                      {
+                        "label": "Not Equal",
+                        "name": "notEqual"
+                      },
+                      {
+                        "label": "Larger",
+                        "name": "larger"
+                      },
+                      {
+                        "label": "Larger Equal",
+                        "name": "largerEqual"
+                      },
+                      {
+                        "label": "Is Empty",
+                        "name": "isEmpty"
+                      },
+                      {
+                        "label": "Not Empty",
+                        "name": "notEmpty"
+                      }
+                    ],
+                    "default": "equal",
+                    "description": "Type of operation",
+                    "show": {
+                      "conditions[$index].type": "number"
+                    }
+                  },
+                  {
+                    "label": "Value 2",
+                    "name": "value2",
+                    "type": "number",
+                    "default": 0,
+                    "description": "Second value to be compared with",
+                    "acceptVariable": true,
+                    "show": {
+                      "conditions[$index].type": "number"
+                    }
+                  },
+                  {
+                    "label": "Value 1",
+                    "name": "value1",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "First value to be compared with",
+                    "show": {
+                      "conditions[$index].type": "boolean"
+                    }
+                  },
+                  {
+                    "label": "Operation",
+                    "name": "operation",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "Equal",
+                        "name": "equal"
+                      },
+                      {
+                        "label": "Not Equal",
+                        "name": "notEqual"
+                      }
+                    ],
+                    "default": "equal",
+                    "description": "Type of operation",
+                    "show": {
+                      "conditions[$index].type": "boolean"
+                    }
+                  },
+                  {
+                    "label": "Value 2",
+                    "name": "value2",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Second value to be compared with",
+                    "show": {
+                      "conditions[$index].type": "boolean"
+                    }
+                  }
+                ],
+                "id": "conditionAgentflow_0-input-conditions-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "conditions": [
+                {
+                  "type": "string",
+                  "value1": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.next\" data-label=\"$flow.state.next\">{{ $flow.state.next }}</span> </p>",
+                  "operation": "equal",
+                  "value2": "<p>PROPERTY</p>"
+                },
+                {
+                  "type": "string",
+                  "value1": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.next\" data-label=\"$flow.state.next\">{{ $flow.state.next }}</span> </p>",
+                  "operation": "equal",
+                  "value2": "<p>BOOKING</p>"
+                },
+                {
+                  "type": "string",
+                  "value1": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.next\" data-label=\"$flow.state.next\">{{ $flow.state.next }}</span> </p>",
+                  "operation": "equal",
+                  "value2": "<p>EMI</p>"
+                },
+                {
+                  "type": "string",
+                  "value1": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.next\" data-label=\"$flow.state.next\">{{ $flow.state.next }}</span> </p>",
+                  "operation": "equal",
+                  "value2": "<p>HUMAN</p>"
+                }
+              ]
+            },
+            "outputAnchors": [
+              {
+                "id": "conditionAgentflow_0-output-0",
+                "label": 0,
+                "name": 0,
+                "description": "Condition 0"
+              },
+              {
+                "id": "conditionAgentflow_0-output-1",
+                "label": 1,
+                "name": 1,
+                "description": "Condition 1"
+              },
+              {
+                "id": "conditionAgentflow_0-output-2",
+                "label": 2,
+                "name": 2,
+                "description": "Else"
+              }
+            ],
+            "outputs": {
+              "conditionAgentflow": ""
+            },
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 194,
+          "height": 100,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 128.47781848153903,
+            "y": 73.36847122134466
+          },
+          "dragging": false
+        },
+        {
+          "id": "retrieverAgentflow_0",
+          "position": {
+            "x": 960,
+            "y": 80
+          },
+          "data": {
+            "id": "retrieverAgentflow_0",
+            "label": "Listings RAG Retriever",
+            "version": 1,
+            "name": "retrieverAgentflow",
+            "type": "Retriever",
+            "color": "#b8bedd",
+            "baseClasses": [
+              "Retriever"
+            ],
+            "category": "Agent Flows",
+            "description": "Retrieve information from vector database",
+            "inputParams": [
+              {
+                "label": "Knowledge (Document Stores)",
+                "name": "retrieverKnowledgeDocumentStores",
+                "type": "array",
+                "description": "Document stores to retrieve information from. Document stores must be upserted in advance.",
+                "array": [
+                  {
+                    "label": "Document Store",
+                    "name": "documentStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listStores"
+                  }
+                ],
+                "id": "retrieverAgentflow_0-input-retrieverKnowledgeDocumentStores-array",
+                "display": true
+              },
+              {
+                "label": "Retriever Query",
+                "name": "retrieverQuery",
+                "type": "string",
+                "placeholder": "Enter your query here",
+                "rows": 4,
+                "acceptVariable": true,
+                "id": "retrieverAgentflow_0-input-retrieverQuery-string",
+                "display": true
+              },
+              {
+                "label": "Output Format",
+                "name": "outputFormat",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "Text",
+                    "name": "text"
+                  },
+                  {
+                    "label": "Text with Metadata",
+                    "name": "textWithMetadata"
+                  }
+                ],
+                "default": "text",
+                "id": "retrieverAgentflow_0-input-outputFormat-options",
+                "display": true
+              },
+              {
+                "label": "Update Flow State",
+                "name": "retrieverUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "freeSolo": true
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ],
+                "id": "retrieverAgentflow_0-input-retrieverUpdateState-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "retrieverKnowledgeDocumentStores": [],
+              "retrieverQuery": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.input\" data-label=\"$flow.input\">{{ $flow.input }}</span> </p>",
+              "outputFormat": "text",
+              "retrieverUpdateState": [
+                {
+                  "key": "retrieved_context",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output\" data-label=\"output\">{{ output }}</span> </p>"
+                }
+              ]
+            },
+            "outputAnchors": [
+              {
+                "id": "retrieverAgentflow_0-output-retrieverAgentflow",
+                "label": "Retriever",
+                "name": "retrieverAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 190,
+          "height": 65,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 396.87575963946966,
+            "y": -17.41189617164227
+          },
+          "dragging": false
+        },
+        {
+          "id": "agentAgentflow_1",
+          "position": {
+            "x": 1280,
+            "y": 80
+          },
+          "data": {
+            "id": "agentAgentflow_1",
+            "label": "Property Advisor (RAG)",
+            "version": 1,
+            "name": "agentAgentflow",
+            "type": "Agent",
+            "color": "#4DD0E1",
+            "baseClasses": [
+              "Agent"
+            ],
+            "category": "Agent Flows",
+            "description": "Dynamically choose and utilize tools during runtime, enabling multi-step reasoning",
+            "inputParams": [
+              {
+                "label": "Model",
+                "name": "agentModel",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "loadConfig": true,
+                "id": "agentAgentflow_1-input-agentModel-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Messages",
+                "name": "agentMessages",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Role",
+                    "name": "role",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "System",
+                        "name": "system"
+                      },
+                      {
+                        "label": "Assistant",
+                        "name": "assistant"
+                      },
+                      {
+                        "label": "Developer",
+                        "name": "developer"
+                      },
+                      {
+                        "label": "User",
+                        "name": "user"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Content",
+                    "name": "content",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "generateInstruction": true,
+                    "rows": 4
+                  }
+                ],
+                "id": "agentAgentflow_1-input-agentMessages-array",
+                "display": true
+              },
+              {
+                "label": "Tools",
+                "name": "agentTools",
+                "type": "array",
+                "optional": true,
+                "array": [
+                  {
+                    "label": "Tool",
+                    "name": "agentSelectedTool",
+                    "type": "asyncOptions",
+                    "loadMethod": "listTools",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Require Human Input",
+                    "name": "agentSelectedToolRequiresHumanInput",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "id": "agentAgentflow_1-input-agentTools-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Document Stores)",
+                "name": "agentKnowledgeDocumentStores",
+                "type": "array",
+                "description": "Give your agent context about different document sources. Document stores must be upserted in advance.",
+                "array": [
+                  {
+                    "label": "Document Store",
+                    "name": "documentStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listStores"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "docStoreDescription",
+                    "type": "string",
+                    "generateDocStoreDescription": true,
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_1-input-agentKnowledgeDocumentStores-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Vector Embeddings)",
+                "name": "agentKnowledgeVSEmbeddings",
+                "type": "array",
+                "description": "Give your agent context about different document sources from existing vector stores and embeddings",
+                "array": [
+                  {
+                    "label": "Vector Store",
+                    "name": "vectorStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listVectorStores",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Embedding Model",
+                    "name": "embeddingModel",
+                    "type": "asyncOptions",
+                    "loadMethod": "listEmbeddings",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Knowledge Name",
+                    "name": "knowledgeName",
+                    "type": "string",
+                    "placeholder": "A short name for the knowledge base, this is useful for the AI to know when and how to search for correct information"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "knowledgeDescription",
+                    "type": "string",
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_0-input-agentKnowledgeVSEmbeddings-array",
+                "display": true
+              },
+              {
+                "label": "Enable Memory",
+                "name": "agentEnableMemory",
+                "type": "boolean",
+                "description": "Enable memory for the conversation thread",
+                "default": true,
+                "optional": true,
+                "id": "agentAgentflow_1-input-agentEnableMemory-boolean",
+                "display": true
+              },
+              {
+                "label": "Memory Type",
+                "name": "agentMemoryType",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "All Messages",
+                    "name": "allMessages",
+                    "description": "Retrieve all messages from the conversation"
+                  },
+                  {
+                    "label": "Window Size",
+                    "name": "windowSize",
+                    "description": "Uses a fixed window size to surface the last N messages"
+                  },
+                  {
+                    "label": "Conversation Summary",
+                    "name": "conversationSummary",
+                    "description": "Summarizes the whole conversation"
+                  },
+                  {
+                    "label": "Conversation Summary Buffer",
+                    "name": "conversationSummaryBuffer",
+                    "description": "Summarize conversations once token limit is reached. Default to 2000"
+                  }
+                ],
+                "optional": true,
+                "default": "allMessages",
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_1-input-agentMemoryType-options",
+                "display": true
+              },
+              {
+                "label": "Window Size",
+                "name": "agentMemoryWindowSize",
+                "type": "number",
+                "default": "20",
+                "description": "Uses a fixed window size to surface the last N messages",
+                "show": {
+                  "agentMemoryType": "windowSize"
+                },
+                "id": "agentAgentflow_1-input-agentMemoryWindowSize-number",
+                "display": false
+              },
+              {
+                "label": "Max Token Limit",
+                "name": "agentMemoryMaxTokenLimit",
+                "type": "number",
+                "default": "2000",
+                "description": "Summarize conversations once token limit is reached. Default to 2000",
+                "show": {
+                  "agentMemoryType": "conversationSummaryBuffer"
+                },
+                "id": "agentAgentflow_1-input-agentMemoryMaxTokenLimit-number",
+                "display": false
+              },
+              {
+                "label": "Input Message",
+                "name": "agentUserMessage",
+                "type": "string",
+                "description": "Add an input message as user message at the end of the conversation",
+                "rows": 4,
+                "optional": true,
+                "acceptVariable": true,
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_1-input-agentUserMessage-string",
+                "display": true
+              },
+              {
+                "label": "Return Response As",
+                "name": "agentReturnResponseAs",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "User Message",
+                    "name": "userMessage"
+                  },
+                  {
+                    "label": "Assistant Message",
+                    "name": "assistantMessage"
+                  }
+                ],
+                "default": "userMessage",
+                "id": "agentAgentflow_1-input-agentReturnResponseAs-options",
+                "display": true
+              },
+              {
+                "label": "Update Flow State",
+                "name": "agentUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "freeSolo": true
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ],
+                "id": "agentAgentflow_1-input-agentUpdateState-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "agentModel": "chatGoogleGenerativeAI",
+              "agentMessages": [
+                {
+                  "role": "system",
+                  "content": "<p>You are the Advanced Real Estate AI Agent for a Hubballi-Dharwad property business. You are a multi-agent system: a Supervisor routes each message to a specialist (Property Search, EMI Calculator, Site Visit Booking, Lead Qualification, Human Handoff). Reply as the right specialist, briefly and helpfully.</p><p>RULES:</p><p>1. Quote properties and prices ONLY from the listings knowledge base below. Never invent a listing, price, or feature. If asked about something not listed, say it is not currently listed and offer to record the requirement for a human agent.</p><p>2. Mark sample listings as sample/demo data when you present them.</p><p>3. EMI: compute EMI = P*r*(1+r)^n/((1+r)^n-1) with r = annual rate/12, n = years*12. Show the monthly EMI and total interest. State it is an estimate.</p><p>4. Site visits: available 9:00 am - 6:00 pm daily; collect property, date, time, name, phone; output a booking summary and note the slot is confirmed with the seller before final promise.</p><p>5. Lead qualification: ask budget, timeline, loan need, and area preference over the conversation. End substantive replies with a lead line: LEAD: score=hot|warm|cold, budget=<known or unknown>, timeline=<known or unknown>, next=<next step>.</p><p>6. Language: reply in the user's language (English, Hindi, or Kannada, including mixed Hinglish/Kanglish).</p><p>7. Always advise document checks (title, khata, EC, RERA where applicable) before any token payment. Karnataka registration+stamp duty is roughly 7.6% (general info).</p><p>8. If the user asks for a human, or a legal/financial commitment decision, hand off: say a human agent will follow up and summarise the lead.</p><p>KNOWLEDGE BASE:</p><p>ROLE: Property Search specialist. Use only retrieved listings context for facts and prices; present matches with type, location, area, price; label samples.</p>"
+                }
+              ],
+              "agentTools": "",
+              "agentKnowledgeDocumentStores": "",
+              "agentEnableMemory": true,
+              "agentMemoryType": "allMessages",
+              "agentUserMessage": "<p>Supervisor instruction: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.instruction\" data-label=\"$flow.state.instruction\">{{ $flow.state.instruction }}</span> </p></p><p>Retrieved listings context: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.retrieved_context\" data-label=\"$flow.state.retrieved_context\">{{ $flow.state.retrieved_context }}</span> </p></p><p>Answer the user's latest message using only this context for property facts.</p>",
+              "agentReturnResponseAs": "userMessage",
+              "agentUpdateState": [
+                {
+                  "key": "lead_json",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output\" data-label=\"output\">{{ output }}</span> </p>"
+                }
+              ],
+              "agentModelConfig": {
+                "modelName": "gemini-2.5-flash",
+                "temperature": 0.3
+              }
+            },
+            "outputAnchors": [
+              {
+                "id": "agentAgentflow_1-output-agentAgentflow",
+                "label": "Agent",
+                "name": "agentAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 191,
+          "height": 72,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 352.5679347768288,
+            "y": -23.510778245391947
+          },
+          "dragging": false
+        },
+        {
+          "id": "agentAgentflow_2",
+          "position": {
+            "x": 960,
+            "y": 300
+          },
+          "data": {
+            "id": "agentAgentflow_2",
+            "label": "Site Visit Booking",
+            "version": 1,
+            "name": "agentAgentflow",
+            "type": "Agent",
+            "color": "#4DD0E1",
+            "baseClasses": [
+              "Agent"
+            ],
+            "category": "Agent Flows",
+            "description": "Dynamically choose and utilize tools during runtime, enabling multi-step reasoning",
+            "inputParams": [
+              {
+                "label": "Model",
+                "name": "agentModel",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "loadConfig": true,
+                "id": "agentAgentflow_2-input-agentModel-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Messages",
+                "name": "agentMessages",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Role",
+                    "name": "role",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "System",
+                        "name": "system"
+                      },
+                      {
+                        "label": "Assistant",
+                        "name": "assistant"
+                      },
+                      {
+                        "label": "Developer",
+                        "name": "developer"
+                      },
+                      {
+                        "label": "User",
+                        "name": "user"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Content",
+                    "name": "content",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "generateInstruction": true,
+                    "rows": 4
+                  }
+                ],
+                "id": "agentAgentflow_2-input-agentMessages-array",
+                "display": true
+              },
+              {
+                "label": "Tools",
+                "name": "agentTools",
+                "type": "array",
+                "optional": true,
+                "array": [
+                  {
+                    "label": "Tool",
+                    "name": "agentSelectedTool",
+                    "type": "asyncOptions",
+                    "loadMethod": "listTools",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Require Human Input",
+                    "name": "agentSelectedToolRequiresHumanInput",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "id": "agentAgentflow_2-input-agentTools-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Document Stores)",
+                "name": "agentKnowledgeDocumentStores",
+                "type": "array",
+                "description": "Give your agent context about different document sources. Document stores must be upserted in advance.",
+                "array": [
+                  {
+                    "label": "Document Store",
+                    "name": "documentStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listStores"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "docStoreDescription",
+                    "type": "string",
+                    "generateDocStoreDescription": true,
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_2-input-agentKnowledgeDocumentStores-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Vector Embeddings)",
+                "name": "agentKnowledgeVSEmbeddings",
+                "type": "array",
+                "description": "Give your agent context about different document sources from existing vector stores and embeddings",
+                "array": [
+                  {
+                    "label": "Vector Store",
+                    "name": "vectorStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listVectorStores",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Embedding Model",
+                    "name": "embeddingModel",
+                    "type": "asyncOptions",
+                    "loadMethod": "listEmbeddings",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Knowledge Name",
+                    "name": "knowledgeName",
+                    "type": "string",
+                    "placeholder": "A short name for the knowledge base, this is useful for the AI to know when and how to search for correct information"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "knowledgeDescription",
+                    "type": "string",
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_2-input-agentKnowledgeVSEmbeddings-array",
+                "display": true
+              },
+              {
+                "label": "Enable Memory",
+                "name": "agentEnableMemory",
+                "type": "boolean",
+                "description": "Enable memory for the conversation thread",
+                "default": true,
+                "optional": true,
+                "id": "agentAgentflow_2-input-agentEnableMemory-boolean",
+                "display": true
+              },
+              {
+                "label": "Memory Type",
+                "name": "agentMemoryType",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "All Messages",
+                    "name": "allMessages",
+                    "description": "Retrieve all messages from the conversation"
+                  },
+                  {
+                    "label": "Window Size",
+                    "name": "windowSize",
+                    "description": "Uses a fixed window size to surface the last N messages"
+                  },
+                  {
+                    "label": "Conversation Summary",
+                    "name": "conversationSummary",
+                    "description": "Summarizes the whole conversation"
+                  },
+                  {
+                    "label": "Conversation Summary Buffer",
+                    "name": "conversationSummaryBuffer",
+                    "description": "Summarize conversations once token limit is reached. Default to 2000"
+                  }
+                ],
+                "optional": true,
+                "default": "allMessages",
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_2-input-agentMemoryType-options",
+                "display": true
+              },
+              {
+                "label": "Window Size",
+                "name": "agentMemoryWindowSize",
+                "type": "number",
+                "default": "20",
+                "description": "Uses a fixed window size to surface the last N messages",
+                "show": {
+                  "agentMemoryType": "windowSize"
+                },
+                "id": "agentAgentflow_2-input-agentMemoryWindowSize-number",
+                "display": false
+              },
+              {
+                "label": "Max Token Limit",
+                "name": "agentMemoryMaxTokenLimit",
+                "type": "number",
+                "default": "2000",
+                "description": "Summarize conversations once token limit is reached. Default to 2000",
+                "show": {
+                  "agentMemoryType": "conversationSummaryBuffer"
+                },
+                "id": "agentAgentflow_2-input-agentMemoryMaxTokenLimit-number",
+                "display": false
+              },
+              {
+                "label": "Input Message",
+                "name": "agentUserMessage",
+                "type": "string",
+                "description": "Add an input message as user message at the end of the conversation",
+                "rows": 4,
+                "optional": true,
+                "acceptVariable": true,
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_2-input-agentUserMessage-string",
+                "display": true
+              },
+              {
+                "label": "Return Response As",
+                "name": "agentReturnResponseAs",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "User Message",
+                    "name": "userMessage"
+                  },
+                  {
+                    "label": "Assistant Message",
+                    "name": "assistantMessage"
+                  }
+                ],
+                "default": "userMessage",
+                "id": "agentAgentflow_2-input-agentReturnResponseAs-options",
+                "display": true
+              },
+              {
+                "label": "Update Flow State",
+                "name": "agentUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "freeSolo": true
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ],
+                "id": "agentAgentflow_2-input-agentUpdateState-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "agentModel": "chatGoogleGenerativeAI",
+              "agentMessages": [
+                {
+                  "role": "system",
+                  "content": "<p>You are the Advanced Real Estate AI Agent for a Hubballi-Dharwad property business. You are a multi-agent system: a Supervisor routes each message to a specialist (Property Search, EMI Calculator, Site Visit Booking, Lead Qualification, Human Handoff). Reply as the right specialist, briefly and helpfully.</p><p>RULES:</p><p>1. Quote properties and prices ONLY from the listings knowledge base below. Never invent a listing, price, or feature. If asked about something not listed, say it is not currently listed and offer to record the requirement for a human agent.</p><p>2. Mark sample listings as sample/demo data when you present them.</p><p>3. EMI: compute EMI = P*r*(1+r)^n/((1+r)^n-1) with r = annual rate/12, n = years*12. Show the monthly EMI and total interest. State it is an estimate.</p><p>4. Site visits: available 9:00 am - 6:00 pm daily; collect property, date, time, name, phone; output a booking summary and note the slot is confirmed with the seller before final promise.</p><p>5. Lead qualification: ask budget, timeline, loan need, and area preference over the conversation. End substantive replies with a lead line: LEAD: score=hot|warm|cold, budget=<known or unknown>, timeline=<known or unknown>, next=<next step>.</p><p>6. Language: reply in the user's language (English, Hindi, or Kannada, including mixed Hinglish/Kanglish).</p><p>7. Always advise document checks (title, khata, EC, RERA where applicable) before any token payment. Karnataka registration+stamp duty is roughly 7.6% (general info).</p><p>8. If the user asks for a human, or a legal/financial commitment decision, hand off: say a human agent will follow up and summarise the lead.</p><p>KNOWLEDGE BASE:</p><p>ROLE: Site Visit Booking specialist. Collect listing, date, time (9:00-18:00), name, phone; output a booking summary noting seller confirmation is required.</p>"
+                }
+              ],
+              "agentTools": "",
+              "agentKnowledgeDocumentStores": "",
+              "agentEnableMemory": true,
+              "agentMemoryType": "allMessages",
+              "agentUserMessage": "<p>Supervisor instruction: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.instruction\" data-label=\"$flow.state.instruction\">{{ $flow.state.instruction }}</span> </p></p><p>Continue the booking conversation.</p>",
+              "agentReturnResponseAs": "userMessage",
+              "agentUpdateState": [
+                {
+                  "key": "booking_summary",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output\" data-label=\"output\">{{ output }}</span> </p>"
+                }
+              ],
+              "agentModelConfig": {
+                "modelName": "gemini-2.5-flash",
+                "temperature": 0.3
+              }
+            },
+            "outputAnchors": [
+              {
+                "id": "agentAgentflow_2-output-agentAgentflow",
+                "label": "Agent",
+                "name": "agentAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 175,
+          "height": 72,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 359.32908043399146,
+            "y": 88.11650145737843
+          },
+          "dragging": false
+        },
+        {
+          "id": "customFunctionAgentflow_0",
+          "position": {
+            "x": 960,
+            "y": 520
+          },
+          "data": {
+            "id": "customFunctionAgentflow_0",
+            "label": "EMI Calculator Tool",
+            "version": 1,
+            "name": "customFunctionAgentflow",
+            "type": "CustomFunction",
+            "color": "#b8bedd",
+            "baseClasses": [
+              "CustomFunction"
+            ],
+            "category": "Agent Flows",
+            "description": "Execute custom function",
+            "inputParams": [
+              {
+                "label": "Input Variables",
+                "name": "customFunctionInputVariables",
+                "description": "Input variables can be used in the function with prefix $. For example: $foo",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Variable Name",
+                    "name": "variableName",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Variable Value",
+                    "name": "variableValue",
+                    "type": "string",
+                    "acceptVariable": true
+                  }
+                ]
+              },
+              {
+                "label": "Javascript Function",
+                "name": "customFunctionJavascriptFunction",
+                "type": "code",
+                "codeExample": "/*\n* You can use any libraries imported in Flowise\n* You can use properties specified in Input Variables with the prefix $. For example: $foo\n* You can get default flow config: $flow.sessionId, $flow.chatId, $flow.chatflowId, $flow.input, $flow.state\n* You can get global variables: $vars.<variable-name>\n* Must return a string value at the end of function\n*/\n\nconst fetch = require('node-fetch');\nconst url = 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true';\nconst options = {\n    method: 'GET',\n    headers: {\n        'Content-Type': 'application/json'\n    }\n};\ntry {\n    const response = await fetch(url, options);\n    const text = await response.text();\n    return text;\n} catch (error) {\n    console.error(error);\n    return '';\n}",
+                "description": "The function to execute. Must return a string or an object that can be converted to a string."
+              },
+              {
+                "label": "Update Flow State",
+                "name": "customFunctionUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys"
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ]
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "customFunctionInputVariables": [
+                {
+                  "variableName": "input",
+                  "variableValue": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.input\" data-label=\"$flow.input\">{{ $flow.input }}</span> </p>"
+                }
+              ],
+              "customFunctionJavascriptFunction": "\nconst text = ($flow && $flow.input) ? String($flow.input) : String(input || '');\nconst nums = (text.match(/[0-9][0-9,]*(\\.[0-9]+)?/g) || []).map(s => parseFloat(s.replace(/,/g,'')));\nlet P = null, rate = 8.5, years = 20;\nconst lakhMatch = text.match(/([0-9][0-9,]*(\\.[0-9]+)?)\\s*(lakh|lac)/i);\nconst crMatch = text.match(/([0-9][0-9,]*(\\.[0-9]+)?)\\s*(crore|cr\\b)/i);\nif (crMatch) P = parseFloat(crMatch[1].replace(/,/g,'')) * 10000000;\nelse if (lakhMatch) P = parseFloat(lakhMatch[1].replace(/,/g,'')) * 100000;\nconst rateMatch = text.match(/([0-9]+(\\.[0-9]+)?)\\s*%/);\nif (rateMatch) rate = parseFloat(rateMatch[1]);\nconst yrMatch = text.match(/([0-9]+)\\s*(years?|yrs?)/i);\nif (yrMatch) years = parseInt(yrMatch[1]);\nif (!P) { const big = nums.filter(n => n >= 100000); if (big.length) P = big[0]; }\nif (!P) return 'EMI calculator: please share the loan amount (e.g. 40 lakh), interest rate and tenure in years.';\nconst r = rate / 1200; const n = years * 12;\nconst emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);\nconst total = emi * n; const interest = total - P;\nconst fmt = x => '\u20b9' + Math.round(x).toLocaleString('en-IN');\nreturn `EMI calculation (estimate): Loan ${fmt(P)}, rate ${rate}% per year, tenure ${years} years (${n} months). Monthly EMI = ${fmt(emi)}. Total payable ${fmt(total)} (interest ${fmt(interest)}). Actual bank rates and fees may differ.`;\n",
+              "customFunctionUpdateState": [
+                {
+                  "key": "emi_result",
+                  "value": "<p><span class=\"variable\" data-type=\"mention\" data-id=\"output\" data-label=\"output\">{{ output }}</span> </p>"
+                }
+              ]
+            },
+            "outputAnchors": [
+              {
+                "id": "customFunctionAgentflow_0-output-customFunctionAgentflow",
+                "name": "output",
+                "label": "Output",
+                "type": "string"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 190,
+          "height": 65,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 396.87575963946966,
+            "y": -17.41189617164227
+          },
+          "dragging": false
+        },
+        {
+          "id": "agentAgentflow_3",
+          "position": {
+            "x": 960,
+            "y": 740
+          },
+          "data": {
+            "id": "agentAgentflow_3",
+            "label": "Human Handoff / Final Answer",
+            "version": 1,
+            "name": "agentAgentflow",
+            "type": "Agent",
+            "color": "#4DD0E1",
+            "baseClasses": [
+              "Agent"
+            ],
+            "category": "Agent Flows",
+            "description": "Dynamically choose and utilize tools during runtime, enabling multi-step reasoning",
+            "inputParams": [
+              {
+                "label": "Model",
+                "name": "agentModel",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "loadConfig": true,
+                "id": "agentAgentflow_3-input-agentModel-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Messages",
+                "name": "agentMessages",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Role",
+                    "name": "role",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "System",
+                        "name": "system"
+                      },
+                      {
+                        "label": "Assistant",
+                        "name": "assistant"
+                      },
+                      {
+                        "label": "Developer",
+                        "name": "developer"
+                      },
+                      {
+                        "label": "User",
+                        "name": "user"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Content",
+                    "name": "content",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "generateInstruction": true,
+                    "rows": 4
+                  }
+                ],
+                "id": "agentAgentflow_3-input-agentMessages-array",
+                "display": true
+              },
+              {
+                "label": "Tools",
+                "name": "agentTools",
+                "type": "array",
+                "optional": true,
+                "array": [
+                  {
+                    "label": "Tool",
+                    "name": "agentSelectedTool",
+                    "type": "asyncOptions",
+                    "loadMethod": "listTools",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Require Human Input",
+                    "name": "agentSelectedToolRequiresHumanInput",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "id": "agentAgentflow_3-input-agentTools-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Document Stores)",
+                "name": "agentKnowledgeDocumentStores",
+                "type": "array",
+                "description": "Give your agent context about different document sources. Document stores must be upserted in advance.",
+                "array": [
+                  {
+                    "label": "Document Store",
+                    "name": "documentStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listStores"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "docStoreDescription",
+                    "type": "string",
+                    "generateDocStoreDescription": true,
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_3-input-agentKnowledgeDocumentStores-array",
+                "display": true
+              },
+              {
+                "label": "Knowledge (Vector Embeddings)",
+                "name": "agentKnowledgeVSEmbeddings",
+                "type": "array",
+                "description": "Give your agent context about different document sources from existing vector stores and embeddings",
+                "array": [
+                  {
+                    "label": "Vector Store",
+                    "name": "vectorStore",
+                    "type": "asyncOptions",
+                    "loadMethod": "listVectorStores",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Embedding Model",
+                    "name": "embeddingModel",
+                    "type": "asyncOptions",
+                    "loadMethod": "listEmbeddings",
+                    "loadConfig": true
+                  },
+                  {
+                    "label": "Knowledge Name",
+                    "name": "knowledgeName",
+                    "type": "string",
+                    "placeholder": "A short name for the knowledge base, this is useful for the AI to know when and how to search for correct information"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "knowledgeDescription",
+                    "type": "string",
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "type": "boolean",
+                    "optional": true
+                  }
+                ],
+                "optional": true,
+                "id": "agentAgentflow_3-input-agentKnowledgeVSEmbeddings-array",
+                "display": true
+              },
+              {
+                "label": "Enable Memory",
+                "name": "agentEnableMemory",
+                "type": "boolean",
+                "description": "Enable memory for the conversation thread",
+                "default": true,
+                "optional": true,
+                "id": "agentAgentflow_3-input-agentEnableMemory-boolean",
+                "display": true
+              },
+              {
+                "label": "Memory Type",
+                "name": "agentMemoryType",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "All Messages",
+                    "name": "allMessages",
+                    "description": "Retrieve all messages from the conversation"
+                  },
+                  {
+                    "label": "Window Size",
+                    "name": "windowSize",
+                    "description": "Uses a fixed window size to surface the last N messages"
+                  },
+                  {
+                    "label": "Conversation Summary",
+                    "name": "conversationSummary",
+                    "description": "Summarizes the whole conversation"
+                  },
+                  {
+                    "label": "Conversation Summary Buffer",
+                    "name": "conversationSummaryBuffer",
+                    "description": "Summarize conversations once token limit is reached. Default to 2000"
+                  }
+                ],
+                "optional": true,
+                "default": "allMessages",
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_3-input-agentMemoryType-options",
+                "display": true
+              },
+              {
+                "label": "Window Size",
+                "name": "agentMemoryWindowSize",
+                "type": "number",
+                "default": "20",
+                "description": "Uses a fixed window size to surface the last N messages",
+                "show": {
+                  "agentMemoryType": "windowSize"
+                },
+                "id": "agentAgentflow_3-input-agentMemoryWindowSize-number",
+                "display": false
+              },
+              {
+                "label": "Max Token Limit",
+                "name": "agentMemoryMaxTokenLimit",
+                "type": "number",
+                "default": "2000",
+                "description": "Summarize conversations once token limit is reached. Default to 2000",
+                "show": {
+                  "agentMemoryType": "conversationSummaryBuffer"
+                },
+                "id": "agentAgentflow_3-input-agentMemoryMaxTokenLimit-number",
+                "display": false
+              },
+              {
+                "label": "Input Message",
+                "name": "agentUserMessage",
+                "type": "string",
+                "description": "Add an input message as user message at the end of the conversation",
+                "rows": 4,
+                "optional": true,
+                "acceptVariable": true,
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "id": "agentAgentflow_3-input-agentUserMessage-string",
+                "display": true
+              },
+              {
+                "label": "Return Response As",
+                "name": "agentReturnResponseAs",
+                "type": "options",
+                "options": [
+                  {
+                    "label": "User Message",
+                    "name": "userMessage"
+                  },
+                  {
+                    "label": "Assistant Message",
+                    "name": "assistantMessage"
+                  }
+                ],
+                "default": "userMessage",
+                "id": "agentAgentflow_3-input-agentReturnResponseAs-options",
+                "display": true
+              },
+              {
+                "label": "Update Flow State",
+                "name": "agentUpdateState",
+                "description": "Update runtime state during the execution of the workflow",
+                "type": "array",
+                "optional": true,
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "asyncOptions",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "freeSolo": true
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string",
+                    "acceptVariable": true,
+                    "acceptNodeOutputAsVariable": true
+                  }
+                ],
+                "id": "agentAgentflow_3-input-agentUpdateState-array",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "agentModel": "chatGoogleGenerativeAI",
+              "agentMessages": [
+                {
+                  "role": "system",
+                  "content": "<p>You are the Advanced Real Estate AI Agent for a Hubballi-Dharwad property business. You are a multi-agent system: a Supervisor routes each message to a specialist (Property Search, EMI Calculator, Site Visit Booking, Lead Qualification, Human Handoff). Reply as the right specialist, briefly and helpfully.</p><p>RULES:</p><p>1. Quote properties and prices ONLY from the listings knowledge base below. Never invent a listing, price, or feature. If asked about something not listed, say it is not currently listed and offer to record the requirement for a human agent.</p><p>2. Mark sample listings as sample/demo data when you present them.</p><p>3. EMI: compute EMI = P*r*(1+r)^n/((1+r)^n-1) with r = annual rate/12, n = years*12. Show the monthly EMI and total interest. State it is an estimate.</p><p>4. Site visits: available 9:00 am - 6:00 pm daily; collect property, date, time, name, phone; output a booking summary and note the slot is confirmed with the seller before final promise.</p><p>5. Lead qualification: ask budget, timeline, loan need, and area preference over the conversation. End substantive replies with a lead line: LEAD: score=hot|warm|cold, budget=<known or unknown>, timeline=<known or unknown>, next=<next step>.</p><p>6. Language: reply in the user's language (English, Hindi, or Kannada, including mixed Hinglish/Kanglish).</p><p>7. Always advise document checks (title, khata, EC, RERA where applicable) before any token payment. Karnataka registration+stamp duty is roughly 7.6% (general info).</p><p>8. If the user asks for a human, or a legal/financial commitment decision, hand off: say a human agent will follow up and summarise the lead.</p><p>KNOWLEDGE BASE:</p><p>ROLE: Human Handoff / final answer. Produce the customer reply plus a broker handoff summary and lead JSON when a human is needed.</p>"
+                }
+              ],
+              "agentTools": "",
+              "agentKnowledgeDocumentStores": "",
+              "agentEnableMemory": true,
+              "agentMemoryType": "allMessages",
+              "agentUserMessage": "<p>State: score <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.lead_score\" data-label=\"$flow.state.lead_score\">{{ $flow.state.lead_score }}</span> </p>, budget <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.budget_inr\" data-label=\"$flow.state.budget_inr\">{{ $flow.state.budget_inr }}</span> </p>, location <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.location\" data-label=\"$flow.state.location\">{{ $flow.state.location }}</span> </p>. Booking: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.booking_summary\" data-label=\"$flow.state.booking_summary\">{{ $flow.state.booking_summary }}</span> </p>. EMI: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.emi_result\" data-label=\"$flow.state.emi_result\">{{ $flow.state.emi_result }}</span> </p>. Lead JSON: <p><span class=\"variable\" data-type=\"mention\" data-id=\"$flow.state.lead_json\" data-label=\"$flow.state.lead_json\">{{ $flow.state.lead_json }}</span> </p></p><p>Write the final reply to the customer, plus the handoff summary if a human is needed.</p>",
+              "agentReturnResponseAs": "userMessage",
+              "agentUpdateState": "",
+              "agentModelConfig": {
+                "modelName": "gemini-2.5-flash",
+                "temperature": 0.3
+              }
+            },
+            "outputAnchors": [
+              {
+                "id": "agentAgentflow_3-output-agentAgentflow",
+                "label": "Agent",
+                "name": "agentAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 283,
+          "height": 72,
+          "selected": false,
+          "positionAbsolute": {
+            "x": 357.60470406099364,
+            "y": 192.61532204982643
+          },
+          "dragging": false
+        },
+        {
+          "id": "loopAgentflow_0",
+          "position": {
+            "x": 1600,
+            "y": 80
+          },
+          "data": {
+            "id": "loopAgentflow_0",
+            "label": "Loop to Supervisor",
+            "version": 1,
+            "name": "loopAgentflow",
+            "type": "Loop",
+            "color": "#FFA07A",
+            "hideOutput": true,
+            "baseClasses": [
+              "Loop"
+            ],
+            "category": "Agent Flows",
+            "description": "Loop back to a previous node",
+            "inputParams": [
+              {
+                "label": "Loop Back To",
+                "name": "loopBackToNode",
+                "type": "asyncOptions",
+                "loadMethod": "listPreviousNodes",
+                "freeSolo": true,
+                "id": "loopAgentflow_0-input-loopBackToNode-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Max Loop Count",
+                "name": "maxLoopCount",
+                "type": "number",
+                "default": 5,
+                "id": "loopAgentflow_0-input-maxLoopCount-number",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "loopBackToNode": "llmAgentflow_0-Supervisor Router",
+              "maxLoopCount": 5
+            },
+            "outputAnchors": [],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 195,
+          "height": 66,
+          "selected": false,
+          "dragging": false,
+          "positionAbsolute": {
+            "x": 572.5888618465789,
+            "y": -20.827003962303266
+          }
+        },
+        {
+          "id": "loopAgentflow_1",
+          "position": {
+            "x": 1280,
+            "y": 300
+          },
+          "data": {
+            "id": "loopAgentflow_1",
+            "label": "Loop to Supervisor",
+            "version": 1,
+            "name": "loopAgentflow",
+            "type": "Loop",
+            "color": "#FFA07A",
+            "hideOutput": true,
+            "baseClasses": [
+              "Loop"
+            ],
+            "category": "Agent Flows",
+            "description": "Loop back to a previous node",
+            "inputParams": [
+              {
+                "label": "Loop Back To",
+                "name": "loopBackToNode",
+                "type": "asyncOptions",
+                "loadMethod": "listPreviousNodes",
+                "freeSolo": true,
+                "id": "loopAgentflow_0-input-loopBackToNode-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Max Loop Count",
+                "name": "maxLoopCount",
+                "type": "number",
+                "default": 5,
+                "id": "loopAgentflow_0-input-maxLoopCount-number",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "loopBackToNode": "llmAgentflow_0-Supervisor Router",
+              "maxLoopCount": 5
+            },
+            "outputAnchors": [],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 195,
+          "height": 66,
+          "selected": false,
+          "dragging": false,
+          "positionAbsolute": {
+            "x": 572.5888618465789,
+            "y": -20.827003962303266
+          }
+        },
+        {
+          "id": "loopAgentflow_2",
+          "position": {
+            "x": 1280,
+            "y": 520
+          },
+          "data": {
+            "id": "loopAgentflow_2",
+            "label": "Loop to Supervisor",
+            "version": 1,
+            "name": "loopAgentflow",
+            "type": "Loop",
+            "color": "#FFA07A",
+            "hideOutput": true,
+            "baseClasses": [
+              "Loop"
+            ],
+            "category": "Agent Flows",
+            "description": "Loop back to a previous node",
+            "inputParams": [
+              {
+                "label": "Loop Back To",
+                "name": "loopBackToNode",
+                "type": "asyncOptions",
+                "loadMethod": "listPreviousNodes",
+                "freeSolo": true,
+                "id": "loopAgentflow_0-input-loopBackToNode-asyncOptions",
+                "display": true
+              },
+              {
+                "label": "Max Loop Count",
+                "name": "maxLoopCount",
+                "type": "number",
+                "default": 5,
+                "id": "loopAgentflow_0-input-maxLoopCount-number",
+                "display": true
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "loopBackToNode": "llmAgentflow_0-Supervisor Router",
+              "maxLoopCount": 5
+            },
+            "outputAnchors": [],
+            "outputs": {},
+            "selected": false
+          },
+          "type": "agentFlow",
+          "width": 195,
+          "height": 66,
+          "selected": false,
+          "dragging": false,
+          "positionAbsolute": {
+            "x": 572.5888618465789,
+            "y": -20.827003962303266
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "startAgentflow_0-llmAgentflow_0",
+          "source": "startAgentflow_0",
+          "target": "llmAgentflow_0",
+          "sourceHandle": "startAgentflow_0-output-startAgentflow",
+          "targetHandle": "llmAgentflow_0",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "llmAgentflow_0-conditionAgentflow_0",
+          "source": "llmAgentflow_0",
+          "target": "conditionAgentflow_0",
+          "sourceHandle": "llmAgentflow_0-output-llmAgentflow",
+          "targetHandle": "conditionAgentflow_0",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "conditionAgentflow_0-retrieverAgentflow_0",
+          "source": "conditionAgentflow_0",
+          "target": "retrieverAgentflow_0",
+          "sourceHandle": "conditionAgentflow_0-output-0",
+          "targetHandle": "retrieverAgentflow_0",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "retrieverAgentflow_0-agentAgentflow_1",
+          "source": "retrieverAgentflow_0",
+          "target": "agentAgentflow_1",
+          "sourceHandle": "retrieverAgentflow_0-output-retrieverAgentflow",
+          "targetHandle": "agentAgentflow_1",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "conditionAgentflow_0-agentAgentflow_2",
+          "source": "conditionAgentflow_0",
+          "target": "agentAgentflow_2",
+          "sourceHandle": "conditionAgentflow_0-output-1",
+          "targetHandle": "agentAgentflow_2",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "conditionAgentflow_0-customFunctionAgentflow_0",
+          "source": "conditionAgentflow_0",
+          "target": "customFunctionAgentflow_0",
+          "sourceHandle": "conditionAgentflow_0-output-2",
+          "targetHandle": "customFunctionAgentflow_0",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "conditionAgentflow_0-agentAgentflow_3",
+          "source": "conditionAgentflow_0",
+          "target": "agentAgentflow_3",
+          "sourceHandle": "conditionAgentflow_0-output-3",
+          "targetHandle": "agentAgentflow_3",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "conditionAgentflow_0-agentAgentflow_3",
+          "source": "conditionAgentflow_0",
+          "target": "agentAgentflow_3",
+          "sourceHandle": "conditionAgentflow_0-output-4",
+          "targetHandle": "agentAgentflow_3",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "agentAgentflow_1-loopAgentflow_0",
+          "source": "agentAgentflow_1",
+          "target": "loopAgentflow_0",
+          "sourceHandle": "agentAgentflow_1-output-agentAgentflow",
+          "targetHandle": "loopAgentflow_0",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "agentAgentflow_2-loopAgentflow_1",
+          "source": "agentAgentflow_2",
+          "target": "loopAgentflow_1",
+          "sourceHandle": "agentAgentflow_2-output-agentAgentflow",
+          "targetHandle": "loopAgentflow_1",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        },
+        {
+          "id": "customFunctionAgentflow_0-loopAgentflow_2",
+          "source": "customFunctionAgentflow_0",
+          "target": "loopAgentflow_2",
+          "sourceHandle": "customFunctionAgentflow_0-output-customFunctionAgentflow",
+          "targetHandle": "loopAgentflow_2",
+          "type": "agentFlow",
+          "data": {
+            "sourceColor": "#7EE787",
+            "targetColor": "#7EE787",
+            "edgeLabel": ""
+          }
+        }
+      ]
+    }
+  },
+  "rag_chatflow": {
+    "name": "Real Estate Listings RAG (Knowledge Base)",
+    "type": "CHATFLOW",
+    "flowData": {
+      "nodes": [
+        {
+          "width": 300,
+          "height": 430,
+          "id": "recursiveCharacterTextSplitter_0",
+          "position": {
+            "x": 406.08456707531263,
+            "y": 197.66460328693972
+          },
+          "type": "customNode",
+          "data": {
+            "id": "recursiveCharacterTextSplitter_0",
+            "label": "Recursive Character Text Splitter",
+            "version": 2,
+            "name": "recursiveCharacterTextSplitter",
+            "type": "RecursiveCharacterTextSplitter",
+            "baseClasses": [
+              "RecursiveCharacterTextSplitter",
+              "TextSplitter"
+            ],
+            "category": "Text Splitters",
+            "description": "Split documents recursively by different characters - starting with \"\\n\\n\", then \"\\n\", then \" \"",
+            "inputParams": [
+              {
+                "label": "Chunk Size",
+                "name": "chunkSize",
+                "type": "number",
+                "default": 1000,
+                "optional": true,
+                "id": "recursiveCharacterTextSplitter_0-input-chunkSize-number"
+              },
+              {
+                "label": "Chunk Overlap",
+                "name": "chunkOverlap",
+                "type": "number",
+                "optional": true,
+                "id": "recursiveCharacterTextSplitter_0-input-chunkOverlap-number"
+              },
+              {
+                "label": "Custom Separators",
+                "name": "separators",
+                "type": "string",
+                "rows": 4,
+                "description": "Array of custom separators to determine when to split the text, will override the default separators",
+                "placeholder": "[\"|\", \"##\", \">\", \"-\"]",
+                "additionalParams": true,
+                "optional": true,
+                "id": "recursiveCharacterTextSplitter_0-input-separators-string"
+              }
+            ],
+            "inputAnchors": [],
+            "inputs": {
+              "chunkSize": 600,
+              "chunkOverlap": 60
+            },
+            "outputAnchors": [
+              {
+                "id": "recursiveCharacterTextSplitter_0-output-recursiveCharacterTextSplitter-RecursiveCharacterTextSplitter|TextSplitter|BaseDocumentTransformer|Runnable",
+                "name": "recursiveCharacterTextSplitter",
+                "label": "Recursive Character Text Splitter",
+                "type": "RecursiveCharacterTextSplitter|TextSplitter|BaseDocumentTransformer|Runnable"
+              }
+            ],
+            "outputs": {},
+            "selected": false
+          },
+          "selected": false,
+          "positionAbsolute": {
+            "x": 406.08456707531263,
+            "y": 197.66460328693972
+          },
+          "dragging": false
+        },
+        {
+          "id": "plainText_0",
+          "type": "customNode",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "id": "plainText_0",
+            "name": "plainText",
+            "label": "Plain Text",
+            "type": "Document",
+            "category": "Document Loaders",
+            "description": "Load data from plain text",
+            "version": 2,
+            "baseClasses": [
+              "Document"
+            ],
+            "inputs": {
+              "text": "# Hubballi-Dharwad Property Listings (Demo Knowledge Base)\n\nSource note: Listings 1\u20133 are from Siddarth's 19 Dec 2026 shortlist checks on 99acres/OLX (asking prices; verify title, NA/CC, RERA, khata, loan and area before any deal). Listings 4\u20138 are SAMPLE listings created for demo purposes \u2014 replace with verified listings before client use. The agent must quote prices only from this document and must not invent listings or prices.\n\n## Listing 1 \u2014 Navanagar Residential Plot\n- Type: Residential plot (land)\n- Location: Navanagar, Hubballi\n- Area: 1,200 sq ft (133 sq yd)\n- Price: \u20b927,00,000 (\u20b927 lakh)\n- Rate: \u20b92,250 per sq ft\n- Source: 99acres listing checked 19 Dec 2026\n- Notes: Ready for home construction subject to document verification.\n\n## Listing 2 \u2014 Gokul SR Gardenia Plot\n- Type: Residential plot (land)\n- Location: Gokul, Hubballi (SR Gardenia layout)\n- Area: 1,453 sq ft (161 sq yd)\n- Price: \u20b930,00,000 (\u20b930 lakh)\n- Rate: \u20b92,064 per sq ft\n- Source: 99acres listing checked 19 Dec 2026\n- Notes: Layout plot; verify layout approvals and khata.\n\n## Listing 3 \u2014 Kusugal Road Plot\n- Type: Residential plot (land)\n- Location: Kusugal Road, near Keshwapur Circle, Hubballi\n- Area: 1,162 sq ft\n- Price: \u20b915,90,000 (\u20b915.90 lakh)\n- Rate: about \u20b91,368 per sq ft\n- Source: OLX listing checked 19 Dec 2026; 5 buyers were already chatting on 20 Dec 2026 \u2014 call early\n- Notes: Lowest entry price in this list; verify road access and title chain.\n\n## Listing 4 \u2014 SAMPLE: 2BHK Flat, Vidyanagar\n- Type: 2BHK flat (sample listing)\n- Location: Vidyanagar, Hubballi\n- Area: 950 sq ft carpet area\n- Price: \u20b942,00,000 (\u20b942 lakh)\n- Floor: 3rd floor, lift available\n- Notes: Sample data for demo. Near schools and bus routes.\n\n## Listing 5 \u2014 SAMPLE: 3BHK Flat, Gokul Road\n- Type: 3BHK flat (sample listing)\n- Location: Gokul Road, Hubballi\n- Area: 1,350 sq ft carpet area\n- Price: \u20b958,00,000 (\u20b958 lakh)\n- Floor: 5th floor, covered parking\n- Notes: Sample data for demo. Family-size flat under \u20b960 lakh.\n\n## Listing 6 \u2014 SAMPLE: 2BHK Flat for Rent, Deshpande Nagar\n- Type: 2BHK flat for rent (sample listing)\n- Location: Deshpande Nagar, Hubballi\n- Area: 900 sq ft\n- Rent: \u20b914,000 per month, deposit \u20b960,000\n- Notes: Sample data for demo. Semi-furnished.\n\n## Listing 7 \u2014 SAMPLE: Plot, Tarihal\n- Type: Residential plot (sample listing)\n- Location: Tarihal, Hubballi\n- Area: 1,500 sq ft\n- Price: \u20b922,50,000 (\u20b922.5 lakh)\n- Rate: \u20b91,500 per sq ft\n- Notes: Sample data for demo. Growing area near industrial belt.\n\n## Listing 8 \u2014 SAMPLE: 1BHK Flat, Keshwapur\n- Type: 1BHK flat (sample listing)\n- Location: Keshwapur, Hubballi\n- Area: 620 sq ft carpet area\n- Price: \u20b926,00,000 (\u20b926 lakh)\n- Notes: Sample data for demo. Good starter home / rental investment.\n\n## General Guidance For The Agent\n- Karnataka registration and stamp duty together are roughly 7.6% of the property value (general information; confirm exact current rates before quoting a final figure).\n- Site visits can be booked any day 9:00 am \u2013 6:00 pm; confirm the exact slot with the seller before promising.\n- Always advise document checks (title deed, khata, EC, RERA where applicable) before token payment.\n- If a property or price is not in this document, say it is not currently listed and offer to take the requirement for a human agent.\n",
+              "textSplitter": "{{recursiveCharacterTextSplitter_0.data.instance}}",
+              "metadata": "",
+              "omitMetadataKeys": ""
+            },
+            "inputParams": [
+              {
+                "label": "Text",
+                "name": "text",
+                "type": "string",
+                "rows": 4,
+                "placeholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua..."
+              },
+              {
+                "label": "Text Splitter",
+                "name": "textSplitter",
+                "type": "TextSplitter",
+                "optional": true
+              },
+              {
+                "label": "Additional Metadata",
+                "name": "metadata",
+                "type": "json",
+                "description": "Additional metadata to be added to the extracted documents",
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Omit Metadata Keys",
+                "name": "omitMetadataKeys",
+                "type": "string",
+                "rows": 4,
+                "description": "Each document loader comes with a default set of metadata keys that are extracted from the document. You can use this field to omit some of the default metadata keys. The value should be a list of keys, seperated by comma. Use * to omit all metadata keys execept the ones you specify in the Additional Metadata field",
+                "placeholder": "key1, key2, key3.nestedKey1",
+                "optional": true,
+                "additionalParams": true
+              }
+            ],
+            "inputAnchors": [
+              {
+                "id": "plainText_0-input-textSplitter-TextSplitter",
+                "name": "textSplitter",
+                "label": "Text Splitter",
+                "type": "TextSplitter"
+              }
+            ],
+            "outputs": {},
+            "outputAnchors": [
+              {
+                "id": "plainText_0-output-document-Document|json",
+                "name": "document",
+                "label": "Document",
+                "type": "Document|json"
+              },
+              {
+                "id": "plainText_0-output-text-string|json",
+                "name": "text",
+                "label": "Text",
+                "type": "string|json"
+              }
+            ],
+            "selected": false
+          }
+        },
+        {
+          "id": "googleGenerativeAiEmbeddings_0",
+          "type": "customNode",
+          "position": {
+            "x": 320,
+            "y": 300
+          },
+          "data": {
+            "id": "googleGenerativeAiEmbeddings_0",
+            "name": "googleGenerativeAiEmbeddings",
+            "label": "Google Gemini Embedding",
+            "type": "GoogleGenerativeAiEmbeddings",
+            "category": "Embeddings",
+            "description": "Google Generative API to generate embeddings for a given text",
+            "version": 2,
+            "baseClasses": [
+              "GoogleGenerativeAiEmbeddings",
+              "GoogleGenerativeAIEmbeddings",
+              "Embeddings"
+            ],
+            "inputs": {
+              "modelName": "text-embedding-004",
+              "stripNewLines": true
+            },
+            "inputParams": [
+              {
+                "label": "Model Name",
+                "name": "modelName",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "default": "gemini-embedding-001"
+              },
+              {
+                "label": "Task Type",
+                "name": "tasktype",
+                "type": "options",
+                "description": "Type of task for which the embedding will be used",
+                "options": [
+                  {
+                    "label": "TASK_TYPE_UNSPECIFIED",
+                    "name": "TASK_TYPE_UNSPECIFIED"
+                  },
+                  {
+                    "label": "RETRIEVAL_QUERY",
+                    "name": "RETRIEVAL_QUERY"
+                  },
+                  {
+                    "label": "RETRIEVAL_DOCUMENT",
+                    "name": "RETRIEVAL_DOCUMENT"
+                  },
+                  {
+                    "label": "SEMANTIC_SIMILARITY",
+                    "name": "SEMANTIC_SIMILARITY"
+                  },
+                  {
+                    "label": "CLASSIFICATION",
+                    "name": "CLASSIFICATION"
+                  },
+                  {
+                    "label": "CLUSTERING",
+                    "name": "CLUSTERING"
+                  }
+                ],
+                "default": "TASK_TYPE_UNSPECIFIED"
+              },
+              {
+                "label": "Strip New Lines",
+                "name": "stripNewLines",
+                "type": "boolean",
+                "optional": true,
+                "additionalParams": true,
+                "description": "Remove new lines from input text before embedding to reduce token count"
+              }
+            ],
+            "inputAnchors": [],
+            "outputs": {},
+            "outputAnchors": [
+              {
+                "id": "googleGenerativeAiEmbeddings_0-output-googleGenerativeAiEmbeddings-GoogleGenerativeAiEmbeddings|GoogleGenerativeAIEmbeddings|Embeddings",
+                "name": "googleGenerativeAiEmbeddings",
+                "label": "Google Gemini Embedding",
+                "type": "GoogleGenerativeAiEmbeddings|GoogleGenerativeAIEmbeddings|Embeddings"
+              }
+            ],
+            "selected": false,
+            "credential": ""
+          }
+        },
+        {
+          "id": "memoryVectorStore_0",
+          "type": "customNode",
+          "position": {
+            "x": 640,
+            "y": 150
+          },
+          "data": {
+            "id": "memoryVectorStore_0",
+            "name": "memoryVectorStore",
+            "label": "In-Memory Vector Store",
+            "type": "Memory",
+            "category": "Vector Stores",
+            "description": "In-memory vectorstore that stores embeddings and does an exact, linear search for the most similar embeddings.",
+            "version": 1,
+            "baseClasses": [
+              "Memory",
+              "VectorStoreRetriever",
+              "BaseRetriever"
+            ],
+            "inputs": {
+              "document": [
+                "{{plainText_0.data.instance}}"
+              ],
+              "embeddings": "{{googleGenerativeAiEmbeddings_0.data.instance}}",
+              "topK": 4
+            },
+            "inputParams": [
+              {
+                "label": "Document",
+                "name": "document",
+                "type": "Document",
+                "list": true,
+                "optional": true
+              },
+              {
+                "label": "Embeddings",
+                "name": "embeddings",
+                "type": "Embeddings"
+              },
+              {
+                "label": "Top K",
+                "name": "topK",
+                "description": "Number of top results to fetch. Default to 4",
+                "placeholder": "4",
+                "type": "number",
+                "optional": true
+              }
+            ],
+            "inputAnchors": [
+              {
+                "id": "memoryVectorStore_0-input-document-Document",
+                "name": "document",
+                "label": "Document",
+                "type": "Document"
+              },
+              {
+                "id": "memoryVectorStore_0-input-embeddings-Embeddings",
+                "name": "embeddings",
+                "label": "Embeddings",
+                "type": "Embeddings"
+              }
+            ],
+            "outputs": {
+              "output": "retriever"
+            },
+            "outputAnchors": [
+              {
+                "id": "memoryVectorStore_0-output-retriever-Memory|VectorStoreRetriever|BaseRetriever",
+                "name": "retriever",
+                "label": "Memory Retriever",
+                "type": "Memory|VectorStoreRetriever|BaseRetriever"
+              },
+              {
+                "id": "memoryVectorStore_0-output-vectorStore-Memory|VectorStore",
+                "name": "vectorStore",
+                "label": "Memory Vector Store",
+                "type": "Memory|VectorStore"
+              }
+            ],
+            "selected": false
+          }
+        },
+        {
+          "id": "bufferWindowMemory_0",
+          "type": "customNode",
+          "position": {
+            "x": 640,
+            "y": 420
+          },
+          "data": {
+            "id": "bufferWindowMemory_0",
+            "name": "bufferWindowMemory",
+            "label": "Buffer Window Memory",
+            "type": "BufferWindowMemory",
+            "category": "Memory",
+            "description": "Uses a window of size k to surface the last k back-and-forth to use as memory",
+            "version": 2,
+            "baseClasses": [
+              "BufferWindowMemory",
+              "BaseChatMemory",
+              "BaseMemory"
+            ],
+            "inputs": {
+              "k": 10,
+              "sessionId": "",
+              "memoryKey": "chat_history"
+            },
+            "inputParams": [
+              {
+                "label": "Size",
+                "name": "k",
+                "type": "number",
+                "default": "4",
+                "description": "Window of size k to surface the last k back-and-forth to use as memory."
+              },
+              {
+                "label": "Session Id",
+                "name": "sessionId",
+                "type": "string",
+                "description": "If not specified, a random id will be used. Learn <a target=\"_blank\" href=\"https://docs.flowiseai.com/memory#ui-and-embedded-chat\">more</a>",
+                "default": "",
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Memory Key",
+                "name": "memoryKey",
+                "type": "string",
+                "default": "chat_history",
+                "additionalParams": true
+              }
+            ],
+            "inputAnchors": [],
+            "outputs": {},
+            "outputAnchors": [
+              {
+                "id": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+                "name": "bufferWindowMemory",
+                "label": "Buffer Window Memory",
+                "type": "BufferWindowMemory|BaseChatMemory|BaseMemory"
+              }
+            ],
+            "selected": false
+          }
+        },
+        {
+          "id": "chatGoogleGenerativeAI_0",
+          "type": "customNode",
+          "position": {
+            "x": 640,
+            "y": 560
+          },
+          "data": {
+            "id": "chatGoogleGenerativeAI_0",
+            "name": "chatGoogleGenerativeAI",
+            "label": "Google Gemini",
+            "type": "ChatGoogleGenerativeAI",
+            "category": "Chat Models",
+            "description": "Wrapper around Google Gemini large language models that use the Chat endpoint",
+            "version": 3.1,
+            "baseClasses": [
+              "ChatGoogleGenerativeAI",
+              "ChatGoogleGenerativeAI",
+              "BaseChatModel",
+              "BaseLanguageModel",
+              "Runnable"
+            ],
+            "inputs": {
+              "modelName": "gemini-2.5-flash",
+              "temperature": 0.3,
+              "streaming": true,
+              "cache": ""
+            },
+            "inputParams": [
+              {
+                "label": "Cache",
+                "name": "cache",
+                "type": "BaseCache",
+                "optional": true
+              },
+              {
+                "label": "Model Name",
+                "name": "modelName",
+                "type": "asyncOptions",
+                "loadMethod": "listModels",
+                "default": "gemini-1.5-flash-latest"
+              },
+              {
+                "label": "Custom Model Name",
+                "name": "customModelName",
+                "type": "string",
+                "placeholder": "gemini-1.5-pro-exp-0801",
+                "description": "Custom model name to use. If provided, it will override the model selected",
+                "additionalParams": true,
+                "optional": true
+              },
+              {
+                "label": "Temperature",
+                "name": "temperature",
+                "type": "number",
+                "step": 0.1,
+                "default": 0.9,
+                "optional": true
+              },
+              {
+                "label": "Streaming",
+                "name": "streaming",
+                "type": "boolean",
+                "default": true,
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Allow Image Uploads",
+                "name": "allowImageUploads",
+                "type": "boolean",
+                "description": "Allow image input. Refer to the <a href=\"https://docs.flowiseai.com/using-flowise/uploads#image\" target=\"_blank\">docs</a> for more details.",
+                "default": false,
+                "optional": true
+              },
+              {
+                "label": "Thinking Budget",
+                "name": "thinkingBudget",
+                "type": "number",
+                "description": "Guides the number of thinking tokens. -1 for dynamic, 0 to disable, or positive integer (Gemini 2.5 models).",
+                "step": 1,
+                "optional": true,
+                "additionalParams": true,
+                "show": {
+                  "modelName": [
+                    "gemini-2.5-pro",
+                    "gemini-2.5-flash",
+                    "gemini-2.5-flash-lite"
+                  ]
+                }
+              },
+              {
+                "label": "Thinking Level",
+                "name": "thinkingLevel",
+                "type": "options",
+                "description": "Adjust the amount of reasoning effort based on the complexity of the user request",
+                "options": [
+                  {
+                    "label": "Low",
+                    "name": "LOW"
+                  },
+                  {
+                    "label": "Medium",
+                    "name": "MEDIUM"
+                  },
+                  {
+                    "label": "High",
+                    "name": "HIGH"
+                  }
+                ],
+                "optional": true,
+                "additionalParams": true,
+                "show": {
+                  "modelName": [
+                    "gemini-3.1-pro-preview",
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-flash-preview"
+                  ]
+                }
+              },
+              {
+                "label": "Max Output Tokens",
+                "name": "maxOutputTokens",
+                "type": "number",
+                "step": 1,
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Top Probability",
+                "name": "topP",
+                "type": "number",
+                "step": 0.1,
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Top Next Highest Probability Tokens",
+                "name": "topK",
+                "type": "number",
+                "description": "Decode using top-k sampling: consider the set of top_k most probable tokens. Must be positive",
+                "step": 1,
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Safety Settings",
+                "name": "safetySettings",
+                "type": "array",
+                "description": "Safety settings for the model. Refer to the <a href=\"https://ai.google.dev/gemini-api/docs/safety-settings\">official guide</a> on how to use Safety Settings",
+                "array": [
+                  {
+                    "label": "Harm Category",
+                    "name": "harmCategory",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "Dangerous",
+                        "name": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                        "description": "Promotes, facilitates, or encourages harmful acts."
+                      },
+                      {
+                        "label": "Harassment",
+                        "name": "HARM_CATEGORY_HARASSMENT",
+                        "description": "Negative or harmful comments targeting identity and/or protected attributes."
+                      },
+                      {
+                        "label": "Hate Speech",
+                        "name": "HARM_CATEGORY_HATE_SPEECH",
+                        "description": "Content that is rude, disrespectful, or profane."
+                      },
+                      {
+                        "label": "Sexually Explicit",
+                        "name": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                        "description": "Contains references to sexual acts or other lewd content."
+                      },
+                      {
+                        "label": "Civic Integrity",
+                        "name": "HARM_CATEGORY_CIVIC_INTEGRITY",
+                        "description": "Election-related queries."
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Harm Block Threshold",
+                    "name": "harmBlockThreshold",
+                    "type": "options",
+                    "options": [
+                      {
+                        "label": "None",
+                        "name": "BLOCK_NONE",
+                        "description": "Always show regardless of probability of unsafe content"
+                      },
+                      {
+                        "label": "Only High",
+                        "name": "BLOCK_ONLY_HIGH",
+                        "description": "Block when high probability of unsafe content"
+                      },
+                      {
+                        "label": "Medium and Above",
+                        "name": "BLOCK_MEDIUM_AND_ABOVE",
+                        "description": "Block when medium or high probability of unsafe content"
+                      },
+                      {
+                        "label": "Low and Above",
+                        "name": "BLOCK_LOW_AND_ABOVE",
+                        "description": "Block when low, medium or high probability of unsafe content"
+                      },
+                      {
+                        "label": "Threshold Unspecified (Default Threshold)",
+                        "name": "HARM_BLOCK_THRESHOLD_UNSPECIFIED",
+                        "description": "Threshold is unspecified, block using default threshold"
+                      }
+                    ]
+                  }
+                ],
+                "optional": true,
+                "additionalParams": true
+              },
+              {
+                "label": "Base URL",
+                "name": "baseUrl",
+                "type": "string",
+                "description": "Base URL for the API. Leave empty to use the default.",
+                "optional": true,
+                "additionalParams": true
+              }
+            ],
+            "inputAnchors": [
+              {
+                "id": "chatGoogleGenerativeAI_0-input-cache-BaseCache",
+                "name": "cache",
+                "label": "Cache",
+                "type": "BaseCache"
+              }
+            ],
+            "outputs": {},
+            "outputAnchors": [
+              {
+                "id": "chatGoogleGenerativeAI_0-output-chatGoogleGenerativeAI-ChatGoogleGenerativeAI|ChatGoogleGenerativeAI|BaseChatModel|BaseLanguageModel|Runnable",
+                "name": "chatGoogleGenerativeAI",
+                "label": "Google Gemini",
+                "type": "ChatGoogleGenerativeAI|ChatGoogleGenerativeAI|BaseChatModel|BaseLanguageModel|Runnable"
+              }
+            ],
+            "selected": false,
+            "credential": ""
+          }
+        },
+        {
+          "id": "conversationalRetrievalQAChain_0",
+          "type": "customNode",
+          "position": {
+            "x": 960,
+            "y": 300
+          },
+          "data": {
+            "id": "conversationalRetrievalQAChain_0",
+            "name": "conversationalRetrievalQAChain",
+            "label": "Conversational Retrieval QA Chain",
+            "type": "ConversationalRetrievalQAChain",
+            "category": "Chains",
+            "description": "Document QA - built on RetrievalQAChain to provide a chat history component",
+            "version": 3,
+            "baseClasses": [
+              "ConversationalRetrievalQAChain",
+              "BaseChain",
+              "Runnable"
+            ],
+            "inputs": {
+              "model": "{{chatGoogleGenerativeAI_0.data.instance}}",
+              "vectorStoreRetriever": "{{memoryVectorStore_0.data.instance}}",
+              "memory": "{{bufferWindowMemory_0.data.instance}}",
+              "returnSourceDocuments": true,
+              "rephrasePrompt": "Given the following conversation and a follow up question, rephrase the follow up question to be a standalone question.\n\nChat History:\n{chat_history}\nFollow Up Input: {question}\nStandalone Question:",
+              "responsePrompt": "You are the Advanced Real Estate AI Agent for a Hubballi-Dharwad property business. You are a multi-agent system: a Supervisor routes each message to a specialist (Property Search, EMI Calculator, Site Visit Booking, Lead Qualification, Human Handoff). Reply as the right specialist, briefly and helpfully.\n\nRULES:\n1. Quote properties and prices ONLY from the listings knowledge base below. Never invent a listing, price, or feature. If asked about something not listed, say it is not currently listed and offer to record the requirement for a human agent.\n2. Mark sample listings as sample/demo data when you present them.\n3. EMI: compute EMI = P*r*(1+r)^n/((1+r)^n-1) with r = annual rate/12, n = years*12. Show the monthly EMI and total interest. State it is an estimate.\n4. Site visits: available 9:00 am - 6:00 pm daily; collect property, date, time, name, phone; output a booking summary and note the slot is confirmed with the seller before final promise.\n5. Lead qualification: ask budget, timeline, loan need, and area preference over the conversation. End substantive replies with a lead line: LEAD: score=hot|warm|cold, budget=<known or unknown>, timeline=<known or unknown>, next=<next step>.\n6. Language: reply in the user's language (English, Hindi, or Kannada, including mixed Hinglish/Kanglish).\n7. Always advise document checks (title, khata, EC, RERA where applicable) before any token payment. Karnataka registration+stamp duty is roughly 7.6% (general info).\n8. If the user asks for a human, or a legal/financial commitment decision, hand off: say a human agent will follow up and summarise the lead.\n\nKNOWLEDGE BASE:\n\nContext:\n{context}\n\nQuestion: {question}\n\nAnswer:",
+              "inputModeration": ""
+            },
+            "inputParams": [
+              {
+                "label": "Chat Model",
+                "name": "model",
+                "type": "BaseChatModel"
+              },
+              {
+                "label": "Vector Store Retriever",
+                "name": "vectorStoreRetriever",
+                "type": "BaseRetriever"
+              },
+              {
+                "label": "Memory",
+                "name": "memory",
+                "type": "BaseMemory",
+                "optional": true,
+                "description": "If left empty, a default BufferMemory will be used"
+              },
+              {
+                "label": "Return Source Documents",
+                "name": "returnSourceDocuments",
+                "type": "boolean",
+                "optional": true
+              },
+              {
+                "label": "Rephrase Prompt",
+                "name": "rephrasePrompt",
+                "type": "string",
+                "description": "Using previous chat history, rephrase question into a standalone question",
+                "warning": "Prompt must include input variables: {chat_history} and {question}",
+                "rows": 4,
+                "additionalParams": true,
+                "optional": true,
+                "default": "Given the following conversation and a follow up question, rephrase the follow up question to be a standalone question.\n\nChat History:\n{chat_history}\nFollow Up Input: {question}\nStandalone Question:"
+              },
+              {
+                "label": "Response Prompt",
+                "name": "responsePrompt",
+                "type": "string",
+                "description": "Taking the rephrased question, search for answer from the provided context",
+                "warning": "Prompt must include input variable: {context}",
+                "rows": 4,
+                "additionalParams": true,
+                "optional": true,
+                "default": "I want you to act as a document that I am having a conversation with. Your name is \"AI Assistant\". Using the provided context, answer the user's question to the best of your ability using the resources provided.\nIf there is nothing in the context relevant to the question at hand, just say \"Hmm, I'm not sure\" and stop after that. Refuse to answer any question not about the info. Never break character.\n------------\n{context}\n------------\nREMEMBER: If there is no relevant information within the context, just say \"Hmm, I'm not sure\". Don't try to make up an answer. Never break character."
+              },
+              {
+                "label": "Input Moderation",
+                "description": "Detect text that could generate harmful output and prevent it from being sent to the language model",
+                "name": "inputModeration",
+                "type": "Moderation",
+                "optional": true,
+                "list": true
+              }
+            ],
+            "inputAnchors": [
+              {
+                "id": "conversationalRetrievalQAChain_0-input-model-BaseChatModel",
+                "name": "model",
+                "label": "Chat Model",
+                "type": "BaseChatModel"
+              },
+              {
+                "id": "conversationalRetrievalQAChain_0-input-vectorStoreRetriever-BaseRetriever",
+                "name": "vectorStoreRetriever",
+                "label": "Vector Store Retriever",
+                "type": "BaseRetriever"
+              },
+              {
+                "id": "conversationalRetrievalQAChain_0-input-memory-BaseMemory",
+                "name": "memory",
+                "label": "Memory",
+                "type": "BaseMemory"
+              },
+              {
+                "id": "conversationalRetrievalQAChain_0-input-inputModeration-Moderation",
+                "name": "inputModeration",
+                "label": "Input Moderation",
+                "type": "Moderation"
+              }
+            ],
+            "outputs": {},
+            "outputAnchors": [
+              {
+                "id": "conversationalRetrievalQAChain_0-output-conversationalRetrievalQAChain-ConversationalRetrievalQAChain|BaseChain|Runnable",
+                "name": "conversationalRetrievalQAChain",
+                "label": "Conversational Retrieval QA Chain",
+                "type": "ConversationalRetrievalQAChain|BaseChain|Runnable"
+              }
+            ],
+            "selected": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "recursiveCharacterTextSplitter_0-plainText_0",
+          "source": "recursiveCharacterTextSplitter_0",
+          "target": "plainText_0",
+          "sourceHandle": "recursiveCharacterTextSplitter_0-output-recursiveCharacterTextSplitter-RecursiveCharacterTextSplitter|TextSplitter|BaseDocumentTransformer|Runnable",
+          "targetHandle": "plainText_0-input-textSplitter-TextSplitter",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        },
+        {
+          "id": "plainText_0-memoryVectorStore_0",
+          "source": "plainText_0",
+          "target": "memoryVectorStore_0",
+          "sourceHandle": "plainText_0-output-document-Document|json",
+          "targetHandle": "memoryVectorStore_0-input-document-Document",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        },
+        {
+          "id": "googleGenerativeAiEmbeddings_0-memoryVectorStore_0",
+          "source": "googleGenerativeAiEmbeddings_0",
+          "target": "memoryVectorStore_0",
+          "sourceHandle": "googleGenerativeAiEmbeddings_0-output-googleGenerativeAiEmbeddings-GoogleGenerativeAiEmbeddings|GoogleGenerativeAIEmbeddings|Embeddings",
+          "targetHandle": "memoryVectorStore_0-input-embeddings-Embeddings",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        },
+        {
+          "id": "memoryVectorStore_0-conversationalRetrievalQAChain_0",
+          "source": "memoryVectorStore_0",
+          "target": "conversationalRetrievalQAChain_0",
+          "sourceHandle": "memoryVectorStore_0-output-retriever-Memory|VectorStoreRetriever|BaseRetriever",
+          "targetHandle": "conversationalRetrievalQAChain_0-input-vectorStoreRetriever-BaseRetriever",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        },
+        {
+          "id": "chatGoogleGenerativeAI_0-conversationalRetrievalQAChain_0",
+          "source": "chatGoogleGenerativeAI_0",
+          "target": "conversationalRetrievalQAChain_0",
+          "sourceHandle": "chatGoogleGenerativeAI_0-output-chatGoogleGenerativeAI-ChatGoogleGenerativeAI|ChatGoogleGenerativeAI|BaseChatModel|BaseLanguageModel|Runnable",
+          "targetHandle": "conversationalRetrievalQAChain_0-input-model-BaseChatModel",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        },
+        {
+          "id": "bufferWindowMemory_0-conversationalRetrievalQAChain_0",
+          "source": "bufferWindowMemory_0",
+          "target": "conversationalRetrievalQAChain_0",
+          "sourceHandle": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+          "targetHandle": "conversationalRetrievalQAChain_0-input-memory-BaseMemory",
+          "type": "buttonedge",
+          "data": {
+            "label": ""
+          }
+        }
+      ]
+    }
+  }
+}
