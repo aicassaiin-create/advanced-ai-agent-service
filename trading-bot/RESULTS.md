@@ -6,6 +6,41 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v8 benchmark (SPOT-ARENA: MSS/displacement FVG scored on spot XAUUSD 2019–2026) — see BENCHMARK-V8.md
+
+Spot XAUUSD (Dukascopy 1h) scored directly as the primary arena:
+191 test candidates (2021→2026), 70 winners @2R — 80% is
+arithmetically possible here (oracle 100% @30 trades), unlike the GC
+arena. Spread costs 0.30 USD/oz round trip (sensitivity 0.20/0.50),
+6 yearly purged folds, validation-only tuning, money-label + target-
+label meta, session taus, min-stop filter, per-fold recalibration.
+
+- **80% @2R: NOT hit.** Closest eligible: htfStack (4h EMA50-slope +
+  BOS aligned, ATR pct ≥ 0.5) — 48.6% target-hit [33–64], 35 trades,
+  PF 2.21, +0.526R. **80% @1R: NOT hit** (closest 67.7%, 31tr,
+  PF 2.43). **Partial track: 76.7% money-win, 30tr, PF 2.95** —
+  closest to 80 anywhere, small-n. 90% not hit on any track.
+  Binormal AUC needed for 80%@2R at 30 trades: 0.811; observed best
+  0.575 (pooled target-label meta).
+- **Best product (PF ≥ 1.3, ≥50 trades): pure2R greedy filtersOnly**
+  — +0.212R, PF 1.38, 136 trades, DD 9.8% (fully selection-clean).
+  Unfiltered spot base @2R: 37.2% / 188tr / PF 1.28 / +0.164R —
+  the spot family clears costs unfiltered, unlike GC @2R.
+- **htfStack disclosure:** components predeclared from v6 + brief,
+  but the config was added after run 1's descriptive ablation
+  confirmed the HTF lift on spot test data — semi-clean; needs
+  forward-paper confirmation. Greedy validation stacks never picked
+  HTF filters (validation ≥25-trade floor vs ~35% keep rate).
+- **Money-label inversion vs v7:** at 1h, spread/risk ≈ 0.041R, so
+  money labels ≈ target labels + time-exit noise; pooled money-AUC
+  0.462 trails target-AUC 0.575. Pooling lifts target-2R AUC
+  0.440 → 0.575. Session taus: no effect at 1h. Min-stop ≥3×spread:
+  vacuous at 1h (0% excluded). Calibration: no collapse; base-rate
+  drift is the residual error.
+- **15m arena fails:** all configs PF < 1 at 6h time stop.
+  **GC transfer:** htfStack 60.0% @2R / 10tr / PF 4.61 (directional,
+  small-n).
+
 ## Forward paper trading — LIVE since 2026-12-20 (Gate 2)
 
 The frozen v4.1 pooled meta model (tau 0.40, OOF AUC 0.538) is running
