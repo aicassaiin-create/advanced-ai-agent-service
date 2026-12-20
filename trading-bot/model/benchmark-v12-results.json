@@ -1,0 +1,7271 @@
+{
+ "generated": "2026-12-20T05:41:48.953Z",
+ "predeclare": {
+  "preTestCandidates": 14,
+  "preWins": 5,
+  "preLosses": 9,
+  "slopeThreshBps": 9.441880591981938,
+  "filters": [
+   {
+    "id": "lf-atrPctile",
+    "feat": "atrPctile",
+    "thr": 0.8069999999999999,
+    "keepHigh": false,
+    "winMedian": 0.77,
+    "lossMedian": 0.844
+   },
+   {
+    "id": "lf-dispAtrMult",
+    "feat": "dispAtrMult",
+    "thr": 1.8476285559273982,
+    "keepHigh": false,
+    "winMedian": 1.732430013651261,
+    "lossMedian": 1.9628270982035356
+   },
+   {
+    "id": "lf-sizeAtr",
+    "feat": "sizeAtr",
+    "thr": 0.9184065373045531,
+    "keepHigh": true,
+    "winMedian": 1.125193175138055,
+    "lossMedian": 0.7116198994710511
+   },
+   {
+    "id": "lf-ceDepth",
+    "feat": "ceDepth",
+    "thr": 0.24047578165881534,
+    "keepHigh": true,
+    "winMedian": 0.35503044360682423,
+    "lossMedian": 0.1259211197108064
+   },
+   {
+    "id": "lf-volExp",
+    "feat": "volExp",
+    "thr": 0.9732747346302782,
+    "keepHigh": false,
+    "winMedian": 0.8017663058137532,
+    "lossMedian": 1.1447831634468033
+   },
+   {
+    "id": "lf-trendStrength",
+    "feat": "trendStrength",
+    "thr": 0.9851519527452487,
+    "keepHigh": true,
+    "winMedian": 1.0745791007380128,
+    "lossMedian": 0.8957248047524846
+   },
+   {
+    "id": "lf-roomPoolR",
+    "feat": "roomPoolR",
+    "thr": 1.7200657203564709,
+    "keepHigh": false,
+    "winMedian": 0.9118715984208039,
+    "lossMedian": 2.528259842292138
+   },
+   {
+    "id": "lf-roomSwingR",
+    "feat": "roomSwingR",
+    "thr": 0.057964202976053834,
+    "keepHigh": false,
+    "winMedian": 0.01081952912252031,
+    "lossMedian": 0.10510887682958736
+   },
+   {
+    "id": "lf-touchLag",
+    "feat": "touchLag",
+    "thr": 1.5,
+    "keepHigh": false,
+    "winMedian": 1,
+    "lossMedian": 2
+   },
+   {
+    "id": "lf-htfSlopeBpsAligned",
+    "feat": "htfSlopeBpsAligned",
+    "thr": 10.13660219668152,
+    "keepHigh": true,
+    "winMedian": 14.40426520308011,
+    "lossMedian": 5.868939190282932
+   }
+  ]
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "year": 2021,
+   "entry": "edge",
+   "baseTau": 0.5555757630782495,
+   "baseTauFallback": true,
+   "metaValAuc": 0.5239669421487604,
+   "baselineTest": {
+    "trades": 11,
+    "targetWins": 6,
+    "targetRate": 0.5454545454545454,
+    "targetCI": [
+     0.28008775568998817,
+     0.7872904245601196
+    ],
+    "moneyWins": 9,
+    "moneyRate": 0.8181818181818182,
+    "moneyCI": [
+     0.5230138624217553,
+     0.9486333993289995
+    ],
+    "pf": 4.659415950264895,
+    "expR": 0.7201131609151017,
+    "avgWin": 1.1206516355256926,
+    "avgLoss": -1.0823099748325578,
+    "maxDD": 1.123490151088442,
+    "retPct": 8.161645760153968,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "combo-comboOnly+daily+tau0",
+    "family": "combo",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 8,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.3244156195108769
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.21521252682444186,
+      0.7847874731755582
+     ],
+     "pf": 0.43833755681515996,
+     "expR": -0.29413784493716993,
+     "avgWin": 0.459107301480027,
+     "avgLoss": -1.0473829913543669,
+     "maxDD": 3.6719532293372126,
+     "retPct": -2.351327386460089,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "stack": {
+     "id": "stack-comboOnly",
+     "tau": 0.05,
+     "valMoneyRate": 0.4,
+     "valTrades": 10,
+     "valPf": 0.2941304603640535,
+     "valExpR": -0.4407158090843063
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0,
+     "expiry": 20,
+     "partialFrac": 0.5,
+     "beTriggerR": 1,
+     "runnerR": 2,
+     "trailAfterR": null,
+     "stack": "base",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.5566238708724546,
+    "valStats": {
+     "trades": 1,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.7934567085261071
+     ],
+     "moneyWins": 1,
+     "moneyRate": 1,
+     "moneyCI": [
+      0.20654329147389294,
+      1
+     ],
+     "pf": null,
+     "expR": 0.4769968147499064,
+     "avgWin": 0.4769968147499064,
+     "avgLoss": 0,
+     "maxDD": 0,
+     "retPct": 0.4769968147499082,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 11,
+    "targetWins": 8,
+    "targetRate": 0.7272727272727273,
+    "targetCI": [
+     0.4343497069897537,
+     0.9025411942607853
+    ],
+    "moneyWins": 11,
+    "moneyRate": 1,
+    "moneyCI": [
+     0.7411599827511859,
+     1
+    ],
+    "pf": null,
+    "expR": 1.170519771822297,
+    "avgWin": 1.170519771822297,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 13.646935556934237,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 10,
+    "targetWins": 5,
+    "targetRate": 0.5,
+    "targetCI": [
+     0.23658959361548731,
+     0.7634104063845126
+    ],
+    "moneyWins": 8,
+    "moneyRate": 0.8,
+    "moneyCI": [
+     0.49015684672072335,
+     0.9433190520193067
+    ],
+    "pf": 3.9946179521285563,
+    "expR": 0.6482209760802767,
+    "avgWin": 1.0808537138084853,
+    "avgLoss": -1.0823099748325578,
+    "maxDD": 1.123490151088442,
+    "retPct": 6.627242412427048,
+    "tradesPerMonth": null
+   },
+   "comboChosen": null,
+   "comboSelectedTest": {
+    "trades": 0,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     1
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     1
+    ],
+    "pf": 0,
+    "expR": 0,
+    "avgWin": 0,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 0,
+    "tradesPerMonth": null
+   }
+  },
+  {
+   "fold": 1,
+   "year": 2022,
+   "entry": "edge",
+   "baseTau": 0.5,
+   "baseTauFallback": false,
+   "metaValAuc": 0.5755487902579715,
+   "baselineTest": {
+    "trades": 4,
+    "targetWins": 1,
+    "targetRate": 0.25,
+    "targetCI": [
+     0.045586062644636216,
+     0.6993639475573634
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.75,
+    "moneyCI": [
+     0.3006360524426366,
+     0.9544139373553637
+    ],
+    "pf": 2.1154017161846537,
+    "expR": 0.28701977747080387,
+    "avgWin": 0.7257918781256515,
+    "avgLoss": -1.0292965244937389,
+    "maxDD": 1.0292965244937395,
+    "retPct": 1.1371589425646311,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "combo-comboOnly+daily+tau0",
+    "family": "combo",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 9,
+     "targetWins": 7,
+     "targetRate": 0.7777777777777778,
+     "targetCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "moneyWins": 9,
+     "moneyRate": 1,
+     "moneyCI": [
+      0.7008472464490407,
+      1
+     ],
+     "pf": null,
+     "expR": 1.1923073368630626,
+     "avgWin": 1.1923073368630626,
+     "avgLoss": 0,
+     "maxDD": 0,
+     "retPct": 11.24947094596449,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "exit": {
+     "id": "exit-f0.4-be1-r3",
+     "tau": 0.05,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 5.193019339580877,
+     "valExpR": 1.0084770346431569
+    },
+    "entry": {
+     "id": "entry-d0-x10",
+     "tau": 0.05,
+     "valMoneyRate": 0.75,
+     "valTrades": 8,
+     "valPf": 3.0129131599062653,
+     "valExpR": 0.5446489978595686
+    },
+    "stack": {
+     "id": "stack-comboOnly",
+     "tau": 0.05,
+     "valMoneyRate": 0.8461538461538461,
+     "valTrades": 13,
+     "valPf": 5.369538688452725,
+     "valExpR": 0.727568508912178
+    },
+    "filter": {
+     "id": "filter-lf-atr06",
+     "tau": 0.05,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 3.6685022988363634,
+     "valExpR": 0.6418103679764905
+    },
+    "tau": {
+     "id": "tau-0.1",
+     "tau": 0.01,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 3.6685022988363634,
+     "valExpR": 0.6418103679764905
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0,
+     "expiry": 20,
+     "partialFrac": 0.4,
+     "beTriggerR": 1,
+     "runnerR": 3,
+     "trailAfterR": null,
+     "stack": "comboOnly",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.05,
+    "valStats": {
+     "trades": 13,
+     "targetWins": 6,
+     "targetRate": 0.46153846153846156,
+     "targetCI": [
+      0.2320575430148814,
+      0.7085656756816796
+     ],
+     "moneyWins": 11,
+     "moneyRate": 0.8461538461538461,
+     "moneyCI": [
+      0.5776482949136899,
+      0.9567427368172621
+     ],
+     "pf": 6.616870812698235,
+     "expR": 0.9352608166044853,
+     "avgWin": 1.3020918695930386,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884445,
+     "retPct": 12.764334681332778,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 5,
+    "targetWins": 1,
+    "targetRate": 0.2,
+    "targetCI": [
+     0.03622316096978745,
+     0.6244717358814613
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.0528686509469827,
+    "expR": 0.022206331287927438,
+    "avgWin": 0.7370577726375743,
+    "avgLoss": -1.050070830736543,
+    "maxDD": 2.089115174797547,
+    "retPct": 0.08782588252098655,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 9,
+    "targetWins": 2,
+    "targetRate": 0.2222222222222222,
+    "targetCI": [
+     0.06322376231222723,
+     0.5474166563271946
+    ],
+    "moneyWins": 6,
+    "moneyRate": 0.6666666666666666,
+    "moneyCI": [
+     0.35419734749908977,
+     0.879418401317257
+    ],
+    "pf": 2.2161167195700346,
+    "expR": 0.42286245564613056,
+    "avgWin": 1.1558667144636665,
+    "avgLoss": -1.0431460619889414,
+    "maxDD": 2.8166602492732196,
+    "retPct": 3.7966331198165726,
+    "tradesPerMonth": null
+   },
+   "comboChosen": null,
+   "comboSelectedTest": {
+    "trades": 0,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     1
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     1
+    ],
+    "pf": 0,
+    "expR": 0,
+    "avgWin": 0,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 0,
+    "tradesPerMonth": null
+   }
+  },
+  {
+   "fold": 2,
+   "year": 2023,
+   "entry": "edge",
+   "baseTau": 0.05,
+   "baseTauFallback": false,
+   "metaValAuc": 0.5188499619192688,
+   "baselineTest": {
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.8,
+    "moneyCI": [
+     0.3755282641185388,
+     0.9637768390302125
+    ],
+    "pf": 2.9879563274349006,
+    "expR": 0.41933167143152195,
+    "avgWin": 0.787834661944239,
+    "avgLoss": -1.0546802906193464,
+    "maxDD": 1.0546802906193526,
+    "retPct": 2.093604448468689,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "combo-emaAtr+ceDepth+tau0",
+    "family": "combo",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 8,
+     "targetWins": 4,
+     "targetRate": 0.5,
+     "targetCI": [
+      0.21521252682444186,
+      0.7847874731755582
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.875,
+     "moneyCI": [
+      0.5291051942301386,
+      0.9775830911367038
+     ],
+     "pf": 6.626145850599355,
+     "expR": 0.735204957192585,
+     "avgWin": 0.9895787897241547,
+     "avgLoss": -1.0454118705284023,
+     "maxDD": 1.0454118705284,
+     "retPct": 6.006130153765721,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "stack": {
+     "id": "stack-emaAtr",
+     "tau": 0.05,
+     "valMoneyRate": 0.75,
+     "valTrades": 12,
+     "valPf": 3.158648088781771,
+     "valExpR": 0.5621597410256728
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0,
+     "expiry": 20,
+     "partialFrac": 0.5,
+     "beTriggerR": 1,
+     "runnerR": 2,
+     "trailAfterR": null,
+     "stack": "emaAtr",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.05,
+    "valStats": {
+     "trades": 12,
+     "targetWins": 6,
+     "targetRate": 0.5,
+     "targetCI": [
+      0.2537781703934222,
+      0.7462218296065778
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.75,
+     "moneyCI": [
+      0.46768966087934005,
+      0.9110599603710386
+     ],
+     "pf": 3.158648088781771,
+     "expR": 0.5621597410256728,
+     "avgWin": 1.096775832867314,
+     "avgLoss": -1.0416885344992506,
+     "maxDD": 1.0503572084756065,
+     "retPct": 6.8917072418892555,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 4,
+    "targetWins": 2,
+    "targetRate": 0.5,
+    "targetCI": [
+     0.15003570882017148,
+     0.8499642911798285
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.5,
+    "moneyCI": [
+     0.15003570882017148,
+     0.8499642911798285
+    ],
+    "pf": 1.8799540772369585,
+    "expR": 0.31895270545303595,
+    "avgWin": 1.3628357537588316,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.054680290619344,
+    "retPct": 1.258834482770621,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 6,
+    "targetWins": 2,
+    "targetRate": 0.3333333333333333,
+    "targetCI": [
+     0.09676933255921683,
+     0.7000116786584712
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.6666666666666666,
+    "moneyCI": [
+     0.29998832134152864,
+     0.9032306674407831
+    ],
+    "pf": 2.173545830193663,
+    "expR": 0.28357966034523946,
+    "avgWin": 0.787834661944239,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.054680290619355,
+    "retPct": 1.690150539051527,
+    "tradesPerMonth": null
+   },
+   "comboChosen": {
+    "id": "combo-emaAtr+daily+tau0",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 10,
+     "targetWins": 6,
+     "targetRate": 0.6,
+     "targetCI": [
+      0.3126695474501864,
+      0.8318224187964902
+     ],
+     "moneyWins": 8,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.49015684672072335,
+      0.9433190520193067
+     ],
+     "pf": 4.524247411996512,
+     "expR": 0.7386008752822206,
+     "avgWin": 1.1852222289782774,
+     "avgLoss": -1.0478845395020064,
+     "maxDD": 1.0503572084756054,
+     "retPct": 7.58465779639208,
+     "tradesPerMonth": null
+    }
+   },
+   "comboSelectedTest": {
+    "trades": 5,
+    "targetWins": 1,
+    "targetRate": 0.2,
+    "targetCI": [
+     0.03622316096978745,
+     0.6244717358814613
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.2797029992238254,
+    "expR": 0.08110607644970917,
+    "avgWin": 0.6184636893180216,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.0546802906193498,
+    "retPct": 0.3891596541095499,
+    "tradesPerMonth": null
+   }
+  },
+  {
+   "fold": 3,
+   "year": 2024,
+   "entry": "q25",
+   "baseTau": 0.425,
+   "baseTauFallback": false,
+   "metaValAuc": 0.5391165172855313,
+   "baselineTest": {
+    "trades": 5,
+    "targetWins": 1,
+    "targetRate": 0.2,
+    "targetCI": [
+     0.03622316096978745,
+     0.6244717358814613
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.8,
+    "moneyCI": [
+     0.3755282641185388,
+     0.9637768390302125
+    ],
+    "pf": 2.5772739949662418,
+    "expR": 0.3430316477772799,
+    "avgWin": 0.7006443934981355,
+    "avgLoss": -1.0874193351061423,
+    "maxDD": 1.087419335106147,
+    "retPct": 1.7100218564588765,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "stack-emaAtr",
+    "family": "stack",
+    "tau": 0.425,
+    "valStats": {
+     "trades": 9,
+     "targetWins": 5,
+     "targetRate": 0.5555555555555556,
+     "targetCI": [
+      0.2666473457440297,
+      0.811224570528086
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7777777777777778,
+     "moneyCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "pf": 5.46877547123741,
+     "expR": 0.7296997667591794,
+     "avgWin": 1.1481278070003818,
+     "avgLoss": -0.7347983740850288,
+     "maxDD": 1.074416353083875,
+     "retPct": 6.725136470848714,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "entry": {
+     "id": "entry-d0.1-x20",
+     "tau": 0.05,
+     "valMoneyRate": 0.625,
+     "valTrades": 8,
+     "valPf": 1.1983659493070296,
+     "valExpR": 0.07831470738677856
+    },
+    "stack": {
+     "id": "stack-emaAtr",
+     "tau": 0.425,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 5.46877547123741,
+     "valExpR": 0.7296997667591794
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0.25,
+     "expiry": 20,
+     "partialFrac": 0.5,
+     "beTriggerR": 1,
+     "runnerR": 2,
+     "trailAfterR": null,
+     "stack": "emaAtr",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.425,
+    "valStats": {
+     "trades": 9,
+     "targetWins": 5,
+     "targetRate": 0.5555555555555556,
+     "targetCI": [
+      0.2666473457440297,
+      0.811224570528086
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7777777777777778,
+     "moneyCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "pf": 5.46877547123741,
+     "expR": 0.7296997667591794,
+     "avgWin": 1.1481278070003818,
+     "avgLoss": -0.7347983740850288,
+     "maxDD": 1.074416353083875,
+     "retPct": 6.725136470848714,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 7,
+    "targetWins": 1,
+    "targetRate": 0.14285714285714285,
+    "targetCI": [
+     0.02567895594897479,
+     0.51313450331903
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.5714285714285714,
+    "moneyCI": [
+     0.2504542304090258,
+     0.8417830777373732
+    ],
+    "pf": 0.8796410084203226,
+    "expR": -0.05478134300577902,
+    "avgWin": 0.7006443934981355,
+    "avgLoss": -1.0620156583443316,
+    "maxDD": 3.152336111657953,
+    "retPct": -0.4132948042032236,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 7,
+    "targetWins": 1,
+    "targetRate": 0.14285714285714285,
+    "targetCI": [
+     0.02567895594897479,
+     0.51313450331903
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.5714285714285714,
+    "moneyCI": [
+     0.2504542304090258,
+     0.8417830777373732
+    ],
+    "pf": 0.8796410084203226,
+    "expR": -0.05478134300577902,
+    "avgWin": 0.7006443934981355,
+    "avgLoss": -1.0620156583443316,
+    "maxDD": 3.152336111657953,
+    "retPct": -0.4132948042032236,
+    "tradesPerMonth": null
+   },
+   "comboChosen": {
+    "id": "combo-comboOnly+noAsia+tau0",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 10,
+     "targetWins": 4,
+     "targetRate": 0.4,
+     "targetCI": [
+      0.16817758120350967,
+      0.6873304525498135
+     ],
+     "moneyWins": 5,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.23658959361548731,
+      0.7634104063845126
+     ],
+     "pf": 1.079150146384795,
+     "expR": 0.04355193409313365,
+     "avgWin": 1.1875929028218393,
+     "avgLoss": -1.1004890346355718,
+     "maxDD": 2.3069246183178325,
+     "retPct": 0.36665391505414924,
+     "tradesPerMonth": null
+    }
+   },
+   "comboSelectedTest": {
+    "trades": 8,
+    "targetWins": 2,
+    "targetRate": 0.25,
+    "targetCI": [
+     0.07147768885802763,
+     0.5907301208974108
+    ],
+    "moneyWins": 6,
+    "moneyRate": 0.75,
+    "moneyCI": [
+     0.40926987910258916,
+     0.9285223111419724
+    ],
+    "pf": 2.1763128754365426,
+    "expR": 0.3097196814842673,
+    "avgWin": 0.7640222763468092,
+    "avgLoss": -1.0531881031033583,
+    "maxDD": 1.6643661130894123,
+    "retPct": 2.4732954211302394,
+    "tradesPerMonth": null
+   }
+  },
+  {
+   "fold": 4,
+   "year": 2025,
+   "entry": "q25",
+   "baseTau": 0.425,
+   "baseTauFallback": false,
+   "metaValAuc": 0.5260962187111663,
+   "baselineTest": {
+    "trades": 2,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     0.6576280471103807
+    ],
+    "moneyWins": 1,
+    "moneyRate": 0.5,
+    "moneyCI": [
+     0.09452865480086614,
+     0.9054713451991339
+    ],
+    "pf": 0.4717928800959842,
+    "expR": -0.2673115963271057,
+    "avgWin": 0.47752369539107187,
+    "avgLoss": -1.0121468880452833,
+    "maxDD": 1.0121468880452844,
+    "retPct": -0.5394564338767949,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "entry-d0-x10",
+    "family": "entry",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 10,
+     "targetWins": 3,
+     "targetRate": 0.3,
+     "targetCI": [
+      0.10778928748621183,
+      0.6032267800204347
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.9,
+     "moneyCI": [
+      0.5958436145024278,
+      0.9821242504842788
+     ],
+     "pf": 6.771805217261027,
+     "expR": 0.6276372591716148,
+     "avgWin": 0.8181991029802546,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061459,
+     "retPct": 6.429427750008632,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "exit": {
+     "id": "exit-f0.4-be1-r2.5",
+     "tau": 0.425,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 4.087766846374634,
+     "valExpR": 0.7114342310410184
+    },
+    "entry": {
+     "id": "entry-d0-x10",
+     "tau": 0.05,
+     "valMoneyRate": 0.9,
+     "valTrades": 10,
+     "valPf": 6.771805217261027,
+     "valExpR": 0.6276372591716148
+    },
+    "stack": {
+     "id": "stack-comboOnly",
+     "tau": 0.425,
+     "valMoneyRate": 0.6666666666666666,
+     "valTrades": 15,
+     "valPf": 1.8969189151778705,
+     "valExpR": 0.324698416090227
+    },
+    "filter": {
+     "id": "filter-lf-newsFree",
+     "tau": 0.425,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9,
+     "valPf": 3.4126246248498187,
+     "valExpR": 0.5558786754854629
+    },
+    "tau": {
+     "id": "tau-0.1",
+     "tau": 0.32499999999999996,
+     "valMoneyRate": 0.7272727272727273,
+     "valTrades": 11,
+     "valPf": 2.3779067219039343,
+     "valExpR": 0.3959673632086122
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0,
+     "expiry": 10,
+     "partialFrac": 0.4,
+     "beTriggerR": 1,
+     "runnerR": 2.5,
+     "trailAfterR": null,
+     "stack": "base",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.05,
+    "valStats": {
+     "trades": 10,
+     "targetWins": 3,
+     "targetRate": 0.3,
+     "targetCI": [
+      0.10778928748621183,
+      0.6032267800204347
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.9,
+     "moneyCI": [
+      0.5958436145024278,
+      0.9821242504842788
+     ],
+     "pf": 7.412326977350597,
+     "expR": 0.6972888338193766,
+     "avgWin": 0.8955897414777676,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061483,
+     "retPct": 7.154908621340272,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.4,
+    "moneyCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "pf": 0.9642718835058511,
+    "expR": -0.021761236255614012,
+    "avgWin": 1.4682937648737537,
+    "avgLoss": -1.015131237008526,
+    "maxDD": 3.0145844978699,
+    "retPct": -0.1456139965262504,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.4,
+    "moneyCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "pf": 1.2269636980662053,
+    "expR": 0.13823876374438596,
+    "avgWin": 1.8682937648737536,
+    "avgLoss": -1.015131237008526,
+    "maxDD": 3.0145844978699037,
+    "retPct": 0.643213340608062,
+    "tradesPerMonth": null
+   },
+   "comboChosen": {
+    "id": "combo-base+noAsia+tau-0.05",
+    "tau": 0.375,
+    "valStats": {
+     "trades": 10,
+     "targetWins": 4,
+     "targetRate": 0.4,
+     "targetCI": [
+      0.16817758120350967,
+      0.6873304525498135
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7,
+     "moneyCI": [
+      0.39677321997956516,
+      0.892210712513788
+     ],
+     "pf": 2.1959666073909943,
+     "expR": 0.3780518014280327,
+     "avgWin": 0.9916535015866274,
+     "avgLoss": -1.053685498942021,
+     "maxDD": 1.6643661130894347,
+     "retPct": 3.7918776970857104,
+     "tradesPerMonth": null
+    }
+   },
+   "comboSelectedTest": {
+    "trades": 1,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     0.7934567085261071
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     0.7934567085261071
+    ],
+    "pf": 0,
+    "expR": -1.0121468880452833,
+    "avgWin": 0,
+    "avgLoss": -1.0121468880452833,
+    "maxDD": 1.0121468880452844,
+    "retPct": -1.0121468880452844,
+    "tradesPerMonth": null
+   }
+  },
+  {
+   "fold": 5,
+   "year": 2026,
+   "entry": "q25",
+   "baseTau": 0.45,
+   "baseTauFallback": false,
+   "metaValAuc": 0.5282051282051282,
+   "baselineTest": {
+    "trades": 3,
+    "targetWins": 2,
+    "targetRate": 0.6666666666666666,
+    "targetCI": [
+     0.2076549551264879,
+     0.9385096847238394
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.6666666666666666,
+    "moneyCI": [
+     0.2076549551264879,
+     0.9385096847238394
+    ],
+    "pf": 2.9538235899024885,
+    "expR": 0.655721428428891,
+    "avgWin": 1.4869961395499995,
+    "avgLoss": -1.006827993813326,
+    "maxDD": 1.0068279938133307,
+    "retPct": 1.959109769723577,
+    "tradesPerMonth": null
+   },
+   "chosen": {
+    "id": "entry-d0-x10",
+    "family": "entry",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 14,
+     "targetWins": 5,
+     "targetRate": 0.35714285714285715,
+     "targetCI": [
+      0.16344490737202735,
+      0.6123599531785959
+     ],
+     "moneyWins": 10,
+     "moneyRate": 0.7142857142857143,
+     "moneyCI": [
+      0.4535045882751561,
+      0.882788120898909
+     ],
+     "pf": 2.4096560380844445,
+     "expR": 0.4161317760538387,
+     "avgWin": 0.9958657910885463,
+     "avgLoss": -1.0332032615329299,
+     "maxDD": 3.0145844978699015,
+     "retPct": 5.912525686931169,
+     "tradesPerMonth": null
+    }
+   },
+   "familyBest": {
+    "exit": {
+     "id": "exit-f0.6-be1-r2.5",
+     "tau": 0.05,
+     "valMoneyRate": 0.5833333333333334,
+     "valTrades": 12,
+     "valPf": 1.106122764016223,
+     "valExpR": 0.04598120199750962
+    },
+    "entry": {
+     "id": "entry-d0-x10",
+     "tau": 0.05,
+     "valMoneyRate": 0.7142857142857143,
+     "valTrades": 14,
+     "valPf": 2.4096560380844445,
+     "valExpR": 0.4161317760538387
+    },
+    "stack": {
+     "id": "stack-comboOnly",
+     "tau": 0.45,
+     "valMoneyRate": 0.6,
+     "valTrades": 10,
+     "valPf": 1.591405827752953,
+     "valExpR": 0.24467025458370242
+    },
+    "filter": {
+     "id": "filter-lf-atrPctile",
+     "tau": 0.05,
+     "valMoneyRate": 0.625,
+     "valTrades": 8,
+     "valPf": 1.0925572443829124,
+     "valExpR": 0.036163969354429434
+    },
+    "tau": {
+     "id": "tau-0.1",
+     "tau": 0.01,
+     "valMoneyRate": 0.5833333333333334,
+     "valTrades": 12,
+     "valPf": 0.9907247759188579,
+     "valExpR": -0.004018798002490359
+    }
+   },
+   "combined": {
+    "params": {
+     "depthFrac": 0,
+     "expiry": 10,
+     "partialFrac": 0.6,
+     "beTriggerR": 1,
+     "runnerR": 2.5,
+     "trailAfterR": null,
+     "stack": "comboOnly",
+     "filter": null,
+     "tauOffset": 0
+    },
+    "tau": 0.45,
+    "valStats": {
+     "trades": 9,
+     "targetWins": 5,
+     "targetRate": 0.5555555555555556,
+     "targetCI": [
+      0.2666473457440297,
+      0.811224570528086
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7777777777777778,
+     "moneyCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "pf": 4.428839732675146,
+     "expR": 0.7777187456936183,
+     "avgWin": 1.2915458102783464,
+     "avgLoss": -1.0206759803529297,
+     "maxDD": 2.0309356565579617,
+     "retPct": 7.170821516739734,
+     "tradesPerMonth": null
+    }
+   },
+   "selectedTest": {
+    "trades": 6,
+    "targetWins": 5,
+    "targetRate": 0.8333333333333334,
+    "targetCI": [
+     0.43649056343635395,
+     0.9699474141282697
+    ],
+    "moneyWins": 5,
+    "moneyRate": 0.8333333333333334,
+    "moneyCI": [
+     0.43649056343635395,
+     0.9699474141282697
+    ],
+    "pf": 7.413717611152004,
+    "expR": 1.0739663799871948,
+    "avgWin": 1.4896976663740795,
+    "avgLoss": -1.0046900519472297,
+    "maxDD": 1.0046900519472233,
+    "retPct": 6.591950694317594,
+    "tradesPerMonth": null
+   },
+   "combinedTest": {
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.835966265976946,
+    "expR": 0.3419885997186679,
+    "avgWin": 1.2518039662330158,
+    "avgLoss": -1.022734450052854,
+    "maxDD": 1.0407788481584745,
+    "retPct": 1.6868711902074063,
+    "tradesPerMonth": null
+   },
+   "comboChosen": {
+    "id": "combo-comboOnly+noAsia+tau0",
+    "tau": 0.05,
+    "valStats": {
+     "trades": 16,
+     "targetWins": 4,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.10181901984237346,
+      0.49498768929398645
+     ],
+     "moneyWins": 8,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.2799923761135083,
+      0.7200076238864916
+     ],
+     "pf": 0.8794100138740026,
+     "expR": -0.06303183854682398,
+     "avgWin": 0.9193272475054434,
+     "avgLoss": -1.0453909245990913,
+     "maxDD": 4.78934948206769,
+     "retPct": -1.0890449952647763,
+     "tradesPerMonth": null
+    }
+   },
+   "comboSelectedTest": {
+    "trades": 4,
+    "targetWins": 3,
+    "targetRate": 0.75,
+    "targetCI": [
+     0.3006360524426366,
+     0.9544139373553637
+    ],
+    "moneyWins": 4,
+    "moneyRate": 1,
+    "moneyCI": [
+     0.5100999795960008,
+     1
+    ],
+    "pf": null,
+    "expR": 1.235186574218258,
+    "avgWin": 1.235186574218258,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 5.029261480625902,
+    "tradesPerMonth": null
+   }
+  }
+ ],
+ "baseline": {
+  "stats": {
+   "trades": 30,
+   "targetWins": 12,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.9461181671270804,
+   "expR": 0.47712271895419345,
+   "avgWin": 0.9421161978421198,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.637084977098838,
+   "retPct": 15.192229592658425,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989
+  },
+  "expected": {
+   "trades": 30,
+   "moneyWins": 23,
+   "pf": 2.9461181671270804,
+   "expR": 0.47712271895419345,
+   "avgWin": 0.9421161978421198,
+   "avgLoss": -1.0507129973918503
+  },
+  "verified": true
+ },
+ "selected": {
+  "stats": {
+   "trades": 38,
+   "targetWins": 19,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.3484967553286069,
+    0.6515032446713931
+   ],
+   "moneyWins": 27,
+   "moneyRate": 0.7105263157894737,
+   "moneyCI": [
+    0.5524256173381024,
+    0.8299689373634387
+   ],
+   "pf": 2.874080590908646,
+   "expR": 0.5319495438395182,
+   "avgWin": 1.1481561389291148,
+   "avgLoss": -0.9805575531985824,
+   "maxDD": 4.25072051646695,
+   "retPct": 22.08570887192389,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.369664983937586
+  },
+  "perFold": [
+   {
+    "fold": 0,
+    "trades": 11,
+    "targetWins": 8,
+    "targetRate": 0.7272727272727273,
+    "targetCI": [
+     0.4343497069897537,
+     0.9025411942607853
+    ],
+    "moneyWins": 11,
+    "moneyRate": 1,
+    "moneyCI": [
+     0.7411599827511859,
+     1
+    ],
+    "pf": null,
+    "expR": 1.170519771822297,
+    "avgWin": 1.170519771822297,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 13.646935556934237,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 1,
+    "trades": 5,
+    "targetWins": 1,
+    "targetRate": 0.2,
+    "targetCI": [
+     0.03622316096978745,
+     0.6244717358814613
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.0528686509469827,
+    "expR": 0.022206331287927438,
+    "avgWin": 0.7370577726375743,
+    "avgLoss": -1.050070830736543,
+    "maxDD": 2.089115174797547,
+    "retPct": 0.08782588252098655,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 2,
+    "trades": 4,
+    "targetWins": 2,
+    "targetRate": 0.5,
+    "targetCI": [
+     0.15003570882017148,
+     0.8499642911798285
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.5,
+    "moneyCI": [
+     0.15003570882017148,
+     0.8499642911798285
+    ],
+    "pf": 1.8799540772369585,
+    "expR": 0.31895270545303595,
+    "avgWin": 1.3628357537588316,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.054680290619344,
+    "retPct": 1.258834482770621,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 3,
+    "trades": 7,
+    "targetWins": 1,
+    "targetRate": 0.14285714285714285,
+    "targetCI": [
+     0.02567895594897479,
+     0.51313450331903
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.5714285714285714,
+    "moneyCI": [
+     0.2504542304090258,
+     0.8417830777373732
+    ],
+    "pf": 0.8796410084203226,
+    "expR": -0.05478134300577902,
+    "avgWin": 0.7006443934981355,
+    "avgLoss": -1.0620156583443316,
+    "maxDD": 3.152336111657953,
+    "retPct": -0.4132948042032236,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 4,
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.4,
+    "moneyCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "pf": 0.9642718835058511,
+    "expR": -0.021761236255614012,
+    "avgWin": 1.4682937648737537,
+    "avgLoss": -1.015131237008526,
+    "maxDD": 3.0145844978699,
+    "retPct": -0.1456139965262504,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 5,
+    "trades": 6,
+    "targetWins": 5,
+    "targetRate": 0.8333333333333334,
+    "targetCI": [
+     0.43649056343635395,
+     0.9699474141282697
+    ],
+    "moneyWins": 5,
+    "moneyRate": 0.8333333333333334,
+    "moneyCI": [
+     0.43649056343635395,
+     0.9699474141282697
+    ],
+    "pf": 7.413717611152004,
+    "expR": 1.0739663799871948,
+    "avgWin": 1.4896976663740795,
+    "avgLoss": -1.0046900519472297,
+    "maxDD": 1.0046900519472233,
+    "retPct": 6.591950694317594,
+    "tradesPerMonth": null
+   }
+  ]
+ },
+ "combined": {
+  "stats": {
+   "trades": 42,
+   "targetWins": 14,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.2101228076197232,
+    0.4844777298833308
+   ],
+   "moneyWins": 27,
+   "moneyRate": 0.6428571428571429,
+   "moneyCI": [
+    0.4916608928707938,
+    0.7701100749837315
+   ],
+   "pf": 1.9325129653281117,
+   "expR": 0.3335027914277189,
+   "avgWin": 1.0751090980542934,
+   "avgLoss": -1.0013885605001158,
+   "maxDD": 3.8732756491205134,
+   "retPct": 14.704664132645684,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.040156034878384
+  },
+  "perFold": [
+   {
+    "fold": 0,
+    "trades": 10,
+    "targetWins": 5,
+    "targetRate": 0.5,
+    "targetCI": [
+     0.23658959361548731,
+     0.7634104063845126
+    ],
+    "moneyWins": 8,
+    "moneyRate": 0.8,
+    "moneyCI": [
+     0.49015684672072335,
+     0.9433190520193067
+    ],
+    "pf": 3.9946179521285563,
+    "expR": 0.6482209760802767,
+    "avgWin": 1.0808537138084853,
+    "avgLoss": -1.0823099748325578,
+    "maxDD": 1.123490151088442,
+    "retPct": 6.627242412427048,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 1,
+    "trades": 9,
+    "targetWins": 2,
+    "targetRate": 0.2222222222222222,
+    "targetCI": [
+     0.06322376231222723,
+     0.5474166563271946
+    ],
+    "moneyWins": 6,
+    "moneyRate": 0.6666666666666666,
+    "moneyCI": [
+     0.35419734749908977,
+     0.879418401317257
+    ],
+    "pf": 2.2161167195700346,
+    "expR": 0.42286245564613056,
+    "avgWin": 1.1558667144636665,
+    "avgLoss": -1.0431460619889414,
+    "maxDD": 2.8166602492732196,
+    "retPct": 3.7966331198165726,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 2,
+    "trades": 6,
+    "targetWins": 2,
+    "targetRate": 0.3333333333333333,
+    "targetCI": [
+     0.09676933255921683,
+     0.7000116786584712
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.6666666666666666,
+    "moneyCI": [
+     0.29998832134152864,
+     0.9032306674407831
+    ],
+    "pf": 2.173545830193663,
+    "expR": 0.28357966034523946,
+    "avgWin": 0.787834661944239,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.054680290619355,
+    "retPct": 1.690150539051527,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 3,
+    "trades": 7,
+    "targetWins": 1,
+    "targetRate": 0.14285714285714285,
+    "targetCI": [
+     0.02567895594897479,
+     0.51313450331903
+    ],
+    "moneyWins": 4,
+    "moneyRate": 0.5714285714285714,
+    "moneyCI": [
+     0.2504542304090258,
+     0.8417830777373732
+    ],
+    "pf": 0.8796410084203226,
+    "expR": -0.05478134300577902,
+    "avgWin": 0.7006443934981355,
+    "avgLoss": -1.0620156583443316,
+    "maxDD": 3.152336111657953,
+    "retPct": -0.4132948042032236,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 4,
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 2,
+    "moneyRate": 0.4,
+    "moneyCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "pf": 1.2269636980662053,
+    "expR": 0.13823876374438596,
+    "avgWin": 1.8682937648737536,
+    "avgLoss": -1.015131237008526,
+    "maxDD": 3.0145844978699037,
+    "retPct": 0.643213340608062,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 5,
+    "trades": 5,
+    "targetWins": 2,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.1176182311592533,
+     0.769280067791163
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.835966265976946,
+    "expR": 0.3419885997186679,
+    "avgWin": 1.2518039662330158,
+    "avgLoss": -1.022734450052854,
+    "maxDD": 1.0407788481584745,
+    "retPct": 1.6868711902074063,
+    "tradesPerMonth": null
+   }
+  ]
+ },
+ "fixedVariants": {
+  "baseline": {
+   "trades": 27,
+   "targetWins": 9,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.1864305444359335,
+    0.5217558012789452
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.091781154785528,
+   "expR": 0.34001671116375565,
+   "avgWin": 0.9257443664606478,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.4831459024675326,
+   "retPct": 9.45270585431157,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r2": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.7778203063048421,
+   "expR": 0.24223893338597796,
+   "avgWin": 0.7867969980395951,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 4.173228169045771,
+   "retPct": 6.615676454120689,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r2-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.7181032070273945,
+   "expR": 0.22364105632283524,
+   "avgWin": 0.7603684358972344,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.6670433221842,
+   "retPct": 6.089061724786027,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r2.5": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.0525679391657086,
+   "expR": 0.32780442067791626,
+   "avgWin": 0.9083900589281391,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 4.173228169045754,
+   "retPct": 9.067809701875484,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9571734707427282,
+   "expR": 0.29809543250366244,
+   "avgWin": 0.8661720231015676,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.667043322184175,
+   "retPct": 8.209147613966362,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r3": {
+   "trades": 27,
+   "targetWins": 5,
+   "targetRate": 0.18518518518518517,
+   "targetCI": [
+    0.0818058657428532,
+    0.36699056505191746
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.0643131254180136,
+   "expR": 0.3314622595992147,
+   "avgWin": 0.9135880405531419,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 4.173228169045727,
+   "retPct": 9.15986581983148,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be0.8-r3-trail": {
+   "trades": 27,
+   "targetWins": 3,
+   "targetRate": 0.1111111111111111,
+   "targetCI": [
+    0.03851964789498724,
+    0.2805818254397295
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9172610397594156,
+   "expR": 0.285665383259808,
+   "avgWin": 0.8485082689129324,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.6670433221841936,
+   "retPct": 7.846961999915147,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r2": {
+   "trades": 27,
+   "targetWins": 9,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.1864305444359335,
+    0.5217558012789452
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.0917811547855276,
+   "expR": 0.34001671116375576,
+   "avgWin": 0.9257443664606476,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.866983400845595,
+   "retPct": 9.44204382319378,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r2-trail": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.03206405550808,
+   "expR": 0.3214188341006131,
+   "avgWin": 0.899315804318287,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.3595857743517183,
+   "retPct": 8.90189365523064,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r2.5": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.4022061567919266,
+   "expR": 0.43669330956680513,
+   "avgWin": 1.0631269010334021,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.866983400845597,
+   "retPct": 12.287804640713995,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.3068116883689465,
+   "expR": 0.4069843213925513,
+   "avgWin": 1.0209088652068308,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.3595857743517477,
+   "retPct": 11.404485924621843,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r3": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.4496287121897646,
+   "expR": 0.4514622595992147,
+   "avgWin": 1.0841143563426157,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.866983400845605,
+   "retPct": 12.713419094729606,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.4-be1-r3-trail": {
+   "trades": 27,
+   "targetWins": 4,
+   "targetRate": 0.14814814814814814,
+   "targetCI": [
+    0.059158318596448906,
+    0.32479063346829484
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.302576626531166,
+   "expR": 0.40566538325980794,
+   "avgWin": 1.019034584702406,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.359585774351727,
+   "retPct": 11.358829408785699,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r2": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.7587923760938913,
+   "expR": 0.23631300746005196,
+   "avgWin": 0.778375945408016,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.8669834008455846,
+   "retPct": 6.456712941729137,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r2-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.709028126696018,
+   "expR": 0.22081477657409973,
+   "avgWin": 0.7563521436227153,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.44415204543401,
+   "retPct": 6.017872546797176,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r2.5": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9877487368112796,
+   "expR": 0.3076175802033339,
+   "avgWin": 0.8797034961484691,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.8669834008455797,
+   "retPct": 8.496158493844996,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9082533464587963,
+   "expR": 0.2828600900581224,
+   "avgWin": 0.8445217996263265,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.444152045434043,
+   "retPct": 7.783033660242489,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r3": {
+   "trades": 27,
+   "targetWins": 5,
+   "targetRate": 0.18518518518518517,
+   "targetCI": [
+    0.0818058657428532,
+    0.36699056505191746
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9975363920215343,
+   "expR": 0.3106657793044159,
+   "avgWin": 0.8840351475026383,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.866983400845566,
+   "retPct": 8.574581285935734,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be0.8-r3-trail": {
+   "trades": 27,
+   "targetWins": 3,
+   "targetRate": 0.1111111111111111,
+   "targetCI": [
+    0.03851964789498724,
+    0.2805818254397295
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.8749929873060358,
+   "expR": 0.27250171568824366,
+   "avgWin": 0.8298020044691304,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.4441520454340275,
+   "retPct": 7.482739662538673,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be1-r2-trail": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.042016905387655,
+   "expR": 0.3245184802778034,
+   "avgWin": 0.9037205646753472,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.0590489665010208,
+   "retPct": 9.001959279338578,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be1-r2.5": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.3504686564575272,
+   "expR": 0.42058054316629695,
+   "avgWin": 1.0402298119379432,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.4831459024675193,
+   "retPct": 11.822245732909199,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be1-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.270973266105044,
+   "expR": 0.3958230530210853,
+   "avgWin": 1.0050481154158006,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.059048966501019,
+   "retPct": 11.087981137506308,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be1-r3": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.3899874526223917,
+   "expR": 0.43288800152663814,
+   "avgWin": 1.0577193580289543,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.4831459024674953,
+   "retPct": 12.177984253619755,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.5-be1-r3-trail": {
+   "trades": 27,
+   "targetWins": 4,
+   "targetRate": 0.14814814814814814,
+   "targetCI": [
+    0.059158318596448906,
+    0.32479063346829484
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.2674440479068934,
+   "expR": 0.3947239379104659,
+   "avgWin": 1.0034862149954464,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.059048966501022,
+   "retPct": 11.051006051281597,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r2": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.7397644458829407,
+   "expR": 0.23038708153412604,
+   "avgWin": 0.769954892776437,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.56000519191507,
+   "retPct": 6.296118257713479,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r2-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.6999530463646422,
+   "expR": 0.2179884968253642,
+   "avgWin": 0.7523358513481966,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.2209302974275795,
+   "retPct": 5.9450559867541,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r2.5": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.9229295344568518,
+   "expR": 0.2874307397287516,
+   "avgWin": 0.8510169333687997,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.5600051919151103,
+   "retPct": 7.924449814364998,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.8593332221748646,
+   "expR": 0.2676247476125823,
+   "avgWin": 0.8228715761510854,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.220930297427581,
+   "retPct": 7.355899570125501,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r3": {
+   "trades": 27,
+   "targetWins": 5,
+   "targetRate": 0.18518518518518517,
+   "targetCI": [
+    0.0818058657428532,
+    0.36699056505191746
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.930759658625055,
+   "expR": 0.28986929900961717,
+   "avgWin": 0.854482254452135,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.5600051919151188,
+   "retPct": 7.988544026954436,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be0.8-r3-trail": {
+   "trades": 27,
+   "targetWins": 3,
+   "targetRate": 0.1111111111111111,
+   "targetCI": [
+    0.03851964789498724,
+    0.2805818254397295
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 1.8327249348526564,
+   "expR": 0.2593380481166794,
+   "avgWin": 0.8110957400253287,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.2209302974275578,
+   "retPct": 7.116889405735005,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r2": {
+   "trades": 27,
+   "targetWins": 9,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.1864305444359335,
+    0.5217558012789452
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.091781154785527,
+   "expR": 0.34001671116375565,
+   "avgWin": 0.9257443664606475,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.0981601172971853,
+   "retPct": 9.461434924649325,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r2-trail": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.051969755267229,
+   "expR": 0.32761812645499383,
+   "avgWin": 0.9081253250324071,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 2.757868085815147,
+   "retPct": 9.100346104338053,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r2.5": {
+   "trades": 27,
+   "targetWins": 8,
+   "targetRate": 0.2962962962962963,
+   "targetCI": [
+    0.15852853317647564,
+    0.4848103338083759
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.298731156123127,
+   "expR": 0.40446777676578854,
+   "avgWin": 1.017332722842484,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.098160117297195,
+   "retPct": 11.35548850622552,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r2.5-trail": {
+   "trades": 27,
+   "targetWins": 7,
+   "targetRate": 0.25925925925925924,
+   "targetCI": [
+    0.13170208422866778,
+    0.4467893040261568
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.2351348438411405,
+   "expR": 0.3846617846496194,
+   "avgWin": 0.9891873656247698,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 2.757868085815111,
+   "retPct": 10.769556064745167,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r3": {
+   "trades": 27,
+   "targetWins": 6,
+   "targetRate": 0.2222222222222222,
+   "targetCI": [
+    0.10607095489408958,
+    0.4075729546307081
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.330346193055019,
+   "expR": 0.41431374345406163,
+   "avgWin": 1.0313243597152932,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.0981601172971636,
+   "retPct": 11.64091158136522,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "exit-f0.6-be1-r3-trail": {
+   "trades": 27,
+   "targetWins": 4,
+   "targetRate": 0.14814814814814814,
+   "targetCI": [
+    0.059158318596448906,
+    0.32479063346829484
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.7037037037037037,
+   "moneyCI": [
+    0.515189666191624,
+    0.8414714668235244
+   ],
+   "pf": 2.23231146928262,
+   "expR": 0.38378249256112396,
+   "avgWin": 0.9879378452884867,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 2.7578680858150797,
+   "retPct": 10.740833574771735,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "entry-d0-x10": {
+   "trades": 29,
+   "targetWins": 13,
+   "targetRate": 0.4482758620689655,
+   "targetCI": [
+    0.2841291114874579,
+    0.6245233293193238
+   ],
+   "moneyWins": 21,
+   "moneyRate": 0.7241379310344828,
+   "moneyCI": [
+    0.5428252365556403,
+    0.8530141866149725
+   ],
+   "pf": 2.672306162950042,
+   "expR": 0.48209397240979457,
+   "avgWin": 1.0638510528266572,
+   "avgLoss": -1.045018363684469,
+   "maxDD": 3.0145844978699072,
+   "retPct": 14.789434441493565,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.861060119320789
+  },
+  "entry-d0.1-x10": {
+   "trades": 25,
+   "targetWins": 11,
+   "targetRate": 0.44,
+   "targetCI": [
+    0.2666537494700256,
+    0.6293298298043557
+   ],
+   "moneyWins": 16,
+   "moneyRate": 0.64,
+   "moneyCI": [
+    0.44518154601046633,
+    0.7975234356826436
+   ],
+   "pf": 1.9273595125371756,
+   "expR": 0.3488006291608386,
+   "avgWin": 1.1326921381075914,
+   "avgLoss": -1.0447842756333885,
+   "maxDD": 4.112292590518487,
+   "retPct": 8.926739797352523,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "entry-d0.1-x20": {
+   "trades": 29,
+   "targetWins": 11,
+   "targetRate": 0.3793103448275862,
+   "targetCI": [
+    0.22687795730867344,
+    0.5599777379071503
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.6551724137931034,
+   "moneyCI": [
+    0.47344776507155983,
+    0.8005949125080951
+   ],
+   "pf": 1.9629214609603467,
+   "expR": 0.3395209076159979,
+   "avgWin": 1.056386827821686,
+   "avgLoss": -1.0225243407748088,
+   "maxDD": 2.0743938845710286,
+   "retPct": 10.149505610190301,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.861060119320789
+  },
+  "entry-d0.25-x10": {
+   "trades": 18,
+   "targetWins": 7,
+   "targetRate": 0.3888888888888889,
+   "targetCI": [
+    0.20304991926931162,
+    0.6138133141934384
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7222222222222222,
+   "moneyCI": [
+    0.49126922453805477,
+    0.8750043085364452
+   ],
+   "pf": 2.3988305737134934,
+   "expR": 0.4109382057119045,
+   "avgWin": 0.9757535332768579,
+   "avgLoss": -1.057581645956975,
+   "maxDD": 2.249422182656428,
+   "retPct": 7.563431893435757,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "entry-d0.25-x20": {
+   "trades": 13,
+   "targetWins": 5,
+   "targetRate": 0.38461538461538464,
+   "targetCI": [
+    0.17709446581236818,
+    0.6447751902773146
+   ],
+   "moneyWins": 9,
+   "moneyRate": 0.6923076923076923,
+   "moneyCI": [
+    0.4236888781333764,
+    0.8731950283838191
+   ],
+   "pf": 2.05218661922982,
+   "expR": 0.3500748080670233,
+   "avgWin": 0.9862471910391708,
+   "avgLoss": -1.0813130536203086,
+   "maxDD": 2.1160322453803326,
+   "retPct": 4.5753518063000875,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.1790959155575953
+  },
+  "stack-atr06": {
+   "trades": 25,
+   "targetWins": 9,
+   "targetRate": 0.36,
+   "targetCI": [
+    0.20247656431735636,
+    0.5548184539895337
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.68,
+   "moneyCI": [
+    0.48409913734576715,
+    0.8279501248310887
+   ],
+   "pf": 1.9801550956561076,
+   "expR": 0.3296728831068004,
+   "avgWin": 0.9794419905294656,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.9261476508841953,
+   "retPct": 8.432538901839415,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "stack-daily": {
+   "trades": 17,
+   "targetWins": 8,
+   "targetRate": 0.47058823529411764,
+   "targetCI": [
+    0.26164801196088106,
+    0.6903710268845051
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.8235294117647058,
+   "moneyCI": [
+    0.5897007098262422,
+    0.9380898628745101
+   ],
+   "pf": 4.597382299110212,
+   "expR": 0.6603188517045231,
+   "avgWin": 1.0247044163768437,
+   "avgLoss": -1.040147116766306,
+   "maxDD": 1.6510434269391254,
+   "retPct": 11.762009273199281,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "stack-slopeStrong": {
+   "trades": 19,
+   "targetWins": 8,
+   "targetRate": 0.42105263157894735,
+   "targetCI": [
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.7894736842105263,
+   "moneyCI": [
+    0.5666528575973392,
+    0.9149246150840843
+   ],
+   "pf": 3.49194667081309,
+   "expR": 0.5420099738096402,
+   "avgWin": 0.9620518493818242,
+   "avgLoss": -1.0331470595860501,
+   "maxDD": 2.6464793303183884,
+   "retPct": 10.724903728486357,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.184832491968793
+  },
+  "stack-comboOnly": {
+   "trades": 58,
+   "targetWins": 21,
+   "targetRate": 0.3620689655172414,
+   "targetCI": [
+    0.25054734348500335,
+    0.4907271384171466
+   ],
+   "moneyWins": 37,
+   "moneyRate": 0.6379310344827587,
+   "moneyCI": [
+    0.5092728615828533,
+    0.7494526565149967
+   ],
+   "pf": 1.654152449787208,
+   "expR": 0.25027880440267963,
+   "avgWin": 0.9920804727736812,
+   "avgLoss": -1.056705087489085,
+   "maxDD": 5.547375905312123,
+   "retPct": 15.22377429178614,
+   "tradesPerMonth": null,
+   "tradesPerYear": 9.722120238641578
+  },
+  "stack-emaAtr": {
+   "trades": 46,
+   "targetWins": 19,
+   "targetRate": 0.41304347826086957,
+   "targetCI": [
+    0.2828839329710102,
+    0.5566075761298211
+   ],
+   "moneyWins": 32,
+   "moneyRate": 0.6956521739130435,
+   "moneyCI": [
+    0.5519408125976183,
+    0.8092032919255109
+   ],
+   "pf": 2.352753042881207,
+   "expR": 0.4113155545253758,
+   "avgWin": 1.028349665081634,
+   "avgLoss": -0.9990481267460726,
+   "maxDD": 3.690526835111281,
+   "retPct": 20.48978365795364,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.710647085819184
+  },
+  "filter-lf-atrPctile": {
+   "trades": 7,
+   "targetWins": 1,
+   "targetRate": 0.14285714285714285,
+   "targetCI": [
+    0.02567895594897479,
+    0.51313450331903
+   ],
+   "moneyWins": 5,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.35892909014821267,
+    0.9177828342909844
+   ],
+   "pf": 1.5368577714411595,
+   "expR": 0.16324687775885274,
+   "avgWin": 0.6542554555989579,
+   "avgLoss": -1.06427456684141,
+   "maxDD": 1.6935112589101207,
+   "retPct": 1.123428042501473,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  "filter-lf-dispAtrMult": {
+   "trades": 7,
+   "targetWins": 4,
+   "targetRate": 0.5714285714285714,
+   "targetCI": [
+    0.2504542304090258,
+    0.8417830777373732
+   ],
+   "moneyWins": 7,
+   "moneyRate": 1,
+   "moneyCI": [
+    0.6456611570247934,
+    1
+   ],
+   "pf": null,
+   "expR": 1.0346915364642448,
+   "avgWin": 1.0346915364642448,
+   "avgLoss": 0,
+   "maxDD": 0,
+   "retPct": 7.464288258989749,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  "filter-lf-sizeAtr": {
+   "trades": 15,
+   "targetWins": 6,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.19824228082594664,
+    0.642535572434923
+   ],
+   "moneyWins": 11,
+   "moneyRate": 0.7333333333333333,
+   "moneyCI": [
+    0.4804911034231324,
+    0.8910272389681718
+   ],
+   "pf": 2.6645283086730043,
+   "expR": 0.4726003432056799,
+   "avgWin": 1.0316247660608893,
+   "avgLoss": -1.064716819646146,
+   "maxDD": 2.1529229589180727,
+   "retPct": 7.2459953004173405,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.5143414410279945
+  },
+  "filter-lf-ceDepth": {
+   "trades": 18,
+   "targetWins": 8,
+   "targetRate": 0.4444444444444444,
+   "targetCI": [
+    0.24559231101389126,
+    0.6628393057174837
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.5478497354769452,
+    0.90999218086618
+   ],
+   "pf": 3.331052462772628,
+   "expR": 0.5562315128967888,
+   "avgWin": 1.021949614389137,
+   "avgLoss": -1.0737818423264285,
+   "maxDD": 2.2632937371646316,
+   "retPct": 10.406758797911797,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "filter-lf-volExp": {
+   "trades": 8,
+   "targetWins": 4,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.21521252682444186,
+    0.7847874731755582
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.875,
+   "moneyCI": [
+    0.5291051942301386,
+    0.9775830911367038
+   ],
+   "pf": 6.649919905285963,
+   "expR": 0.7352874966205921,
+   "avgWin": 0.9890613959344877,
+   "avgLoss": -1.0411297985766776,
+   "maxDD": 1.0411297985766765,
+   "retPct": 6.008106615391018,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.340982101881597
+  },
+  "filter-lf-trendStrength": {
+   "trades": 16,
+   "targetWins": 4,
+   "targetRate": 0.25,
+   "targetCI": [
+    0.10181901984237346,
+    0.49498768929398645
+   ],
+   "moneyWins": 12,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.5050123107060135,
+    0.8981809801576265
+   ],
+   "pf": 2.17027447354995,
+   "expR": 0.3081308564229462,
+   "avgWin": 0.7619050599634244,
+   "avgLoss": -1.0531917541984885,
+   "maxDD": 2.7118944728990466,
+   "retPct": 4.9788207180872845,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.681964203763194
+  },
+  "filter-lf-roomPoolR": {
+   "trades": 16,
+   "targetWins": 6,
+   "targetRate": 0.375,
+   "targetCI": [
+    0.18480982554752806,
+    0.613593529020652
+   ],
+   "moneyWins": 12,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.5050123107060135,
+    0.8981809801576265
+   ],
+   "pf": 2.6211243942070968,
+   "expR": 0.43150960231274127,
+   "avgWin": 0.9302517429657038,
+   "avgLoss": -1.064716819646146,
+   "maxDD": 2.15292295891807,
+   "retPct": 7.050258263752629,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.681964203763194
+  },
+  "filter-lf-roomSwingR": {
+   "trades": 11,
+   "targetWins": 4,
+   "targetRate": 0.36363636363636365,
+   "targetCI": [
+    0.15166223614131383,
+    0.6462032231083628
+   ],
+   "moneyWins": 8,
+   "moneyRate": 0.7272727272727273,
+   "moneyCI": [
+    0.4343497069897537,
+    0.9025411942607853
+   ],
+   "pf": 2.4732406531056226,
+   "expR": 0.42475509450369664,
+   "avgWin": 0.9804692478773881,
+   "avgLoss": -1.057149314492814,
+   "maxDD": 2.152922958918054,
+   "retPct": 4.716246374669697,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.8438503900871959
+  },
+  "filter-lf-touchLag": {
+   "trades": 9,
+   "targetWins": 3,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.12058159868274293,
+    0.6458026525009102
+   ],
+   "moneyWins": 8,
+   "moneyRate": 0.8888888888888888,
+   "moneyCI": [
+    0.5649937852319399,
+    0.9801096286728695
+   ],
+   "pf": 6.039512566176213,
+   "expR": 0.592436060723457,
+   "avgWin": 0.7987435510303498,
+   "avgLoss": -1.0580238617316855,
+   "maxDD": 1.0580238617316737,
+   "retPct": 5.434934357896015,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.5086048646167967
+  },
+  "filter-lf-htfSlopeBpsAligned": {
+   "trades": 19,
+   "targetWins": 8,
+   "targetRate": 0.42105263157894735,
+   "targetCI": [
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.7894736842105263,
+   "moneyCI": [
+    0.5666528575973392,
+    0.9149246150840843
+   ],
+   "pf": 3.49194667081309,
+   "expR": 0.5420099738096402,
+   "avgWin": 0.9620518493818242,
+   "avgLoss": -1.0331470595860501,
+   "maxDD": 2.6464793303183884,
+   "retPct": 10.724903728486357,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.184832491968793
+  },
+  "filter-lf-atr06": {
+   "trades": 25,
+   "targetWins": 9,
+   "targetRate": 0.36,
+   "targetCI": [
+    0.20247656431735636,
+    0.5548184539895337
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.68,
+   "moneyCI": [
+    0.48409913734576715,
+    0.8279501248310887
+   ],
+   "pf": 1.9801550956561076,
+   "expR": 0.3296728831068004,
+   "avgWin": 0.9794419905294656,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.9261476508841953,
+   "retPct": 8.432538901839415,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "filter-lf-ce": {
+   "trades": 9,
+   "targetWins": 4,
+   "targetRate": 0.4444444444444444,
+   "targetCI": [
+    0.188775429471914,
+    0.7333526542559703
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.4525833436728054,
+    0.9367762376877727
+   ],
+   "pf": 3.0834644099804907,
+   "expR": 0.5118168031305177,
+   "avgWin": 0.9738943877670342,
+   "avgLoss": -1.1054547430972899,
+   "maxDD": 1.1234901510884439,
+   "retPct": 4.657726615559077,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.5086048646167967
+  },
+  "filter-lf-daily": {
+   "trades": 17,
+   "targetWins": 8,
+   "targetRate": 0.47058823529411764,
+   "targetCI": [
+    0.26164801196088106,
+    0.6903710268845051
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.8235294117647058,
+   "moneyCI": [
+    0.5897007098262422,
+    0.9380898628745101
+   ],
+   "pf": 4.597382299110212,
+   "expR": 0.6603188517045231,
+   "avgWin": 1.0247044163768437,
+   "avgLoss": -1.040147116766306,
+   "maxDD": 1.6510434269391254,
+   "retPct": 11.762009273199281,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "filter-lf-newsFree": {
+   "trades": 28,
+   "targetWins": 10,
+   "targetRate": 0.35714285714285715,
+   "targetCI": [
+    0.20705611972458876,
+    0.5417002241777278
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.529403642629825,
+    0.8474618415167003
+   ],
+   "pf": 2.2629177655816393,
+   "expR": 0.3792673646673127,
+   "avgWin": 0.9514088986007831,
+   "avgLoss": -1.0510864701663627,
+   "maxDD": 3.4831459024675278,
+   "retPct": 11.027768610141164,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.69343735658559
+  },
+  "filter-lf-noAsia": {
+   "trades": 18,
+   "targetWins": 7,
+   "targetRate": 0.3888888888888889,
+   "targetCI": [
+    0.20304991926931162,
+    0.6138133141934384
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.6077750036164076,
+    0.9416352959953425
+   ],
+   "pf": 4.282895562497801,
+   "expR": 0.5878309704817943,
+   "avgWin": 0.9202675895274773,
+   "avgLoss": -1.074352124746621,
+   "maxDD": 1.637084977098798,
+   "retPct": 11.05198365996667,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "filter-lf-ob": {
+   "trades": 14,
+   "targetWins": 6,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.21380509930400526,
+    0.6740973309713064
+   ],
+   "moneyWins": 10,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.4535045882751561,
+    0.882788120898909
+   ],
+   "pf": 2.5238105460060627,
+   "expR": 0.45722419438375966,
+   "avgWin": 1.0601883189344816,
+   "avgLoss": -1.050186116993045,
+   "maxDD": 1.123490151088442,
+   "retPct": 6.516815633323314,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.346718678292795
+  },
+  "tau-0.1": {
+   "trades": 35,
+   "targetWins": 13,
+   "targetRate": 0.37142857142857144,
+   "targetCI": [
+    0.23165607368891059,
+    0.5366335951197893
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.262854128967862,
+   "expR": 0.377070169038879,
+   "avgWin": 0.945918199962374,
+   "avgLoss": -1.0450499082698586,
+   "maxDD": 3.2143322737774893,
+   "retPct": 13.881411807507371,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  "tau-0.05": {
+   "trades": 35,
+   "targetWins": 13,
+   "targetRate": 0.37142857142857144,
+   "targetCI": [
+    0.23165607368891059,
+    0.5366335951197893
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.262854128967862,
+   "expR": 0.377070169038879,
+   "avgWin": 0.945918199962374,
+   "avgLoss": -1.0450499082698586,
+   "maxDD": 3.2143322737774893,
+   "retPct": 13.881411807507371,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  "tau+0.05": {
+   "trades": 10,
+   "targetWins": 4,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.16817758120350967,
+    0.6873304525498135
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7,
+   "moneyCI": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "pf": 2.3102843280399017,
+   "expR": 0.40441686353848755,
+   "avgWin": 1.0186643374525073,
+   "avgLoss": -1.028827242260892,
+   "maxDD": 1.6876898100256041,
+   "retPct": 4.06247365610064,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.6762276273519963
+  },
+  "tau+0.1": {
+   "trades": 10,
+   "targetWins": 4,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.16817758120350967,
+    0.6873304525498135
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7,
+   "moneyCI": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "pf": 2.3102843280399017,
+   "expR": 0.40441686353848755,
+   "avgWin": 1.0186643374525073,
+   "avgLoss": -1.028827242260892,
+   "maxDD": 1.6876898100256041,
+   "retPct": 4.06247365610064,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.6762276273519963
+  },
+  "combo-base+daily+tau0": {
+   "trades": 17,
+   "targetWins": 8,
+   "targetRate": 0.47058823529411764,
+   "targetCI": [
+    0.26164801196088106,
+    0.6903710268845051
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.8235294117647058,
+   "moneyCI": [
+    0.5897007098262422,
+    0.9380898628745101
+   ],
+   "pf": 4.597382299110212,
+   "expR": 0.6603188517045231,
+   "avgWin": 1.0247044163768437,
+   "avgLoss": -1.040147116766306,
+   "maxDD": 1.6510434269391254,
+   "retPct": 11.762009273199281,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-base+daily+tau-0.05": {
+   "trades": 25,
+   "targetWins": 11,
+   "targetRate": 0.44,
+   "targetCI": [
+    0.2666537494700256,
+    0.6293298298043557
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.76,
+   "moneyCI": [
+    0.5656994004476144,
+    0.8850384226967327
+   ],
+   "pf": 3.0601205843218913,
+   "expR": 0.5145716226106207,
+   "avgWin": 1.0057224360926298,
+   "avgLoss": -1.0407392867490748,
+   "maxDD": 2.2247026443149203,
+   "retPct": 13.554149624475787,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-base+daily+tau-0.1": {
+   "trades": 25,
+   "targetWins": 11,
+   "targetRate": 0.44,
+   "targetCI": [
+    0.2666537494700256,
+    0.6293298298043557
+   ],
+   "moneyWins": 19,
+   "moneyRate": 0.76,
+   "moneyCI": [
+    0.5656994004476144,
+    0.8850384226967327
+   ],
+   "pf": 3.0601205843218913,
+   "expR": 0.5145716226106207,
+   "avgWin": 1.0057224360926298,
+   "avgLoss": -1.0407392867490748,
+   "maxDD": 2.2247026443149203,
+   "retPct": 13.554149624475787,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-base+ceDepth+tau0": {
+   "trades": 18,
+   "targetWins": 8,
+   "targetRate": 0.4444444444444444,
+   "targetCI": [
+    0.24559231101389126,
+    0.6628393057174837
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.5478497354769452,
+    0.90999218086618
+   ],
+   "pf": 3.331052462772628,
+   "expR": 0.5562315128967888,
+   "avgWin": 1.021949614389137,
+   "avgLoss": -1.0737818423264285,
+   "maxDD": 2.2632937371646316,
+   "retPct": 10.406758797911797,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "combo-base+ceDepth+tau-0.05": {
+   "trades": 22,
+   "targetWins": 10,
+   "targetRate": 0.45454545454545453,
+   "targetCI": [
+    0.26920014432004846,
+    0.6534052671095845
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.7727272727272727,
+   "moneyCI": [
+    0.5655964393704065,
+    0.8987710920517964
+   ],
+   "pf": 3.2565975976020853,
+   "expR": 0.5487437778645509,
+   "avgWin": 1.0248335748791286,
+   "avgLoss": -1.0699615319850122,
+   "maxDD": 2.875481564697161,
+   "retPct": 12.67699210180262,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.6877007801743917
+  },
+  "combo-base+ceDepth+tau-0.1": {
+   "trades": 22,
+   "targetWins": 10,
+   "targetRate": 0.45454545454545453,
+   "targetCI": [
+    0.26920014432004846,
+    0.6534052671095845
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.7727272727272727,
+   "moneyCI": [
+    0.5655964393704065,
+    0.8987710920517964
+   ],
+   "pf": 3.2565975976020853,
+   "expR": 0.5487437778645509,
+   "avgWin": 1.0248335748791286,
+   "avgLoss": -1.0699615319850122,
+   "maxDD": 2.875481564697161,
+   "retPct": 12.67699210180262,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.6877007801743917
+  },
+  "combo-base+volExp+tau0": {
+   "trades": 8,
+   "targetWins": 4,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.21521252682444186,
+    0.7847874731755582
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.875,
+   "moneyCI": [
+    0.5291051942301386,
+    0.9775830911367038
+   ],
+   "pf": 6.649919905285963,
+   "expR": 0.7352874966205921,
+   "avgWin": 0.9890613959344877,
+   "avgLoss": -1.0411297985766776,
+   "maxDD": 1.0411297985766765,
+   "retPct": 6.008106615391018,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.340982101881597
+  },
+  "combo-base+volExp+tau-0.05": {
+   "trades": 10,
+   "targetWins": 5,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "moneyWins": 8,
+   "moneyRate": 0.8,
+   "moneyCI": [
+    0.49015684672072335,
+    0.9433190520193067
+   ],
+   "pf": 4.040563756196384,
+   "expR": 0.628582987928006,
+   "avgWin": 1.0441442124045233,
+   "avgLoss": -1.0336619099780635,
+   "maxDD": 1.0411297985766765,
+   "retPct": 6.420327793364788,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.6762276273519963
+  },
+  "combo-base+volExp+tau-0.1": {
+   "trades": 11,
+   "targetWins": 5,
+   "targetRate": 0.45454545454545453,
+   "targetCI": [
+    0.21270957543988045,
+    0.7199122443100118
+   ],
+   "moneyWins": 8,
+   "moneyRate": 0.7272727272727273,
+   "moneyCI": [
+    0.4343497069897537,
+    0.9025411942607853
+   ],
+   "pf": 2.6792842574527285,
+   "expR": 0.4759520609822227,
+   "avgWin": 1.0441442124045233,
+   "avgLoss": -1.0392270094772458,
+   "maxDD": 1.7727110778206903,
+   "retPct": 5.3025342091038485,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.8438503900871959
+  },
+  "combo-base+slope+tau0": {
+   "trades": 19,
+   "targetWins": 8,
+   "targetRate": 0.42105263157894735,
+   "targetCI": [
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.7894736842105263,
+   "moneyCI": [
+    0.5666528575973392,
+    0.9149246150840843
+   ],
+   "pf": 3.49194667081309,
+   "expR": 0.5420099738096402,
+   "avgWin": 0.9620518493818242,
+   "avgLoss": -1.0331470595860501,
+   "maxDD": 2.6464793303183884,
+   "retPct": 10.724903728486357,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.184832491968793
+  },
+  "combo-base+slope+tau-0.05": {
+   "trades": 25,
+   "targetWins": 10,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.23403057664190918,
+    0.5926087221487266
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.72,
+   "moneyCI": [
+    0.5242302810344169,
+    0.8571632616261843
+   ],
+   "pf": 2.435040525755889,
+   "expR": 0.4169796831947714,
+   "avgWin": 0.9827078523147273,
+   "avgLoss": -1.0377498945422583,
+   "maxDD": 5.2483270054881785,
+   "retPct": 10.823162717129197,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-base+slope+tau-0.1": {
+   "trades": 25,
+   "targetWins": 10,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.23403057664190918,
+    0.5926087221487266
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.72,
+   "moneyCI": [
+    0.5242302810344169,
+    0.8571632616261843
+   ],
+   "pf": 2.435040525755889,
+   "expR": 0.4169796831947714,
+   "avgWin": 0.9827078523147273,
+   "avgLoss": -1.0377498945422583,
+   "maxDD": 5.2483270054881785,
+   "retPct": 10.823162717129197,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-base+noAsia+tau0": {
+   "trades": 18,
+   "targetWins": 7,
+   "targetRate": 0.3888888888888889,
+   "targetCI": [
+    0.20304991926931162,
+    0.6138133141934384
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.6077750036164076,
+    0.9416352959953425
+   ],
+   "pf": 4.282895562497801,
+   "expR": 0.5878309704817943,
+   "avgWin": 0.9202675895274773,
+   "avgLoss": -1.074352124746621,
+   "maxDD": 1.637084977098798,
+   "retPct": 11.05198365996667,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "combo-base+noAsia+tau-0.05": {
+   "trades": 26,
+   "targetWins": 10,
+   "targetRate": 0.38461538461538464,
+   "targetCI": [
+    0.22428359511834428,
+    0.5746547996057992
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.7692307692307693,
+   "moneyCI": [
+    0.5794807424804321,
+    0.8896630031632332
+   ],
+   "pf": 2.95600315376033,
+   "expR": 0.47590986572706134,
+   "avgWin": 0.9349823284678559,
+   "avgLoss": -1.054331676742254,
+   "maxDD": 2.210825612658304,
+   "retPct": 13.00853517420213,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.358191831115191
+  },
+  "combo-base+noAsia+tau-0.1": {
+   "trades": 26,
+   "targetWins": 10,
+   "targetRate": 0.38461538461538464,
+   "targetCI": [
+    0.22428359511834428,
+    0.5746547996057992
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.7692307692307693,
+   "moneyCI": [
+    0.5794807424804321,
+    0.8896630031632332
+   ],
+   "pf": 2.95600315376033,
+   "expR": 0.47590986572706134,
+   "avgWin": 0.9349823284678559,
+   "avgLoss": -1.054331676742254,
+   "maxDD": 2.210825612658304,
+   "retPct": 13.00853517420213,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.358191831115191
+  },
+  "combo-base+daily+ceDepth+tau0": {
+   "trades": 12,
+   "targetWins": 7,
+   "targetRate": 0.5833333333333334,
+   "targetCI": [
+    0.3195073356553728,
+    0.8067425380947535
+   ],
+   "moneyWins": 11,
+   "moneyRate": 0.9166666666666666,
+   "moneyCI": [
+    0.6461140782014047,
+    0.9851352905492264
+   ],
+   "pf": 10.99319850270292,
+   "expR": 0.905566439282742,
+   "avgWin": 1.0867469642271863,
+   "avgLoss": -1.0874193351061423,
+   "maxDD": 1.087419335106135,
+   "retPct": 11.387831098401048,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.0114731528223957
+  },
+  "combo-base+daily+ceDepth+tau-0.05": {
+   "trades": 17,
+   "targetWins": 8,
+   "targetRate": 0.47058823529411764,
+   "targetCI": [
+    0.26164801196088106,
+    0.6903710268845051
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.5273775411082839,
+    0.9044511092832406
+   ],
+   "pf": 3.270954620972356,
+   "expR": 0.5645750162581709,
+   "avgWin": 1.0633917527096561,
+   "avgLoss": -1.056579377209156,
+   "maxDD": 3.2941035148192666,
+   "retPct": 9.952842389760775,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-base+daily+ceDepth+tau-0.1": {
+   "trades": 17,
+   "targetWins": 8,
+   "targetRate": 0.47058823529411764,
+   "targetCI": [
+    0.26164801196088106,
+    0.6903710268845051
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.5273775411082839,
+    0.9044511092832406
+   ],
+   "pf": 3.270954620972356,
+   "expR": 0.5645750162581709,
+   "avgWin": 1.0633917527096561,
+   "avgLoss": -1.056579377209156,
+   "maxDD": 3.2941035148192666,
+   "retPct": 9.952842389760775,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-base+daily+slope+tau0": {
+   "trades": 14,
+   "targetWins": 7,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.2679886791947528,
+    0.7320113208052472
+   ],
+   "moneyWins": 11,
+   "moneyRate": 0.7857142857142857,
+   "moneyCI": [
+    0.5241027622679172,
+    0.9242875166308363
+   ],
+   "pf": 3.8245352155691674,
+   "expR": 0.629556891574107,
+   "avgWin": 1.084930712030583,
+   "avgLoss": -1.040147116766306,
+   "maxDD": 1.651043426939128,
+   "retPct": 9.113319631579975,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.346718678292795
+  },
+  "combo-base+daily+slope+tau-0.05": {
+   "trades": 21,
+   "targetWins": 9,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.24469699486521043,
+    0.6345378370296754
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.500432261771624,
+    0.8618632425437179
+   ],
+   "pf": 2.451510499772376,
+   "expR": 0.4321424876738419,
+   "avgWin": 1.0218063076600805,
+   "avgLoss": -1.0420170622917542,
+   "maxDD": 4.279494891814439,
+   "retPct": 9.357296332094611,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.520078017439192
+  },
+  "combo-base+daily+slope+tau-0.1": {
+   "trades": 21,
+   "targetWins": 9,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.24469699486521043,
+    0.6345378370296754
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.500432261771624,
+    0.8618632425437179
+   ],
+   "pf": 2.451510499772376,
+   "expR": 0.4321424876738419,
+   "avgWin": 1.0218063076600805,
+   "avgLoss": -1.0420170622917542,
+   "maxDD": 4.279494891814439,
+   "retPct": 9.357296332094611,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.520078017439192
+  },
+  "combo-base+ceDepth+volExp+tau0": {
+   "trades": 5,
+   "targetWins": 5,
+   "targetRate": 1,
+   "targetCI": [
+    0.5655085052479191,
+    1
+   ],
+   "moneyWins": 5,
+   "moneyRate": 1,
+   "moneyCI": [
+    0.5655085052479191,
+    1
+   ],
+   "pf": null,
+   "expR": 1.4137342887016708,
+   "avgWin": 1.4137342887016708,
+   "avgLoss": 0,
+   "maxDD": 0,
+   "retPct": 7.271285766927016,
+   "tradesPerMonth": null,
+   "tradesPerYear": 0.8381138136759981
+  },
+  "combo-base+ceDepth+volExp+tau-0.05": {
+   "trades": 7,
+   "targetWins": 5,
+   "targetRate": 0.7142857142857143,
+   "targetCI": [
+    0.35892909014821267,
+    0.9177828342909844
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.8571428571428571,
+   "moneyCI": [
+    0.48686549668097007,
+    0.9743210440510253
+   ],
+   "pf": 7.194597220195642,
+   "expR": 0.9081226617455033,
+   "avgWin": 1.230508775599662,
+   "avgLoss": -1.0261940213794492,
+   "maxDD": 1.0261940213794387,
+   "retPct": 6.504254267421561,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  "combo-base+ceDepth+volExp+tau-0.1": {
+   "trades": 7,
+   "targetWins": 5,
+   "targetRate": 0.7142857142857143,
+   "targetCI": [
+    0.35892909014821267,
+    0.9177828342909844
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.8571428571428571,
+   "moneyCI": [
+    0.48686549668097007,
+    0.9743210440510253
+   ],
+   "pf": 7.194597220195642,
+   "expR": 0.9081226617455033,
+   "avgWin": 1.230508775599662,
+   "avgLoss": -1.0261940213794492,
+   "maxDD": 1.0261940213794387,
+   "retPct": 6.504254267421561,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  "combo-base+daily+ceDepth+volExp+tau0": {
+   "trades": 4,
+   "targetWins": 4,
+   "targetRate": 1,
+   "targetCI": [
+    0.5100999795960008,
+    1
+   ],
+   "moneyWins": 4,
+   "moneyRate": 1,
+   "moneyCI": [
+    0.5100999795960008,
+    1
+   ],
+   "pf": null,
+   "expR": 1.3971568037312416,
+   "avgWin": 1.3971568037312416,
+   "avgLoss": 0,
+   "maxDD": 0,
+   "retPct": 5.706778689708569,
+   "tradesPerMonth": null,
+   "tradesPerYear": 0.6704910509407985
+  },
+  "combo-base+daily+ceDepth+volExp+tau-0.05": {
+   "trades": 6,
+   "targetWins": 4,
+   "targetRate": 0.6666666666666666,
+   "targetCI": [
+    0.29998832134152864,
+    0.9032306674407831
+   ],
+   "moneyWins": 5,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.43649056343635395,
+    0.9699474141282697
+   ],
+   "pf": 5.7523317248326356,
+   "expR": 0.812802400605856,
+   "avgWin": 1.180601685002917,
+   "avgLoss": -1.0261940213794492,
+   "maxDD": 1.0261940213794387,
+   "retPct": 4.950934025532305,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.0057365764111978
+  },
+  "combo-base+daily+ceDepth+volExp+tau-0.1": {
+   "trades": 6,
+   "targetWins": 4,
+   "targetRate": 0.6666666666666666,
+   "targetCI": [
+    0.29998832134152864,
+    0.9032306674407831
+   ],
+   "moneyWins": 5,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.43649056343635395,
+    0.9699474141282697
+   ],
+   "pf": 5.7523317248326356,
+   "expR": 0.812802400605856,
+   "avgWin": 1.180601685002917,
+   "avgLoss": -1.0261940213794492,
+   "maxDD": 1.0261940213794387,
+   "retPct": 4.950934025532305,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.0057365764111978
+  },
+  "combo-emaAtr+daily+tau0": {
+   "trades": 32,
+   "targetWins": 14,
+   "targetRate": 0.4375,
+   "targetCI": [
+    0.2816508596944317,
+    0.6067469796877387
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.71875,
+   "moneyCI": [
+    0.546251630618882,
+    0.8443559315435214
+   ],
+   "pf": 2.760971784673595,
+   "expR": 0.4774862037967787,
+   "avgWin": 1.0415797816441457,
+   "avgLoss": -0.9640862729242708,
+   "maxDD": 2.224702644314931,
+   "retPct": 16.2788985207412,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.363928407526388
+  },
+  "combo-emaAtr+daily+tau-0.05": {
+   "trades": 35,
+   "targetWins": 16,
+   "targetRate": 0.45714285714285713,
+   "targetCI": [
+    0.3046577363376085,
+    0.6181054865986247
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.7607383992593686,
+   "expR": 0.4893410788094685,
+   "avgWin": 1.0741628569250175,
+   "avgLoss": -0.9727133664794048,
+   "maxDD": 2.2247026443149136,
+   "retPct": 18.41577141407329,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  "combo-emaAtr+daily+tau-0.1": {
+   "trades": 35,
+   "targetWins": 16,
+   "targetRate": 0.45714285714285713,
+   "targetCI": [
+    0.3046577363376085,
+    0.6181054865986247
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.7607383992593686,
+   "expR": 0.4893410788094685,
+   "avgWin": 1.0741628569250175,
+   "avgLoss": -0.9727133664794048,
+   "maxDD": 2.2247026443149136,
+   "retPct": 18.41577141407329,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  "combo-emaAtr+ceDepth+tau0": {
+   "trades": 30,
+   "targetWins": 14,
+   "targetRate": 0.4666666666666667,
+   "targetCI": [
+    0.30232127224128236,
+    0.6385798671847496
+   ],
+   "moneyWins": 21,
+   "moneyRate": 0.7,
+   "moneyCI": [
+    0.5212387898833981,
+    0.8333543735604105
+   ],
+   "pf": 2.6319916379296755,
+   "expR": 0.4821517364917662,
+   "avgWin": 1.1108419475810056,
+   "avgLoss": -0.9847920893831255,
+   "maxDD": 3.903798897677123,
+   "retPct": 15.33619386822509,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989
+  },
+  "combo-emaAtr+ceDepth+tau-0.05": {
+   "trades": 32,
+   "targetWins": 15,
+   "targetRate": 0.46875,
+   "targetCI": [
+    0.30869129901682335,
+    0.6355076206742619
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.71875,
+   "moneyCI": [
+    0.546251630618882,
+    0.8443559315435214
+   ],
+   "pf": 2.840485290769171,
+   "expR": 0.5097643185868542,
+   "avgWin": 1.0945907390968461,
+   "avgLoss": -0.9847920893831255,
+   "maxDD": 3.9037988976771167,
+   "retPct": 17.47404645122912,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.363928407526388
+  },
+  "combo-emaAtr+ceDepth+tau-0.1": {
+   "trades": 32,
+   "targetWins": 15,
+   "targetRate": 0.46875,
+   "targetCI": [
+    0.30869129901682335,
+    0.6355076206742619
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.71875,
+   "moneyCI": [
+    0.546251630618882,
+    0.8443559315435214
+   ],
+   "pf": 2.840485290769171,
+   "expR": 0.5097643185868542,
+   "avgWin": 1.0945907390968461,
+   "avgLoss": -0.9847920893831255,
+   "maxDD": 3.9037988976771167,
+   "retPct": 17.47404645122912,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.363928407526388
+  },
+  "combo-emaAtr+volExp+tau0": {
+   "trades": 10,
+   "targetWins": 5,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "moneyWins": 8,
+   "moneyRate": 0.8,
+   "moneyCI": [
+    0.49015684672072335,
+    0.9433190520193067
+   ],
+   "pf": 4.054427445062092,
+   "expR": 0.6320430292020215,
+   "avgWin": 1.0487123405892378,
+   "avgLoss": -1.0346342163468434,
+   "maxDD": 1.041129798576685,
+   "retPct": 6.456579254792016,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.6762276273519963
+  },
+  "combo-emaAtr+volExp+tau-0.05": {
+   "trades": 13,
+   "targetWins": 6,
+   "targetRate": 0.46153846153846156,
+   "targetCI": [
+    0.2320575430148814,
+    0.7085656756816796
+   ],
+   "moneyWins": 9,
+   "moneyRate": 0.6923076923076923,
+   "moneyCI": [
+    0.4236888781333764,
+    0.8731950283838191
+   ],
+   "pf": 2.8130699921859947,
+   "expR": 0.48682921563456666,
+   "avgWin": 1.0910469613787415,
+   "avgLoss": -0.8726607122898271,
+   "maxDD": 1.1223171973747794,
+   "retPct": 6.4482129158274,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.1790959155575953
+  },
+  "combo-emaAtr+volExp+tau-0.1": {
+   "trades": 14,
+   "targetWins": 6,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.21380509930400526,
+    0.6740973309713064
+   ],
+   "moneyWins": 9,
+   "moneyRate": 0.6428571428571429,
+   "moneyCI": [
+    0.3876400468214042,
+    0.8365550926279727
+   ],
+   "pf": 2.162392100369826,
+   "expR": 0.37703018534098254,
+   "avgWin": 1.0910469613787415,
+   "avgLoss": -0.9082000115269839,
+   "maxDD": 2.160886066265796,
+   "retPct": 5.330126438172567,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.346718678292795
+  },
+  "combo-emaAtr+slope+tau0": {
+   "trades": 23,
+   "targetWins": 10,
+   "targetRate": 0.43478260869565216,
+   "targetCI": [
+    0.25634368332198654,
+    0.6318895069498304
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.7391304347826086,
+   "moneyCI": [
+    0.5352960945624944,
+    0.8745155411075104
+   ],
+   "pf": 2.793116825504795,
+   "expR": 0.48488129766100707,
+   "avgWin": 1.021868150176756,
+   "avgLoss": -1.0365814511336147,
+   "maxDD": 3.67722125155574,
+   "retPct": 11.63847832584166,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.855323542909592
+  },
+  "combo-emaAtr+slope+tau-0.05": {
+   "trades": 29,
+   "targetWins": 12,
+   "targetRate": 0.41379310344827586,
+   "targetCI": [
+    0.2551293527964552,
+    0.5926247152148476
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.6896551724137931,
+   "moneyCI": [
+    0.5076952952728147,
+    0.8272457551023193
+   ],
+   "pf": 2.2061161193045917,
+   "expR": 0.3889162904720443,
+   "avgWin": 1.0314861076971291,
+   "avgLoss": -1.0390166366948106,
+   "maxDD": 6.251521556553197,
+   "retPct": 11.737548034683476,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.861060119320789
+  },
+  "combo-emaAtr+slope+tau-0.1": {
+   "trades": 29,
+   "targetWins": 12,
+   "targetRate": 0.41379310344827586,
+   "targetCI": [
+    0.2551293527964552,
+    0.5926247152148476
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.6896551724137931,
+   "moneyCI": [
+    0.5076952952728147,
+    0.8272457551023193
+   ],
+   "pf": 2.2061161193045917,
+   "expR": 0.3889162904720443,
+   "avgWin": 1.0314861076971291,
+   "avgLoss": -1.0390166366948106,
+   "maxDD": 6.251521556553197,
+   "retPct": 11.737548034683476,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.861060119320789
+  },
+  "combo-emaAtr+noAsia+tau0": {
+   "trades": 37,
+   "targetWins": 14,
+   "targetRate": 0.3783783783783784,
+   "targetCI": [
+    0.2406378746389103,
+    0.5389985744718004
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.6756756756756757,
+   "moneyCI": [
+    0.5146336850482394,
+    0.8036692217918453
+   ],
+   "pf": 2.102397484934031,
+   "expR": 0.35477283294623935,
+   "avgWin": 1.001356418547633,
+   "avgLoss": -0.9922763037233313,
+   "maxDD": 4.252289958247257,
+   "retPct": 13.78104930308428,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.202042221202387
+  },
+  "combo-emaAtr+noAsia+tau-0.05": {
+   "trades": 38,
+   "targetWins": 15,
+   "targetRate": 0.39473684210526316,
+   "targetCI": [
+    0.25597859263618905,
+    0.5528241300130403
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.6842105263157895,
+   "moneyCI": [
+    0.5254394356005149,
+    0.8091557997633335
+   ],
+   "pf": 2.223250501029754,
+   "expR": 0.3833060481124791,
+   "avgWin": 1.0181902104982377,
+   "avgLoss": -0.9922763037233313,
+   "maxDD": 4.252289958247244,
+   "retPct": 15.418398436462887,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.369664983937586
+  },
+  "combo-emaAtr+noAsia+tau-0.1": {
+   "trades": 38,
+   "targetWins": 15,
+   "targetRate": 0.39473684210526316,
+   "targetCI": [
+    0.25597859263618905,
+    0.5528241300130403
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.6842105263157895,
+   "moneyCI": [
+    0.5254394356005149,
+    0.8091557997633335
+   ],
+   "pf": 2.223250501029754,
+   "expR": 0.3833060481124791,
+   "avgWin": 1.0181902104982377,
+   "avgLoss": -0.9922763037233313,
+   "maxDD": 4.252289958247244,
+   "retPct": 15.418398436462887,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.369664983937586
+  },
+  "combo-emaAtr+daily+ceDepth+tau0": {
+   "trades": 17,
+   "targetWins": 10,
+   "targetRate": 0.5882352941176471,
+   "targetCI": [
+    0.36005074385515545,
+    0.7838921396086862
+   ],
+   "moneyWins": 15,
+   "moneyRate": 0.8823529411764706,
+   "moneyCI": [
+    0.6566315750229009,
+    0.967120919987079
+   ],
+   "pf": 7.860982343290804,
+   "expR": 0.8607833672398968,
+   "avgWin": 1.117743229914186,
+   "avgLoss": -1.0664156028172722,
+   "maxDD": 1.087419335106138,
+   "retPct": 15.619516699837055,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-emaAtr+daily+ceDepth+tau-0.05": {
+   "trades": 25,
+   "targetWins": 12,
+   "targetRate": 0.48,
+   "targetCI": [
+    0.30031003928960015,
+    0.6650178204685269
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.72,
+   "moneyCI": [
+    0.5242302810344169,
+    0.8571632616261843
+   ],
+   "pf": 3.0077977199459904,
+   "expR": 0.5365539697786718,
+   "avgWin": 1.1163736701936673,
+   "avgLoss": -0.9544109741456018,
+   "maxDD": 3.294103514819311,
+   "retPct": 14.167748138542358,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-emaAtr+daily+ceDepth+tau-0.1": {
+   "trades": 25,
+   "targetWins": 12,
+   "targetRate": 0.48,
+   "targetCI": [
+    0.30031003928960015,
+    0.6650178204685269
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.72,
+   "moneyCI": [
+    0.5242302810344169,
+    0.8571632616261843
+   ],
+   "pf": 3.0077977199459904,
+   "expR": 0.5365539697786718,
+   "avgWin": 1.1163736701936673,
+   "avgLoss": -0.9544109741456018,
+   "maxDD": 3.294103514819311,
+   "retPct": 14.167748138542358,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-emaAtr+daily+slope+tau0": {
+   "trades": 17,
+   "targetWins": 9,
+   "targetRate": 0.5294117647058824,
+   "targetCI": [
+    0.30962897311549487,
+    0.738351988039119
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.5273775411082839,
+    0.9044511092832406
+   ],
+   "pf": 3.5856169341057478,
+   "expR": 0.6309787447175279,
+   "avgWin": 1.1442475880472234,
+   "avgLoss": -1.0371449961039816,
+   "maxDD": 1.6510434269391476,
+   "retPct": 11.190843504223192,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-emaAtr+daily+slope+tau-0.05": {
+   "trades": 24,
+   "targetWins": 11,
+   "targetRate": 0.4583333333333333,
+   "targetCI": [
+    0.2789105835168143,
+    0.6492544644689336
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.7083333333333334,
+   "moneyCI": [
+    0.508319363412903,
+    0.8508553966583573
+   ],
+   "pf": 2.50926794970619,
+   "expR": 0.457826434137965,
+   "avgWin": 1.074592672186982,
+   "avgLoss": -1.040034429695362,
+   "maxDD": 4.2794948918144735,
+   "retPct": 11.439465535128267,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.022946305644791
+  },
+  "combo-emaAtr+daily+slope+tau-0.1": {
+   "trades": 24,
+   "targetWins": 11,
+   "targetRate": 0.4583333333333333,
+   "targetCI": [
+    0.2789105835168143,
+    0.6492544644689336
+   ],
+   "moneyWins": 17,
+   "moneyRate": 0.7083333333333334,
+   "moneyCI": [
+    0.508319363412903,
+    0.8508553966583573
+   ],
+   "pf": 2.50926794970619,
+   "expR": 0.457826434137965,
+   "avgWin": 1.074592672186982,
+   "avgLoss": -1.040034429695362,
+   "maxDD": 4.2794948918144735,
+   "retPct": 11.439465535128267,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.022946305644791
+  },
+  "combo-emaAtr+ceDepth+volExp+tau0": {
+   "trades": 7,
+   "targetWins": 6,
+   "targetRate": 0.8571428571428571,
+   "targetCI": [
+    0.48686549668097007,
+    0.9743210440510253
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.8571428571428571,
+   "moneyCI": [
+    0.48686549668097007,
+    0.9743210440510253
+   ],
+   "pf": 21.597580504517996,
+   "expR": 1.162822857370667,
+   "avgWin": 1.4224900661134736,
+   "avgLoss": -0.39518039508617264,
+   "maxDD": 0.3951803950861797,
+   "retPct": 8.414040499522812,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  "combo-emaAtr+ceDepth+volExp+tau-0.05": {
+   "trades": 9,
+   "targetWins": 6,
+   "targetRate": 0.6666666666666666,
+   "targetCI": [
+    0.35419734749908977,
+    0.879418401317257
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.4525833436728054,
+    0.9367762376877727
+   ],
+   "pf": 6.225890591709898,
+   "expR": 0.8253274655894266,
+   "avgWin": 1.2641888009672084,
+   "avgLoss": -0.7106872082328108,
+   "maxDD": 1.0261940213794492,
+   "retPct": 7.638837858319558,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.5086048646167967
+  },
+  "combo-emaAtr+ceDepth+volExp+tau-0.1": {
+   "trades": 9,
+   "targetWins": 6,
+   "targetRate": 0.6666666666666666,
+   "targetCI": [
+    0.35419734749908977,
+    0.879418401317257
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.4525833436728054,
+    0.9367762376877727
+   ],
+   "pf": 6.225890591709898,
+   "expR": 0.8253274655894266,
+   "avgWin": 1.2641888009672084,
+   "avgLoss": -0.7106872082328108,
+   "maxDD": 1.0261940213794492,
+   "retPct": 7.638837858319558,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.5086048646167967
+  },
+  "combo-emaAtr+daily+ceDepth+volExp+tau0": {
+   "trades": 6,
+   "targetWins": 5,
+   "targetRate": 0.8333333333333334,
+   "targetCI": [
+    0.43649056343635395,
+    0.9699474141282697
+   ],
+   "moneyWins": 5,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.43649056343635395,
+    0.9699474141282697
+   ],
+   "pf": 17.852343526705244,
+   "expR": 1.1099526288352137,
+   "avgWin": 1.410979233619491,
+   "avgLoss": -0.39518039508617264,
+   "maxDD": 0.3951803950861797,
+   "retPct": 6.832866819924344,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.0057365764111978
+  },
+  "combo-emaAtr+daily+ceDepth+volExp+tau-0.05": {
+   "trades": 8,
+   "targetWins": 5,
+   "targetRate": 0.625,
+   "targetCI": [
+    0.30573785458380187,
+    0.863158240538479
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.40926987910258916,
+    0.9285223111419724
+   ],
+   "pf": 5.184613774399753,
+   "expR": 0.7434878702151815,
+   "avgWin": 1.2282128963645123,
+   "avgLoss": -0.7106872082328108,
+   "maxDD": 1.0261940213794492,
+   "retPct": 6.068970186752698,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.340982101881597
+  },
+  "combo-emaAtr+daily+ceDepth+volExp+tau-0.1": {
+   "trades": 8,
+   "targetWins": 5,
+   "targetRate": 0.625,
+   "targetCI": [
+    0.30573785458380187,
+    0.863158240538479
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.40926987910258916,
+    0.9285223111419724
+   ],
+   "pf": 5.184613774399753,
+   "expR": 0.7434878702151815,
+   "avgWin": 1.2282128963645123,
+   "avgLoss": -0.7106872082328108,
+   "maxDD": 1.0261940213794492,
+   "retPct": 6.068970186752698,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.340982101881597
+  },
+  "combo-comboOnly+daily+tau0": {
+   "trades": 36,
+   "targetWins": 15,
+   "targetRate": 0.4166666666666667,
+   "targetCI": [
+    0.2714033350508729,
+    0.5780003033572231
+   ],
+   "moneyWins": 24,
+   "moneyRate": 0.6666666666666666,
+   "moneyCI": [
+    0.5033369709296683,
+    0.7978557522541395
+   ],
+   "pf": 2.004105576135596,
+   "expR": 0.3549586953889111,
+   "avgWin": 1.0626990591933545,
+   "avgLoss": -1.0605220322199764,
+   "maxDD": 4.74369484813792,
+   "retPct": 13.371158853278864,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.034419458467187
+  },
+  "combo-comboOnly+daily+tau-0.05": {
+   "trades": 44,
+   "targetWins": 17,
+   "targetRate": 0.38636363636363635,
+   "targetCI": [
+    0.25720998886701985,
+    0.5337669015379832
+   ],
+   "moneyWins": 28,
+   "moneyRate": 0.6363636363636364,
+   "moneyCI": [
+    0.48866107278891047,
+    0.7621666587250857
+   ],
+   "pf": 1.7029198983391305,
+   "expR": 0.2706203148003183,
+   "avgWin": 1.0302518965387242,
+   "avgLoss": -1.0587349532418922,
+   "maxDD": 6.994461012994008,
+   "retPct": 12.338233131443022,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.3754015603487835
+  },
+  "combo-comboOnly+daily+tau-0.1": {
+   "trades": 44,
+   "targetWins": 17,
+   "targetRate": 0.38636363636363635,
+   "targetCI": [
+    0.25720998886701985,
+    0.5337669015379832
+   ],
+   "moneyWins": 28,
+   "moneyRate": 0.6363636363636364,
+   "moneyCI": [
+    0.48866107278891047,
+    0.7621666587250857
+   ],
+   "pf": 1.7029198983391305,
+   "expR": 0.2706203148003183,
+   "avgWin": 1.0302518965387242,
+   "avgLoss": -1.0587349532418922,
+   "maxDD": 6.994461012994008,
+   "retPct": 12.338233131443022,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.3754015603487835
+  },
+  "combo-comboOnly+ceDepth+tau0": {
+   "trades": 36,
+   "targetWins": 15,
+   "targetRate": 0.4166666666666667,
+   "targetCI": [
+    0.2714033350508729,
+    0.5780003033572231
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.6388888888888888,
+   "moneyCI": [
+    0.4757478039083198,
+    0.7752461320781867
+   ],
+   "pf": 1.8112645795931088,
+   "expR": 0.31282830723216476,
+   "avgWin": 1.0932011727453506,
+   "avgLoss": -1.0678313779065491,
+   "maxDD": 7.442476955338011,
+   "retPct": 11.656110877146798,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.034419458467187
+  },
+  "combo-comboOnly+ceDepth+tau-0.05": {
+   "trades": 43,
+   "targetWins": 18,
+   "targetRate": 0.4186046511627907,
+   "targetCI": [
+    0.2838433433748524,
+    0.5667168424428823
+   ],
+   "moneyWins": 28,
+   "moneyRate": 0.6511627906976745,
+   "moneyCI": [
+    0.501715070970981,
+    0.775816012510369
+   ],
+   "pf": 1.8881069633899905,
+   "expR": 0.3297745130480713,
+   "avgWin": 1.0766854164603175,
+   "avgLoss": -1.0644591733214552,
+   "maxDD": 7.218264222598174,
+   "retPct": 14.915754972355222,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.207778797613584
+  },
+  "combo-comboOnly+ceDepth+tau-0.1": {
+   "trades": 43,
+   "targetWins": 18,
+   "targetRate": 0.4186046511627907,
+   "targetCI": [
+    0.2838433433748524,
+    0.5667168424428823
+   ],
+   "moneyWins": 28,
+   "moneyRate": 0.6511627906976745,
+   "moneyCI": [
+    0.501715070970981,
+    0.775816012510369
+   ],
+   "pf": 1.8881069633899905,
+   "expR": 0.3297745130480713,
+   "avgWin": 1.0766854164603175,
+   "avgLoss": -1.0644591733214552,
+   "maxDD": 7.218264222598174,
+   "retPct": 14.915754972355222,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.207778797613584
+  },
+  "combo-comboOnly+volExp+tau0": {
+   "trades": 16,
+   "targetWins": 6,
+   "targetRate": 0.375,
+   "targetCI": [
+    0.18480982554752806,
+    0.613593529020652
+   ],
+   "moneyWins": 10,
+   "moneyRate": 0.625,
+   "moneyCI": [
+    0.3864064709793481,
+    0.815190174452472
+   ],
+   "pf": 1.5844286122723814,
+   "expR": 0.23413625179198722,
+   "avgWin": 1.015616740780756,
+   "avgLoss": -1.0683312298559609,
+   "maxDD": 4.221222132313836,
+   "retPct": 3.716153740500605,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.681964203763194
+  },
+  "combo-comboOnly+volExp+tau-0.05": {
+   "trades": 25,
+   "targetWins": 10,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.23403057664190918,
+    0.5926087221487266
+   ],
+   "moneyWins": 16,
+   "moneyRate": 0.64,
+   "moneyCI": [
+    0.44518154601046633,
+    0.7975234356826436
+   ],
+   "pf": 1.7596456428863474,
+   "expR": 0.2907559484722503,
+   "avgWin": 1.0523562915970774,
+   "avgLoss": -1.0632002170829977,
+   "maxDD": 6.4966878048764745,
+   "retPct": 7.3702670606431875,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-comboOnly+volExp+tau-0.1": {
+   "trades": 28,
+   "targetWins": 11,
+   "targetRate": 0.39285714285714285,
+   "targetCI": [
+    0.23565451827580033,
+    0.575912739650937
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.6428571428571429,
+   "moneyCI": [
+    0.4582997758222723,
+    0.7929438802754113
+   ],
+   "pf": 1.7612795807806008,
+   "expR": 0.2887196084021175,
+   "avgWin": 1.0390726776378822,
+   "avgLoss": -1.0619159162222591,
+   "maxDD": 5.147804175551513,
+   "retPct": 8.231046909816108,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.69343735658559
+  },
+  "combo-comboOnly+slope+tau0": {
+   "trades": 33,
+   "targetWins": 12,
+   "targetRate": 0.36363636363636365,
+   "targetCI": [
+    0.22186966167959873,
+    0.5338412737846591
+   ],
+   "moneyWins": 21,
+   "moneyRate": 0.6363636363636364,
+   "moneyCI": [
+    0.46615872621534094,
+    0.7781303383204013
+   ],
+   "pf": 1.665128366538308,
+   "expR": 0.25368023009684443,
+   "avgWin": 0.9979838592209147,
+   "avgLoss": -1.0488511208702789,
+   "maxDD": 10.128536118169333,
+   "retPct": 8.517352580706493,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.531551170261588
+  },
+  "combo-comboOnly+slope+tau-0.05": {
+   "trades": 39,
+   "targetWins": 13,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.20632766106915157,
+    0.4902289567975947
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.5897435897435898,
+   "moneyCI": [
+    0.43418348473344903,
+    0.7292091056459952
+   ],
+   "pf": 1.3632264944553039,
+   "expR": 0.1559566701056688,
+   "avgWin": 0.9925016183637255,
+   "avgLoss": -1.0465766930152878,
+   "maxDD": 12.87544290535137,
+   "retPct": 6.0266026318921195,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.537287746672786
+  },
+  "combo-comboOnly+slope+tau-0.1": {
+   "trades": 39,
+   "targetWins": 13,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.20632766106915157,
+    0.4902289567975947
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.5897435897435898,
+   "moneyCI": [
+    0.43418348473344903,
+    0.7292091056459952
+   ],
+   "pf": 1.3632264944553039,
+   "expR": 0.1559566701056688,
+   "avgWin": 0.9925016183637255,
+   "avgLoss": -1.0465766930152878,
+   "maxDD": 12.87544290535137,
+   "retPct": 6.0266026318921195,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.537287746672786
+  },
+  "combo-comboOnly+noAsia+tau0": {
+   "trades": 39,
+   "targetWins": 15,
+   "targetRate": 0.38461538461538464,
+   "targetCI": [
+    0.24891162547007065,
+    0.5410121868992154
+   ],
+   "moneyWins": 28,
+   "moneyRate": 0.717948717948718,
+   "moneyCI": [
+    0.5622438267752261,
+    0.8345667498605671
+   ],
+   "pf": 2.325374094444231,
+   "expR": 0.400146082110866,
+   "avgWin": 0.977866339563591,
+   "avgLoss": -1.0704145732233437,
+   "maxDD": 3.552917058443988,
+   "retPct": 16.620704211365055,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.537287746672786
+  },
+  "combo-comboOnly+noAsia+tau-0.05": {
+   "trades": 46,
+   "targetWins": 17,
+   "targetRate": 0.3695652173913043,
+   "targetCI": [
+    0.24523559514309495,
+    0.5140016685081521
+   ],
+   "moneyWins": 31,
+   "moneyRate": 0.6739130434782609,
+   "moneyCI": [
+    0.5296746274432707,
+    0.7913423543550664
+   ],
+   "pf": 1.9017019479106152,
+   "expR": 0.31384593759729135,
+   "avgWin": 0.9821822761607273,
+   "avgLoss": -1.06738249543381,
+   "maxDD": 4.789349482067679,
+   "retPct": 15.217607051414017,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.710647085819184
+  },
+  "combo-comboOnly+noAsia+tau-0.1": {
+   "trades": 46,
+   "targetWins": 17,
+   "targetRate": 0.3695652173913043,
+   "targetCI": [
+    0.24523559514309495,
+    0.5140016685081521
+   ],
+   "moneyWins": 31,
+   "moneyRate": 0.6739130434782609,
+   "moneyCI": [
+    0.5296746274432707,
+    0.7913423543550664
+   ],
+   "pf": 1.9017019479106152,
+   "expR": 0.31384593759729135,
+   "avgWin": 0.9821822761607273,
+   "avgLoss": -1.06738249543381,
+   "maxDD": 4.789349482067679,
+   "retPct": 15.217607051414017,
+   "tradesPerMonth": null,
+   "tradesPerYear": 7.710647085819184
+  },
+  "combo-comboOnly+daily+ceDepth+tau0": {
+   "trades": 20,
+   "targetWins": 10,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.2992949144298199,
+    0.7007050855701801
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.65,
+   "moneyCI": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "pf": 2.095771456434197,
+   "expR": 0.4127498066167551,
+   "avgWin": 1.2144998334304036,
+   "avgLoss": -1.0762145288943064,
+   "maxDD": 5.987796453608532,
+   "retPct": 8.44636237297971,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.3524552547039925
+  },
+  "combo-comboOnly+daily+ceDepth+tau-0.05": {
+   "trades": 27,
+   "targetWins": 12,
+   "targetRate": 0.4444444444444444,
+   "targetCI": [
+    0.2758559767007283,
+    0.6268728052042312
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.6666666666666666,
+   "moneyCI": [
+    0.47824419872105484,
+    0.8135694555640665
+   ],
+   "pf": 2.068572999610478,
+   "expR": 0.381765745367482,
+   "avgWin": 1.1085489433073998,
+   "avgLoss": -1.071800650512353,
+   "maxDD": 7.1321516617343415,
+   "retPct": 10.657861119210853,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  },
+  "combo-comboOnly+daily+ceDepth+tau-0.1": {
+   "trades": 30,
+   "targetWins": 13,
+   "targetRate": 0.43333333333333335,
+   "targetCI": [
+    0.2737723743061511,
+    0.6080299045459127
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.6666666666666666,
+   "moneyCI": [
+    0.48779725813830266,
+    0.807697044731538
+   ],
+   "pf": 2.0288952396760065,
+   "expR": 0.36683511703730837,
+   "avgWin": 1.085052190936395,
+   "avgLoss": -1.0695990307608654,
+   "maxDD": 5.90243230456637,
+   "retPct": 11.415402009338592,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989
+  },
+  "combo-comboOnly+daily+slope+tau0": {
+   "trades": 25,
+   "targetWins": 11,
+   "targetRate": 0.44,
+   "targetCI": [
+    0.2666537494700256,
+    0.6293298298043557
+   ],
+   "moneyWins": 16,
+   "moneyRate": 0.64,
+   "moneyCI": [
+    0.44518154601046633,
+    0.7975234356826436
+   ],
+   "pf": 1.911291043445104,
+   "expR": 0.3442632399024553,
+   "avgWin": 1.1281852058712527,
+   "avgLoss": -1.0493758107087403,
+   "maxDD": 7.747889581525745,
+   "retPct": 8.805992301709464,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "combo-comboOnly+daily+slope+tau-0.05": {
+   "trades": 34,
+   "targetWins": 12,
+   "targetRate": 0.35294117647058826,
+   "targetCI": [
+    0.21487714895296073,
+    0.5208634116998658
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.5882352941176471,
+   "moneyCI": [
+    0.42221304146519273,
+    0.7363426221431113
+   ],
+   "pf": 1.3914173763317657,
+   "expR": 0.1693301947805815,
+   "avgWin": 1.02329452478009,
+   "avgLoss": -1.0506188480758596,
+   "maxDD": 11.073621409064904,
+   "retPct": 5.707061104063693,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787
+  },
+  "combo-comboOnly+daily+slope+tau-0.1": {
+   "trades": 34,
+   "targetWins": 12,
+   "targetRate": 0.35294117647058826,
+   "targetCI": [
+    0.21487714895296073,
+    0.5208634116998658
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.5882352941176471,
+   "moneyCI": [
+    0.42221304146519273,
+    0.7363426221431113
+   ],
+   "pf": 1.3914173763317657,
+   "expR": 0.1693301947805815,
+   "avgWin": 1.02329452478009,
+   "avgLoss": -1.0506188480758596,
+   "maxDD": 11.073621409064904,
+   "retPct": 5.707061104063693,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787
+  },
+  "combo-comboOnly+ceDepth+volExp+tau0": {
+   "trades": 9,
+   "targetWins": 6,
+   "targetRate": 0.6666666666666666,
+   "targetCI": [
+    0.35419734749908977,
+    0.879418401317257
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.7777777777777778,
+   "moneyCI": [
+    0.4525833436728054,
+    0.9367762376877727
+   ],
+   "pf": 3.8837466405011964,
+   "expR": 0.7233181438906958,
+   "avgWin": 1.2524708232515243,
+   "avgLoss": -1.1287162338722039,
+   "maxDD": 1.2123687971562753,
+   "retPct": 6.649102477184687,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.5086048646167967
+  },
+  "combo-comboOnly+ceDepth+volExp+tau-0.05": {
+   "trades": 16,
+   "targetWins": 10,
+   "targetRate": 0.625,
+   "targetCI": [
+    0.3864064709793481,
+    0.815190174452472
+   ],
+   "moneyWins": 12,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.5050123107060135,
+    0.8981809801576265
+   ],
+   "pf": 3.484741695952267,
+   "expR": 0.6680882503456794,
+   "avgWin": 1.2492861190081144,
+   "avgLoss": -1.0755053556416252,
+   "maxDD": 3.0579438776612973,
+   "retPct": 11.142220014830539,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.681964203763194
+  },
+  "combo-comboOnly+ceDepth+volExp+tau-0.1": {
+   "trades": 17,
+   "targetWins": 10,
+   "targetRate": 0.5882352941176471,
+   "targetCI": [
+    0.36005074385515545,
+    0.7838921396086862
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.5273775411082839,
+    0.9044511092832406
+   ],
+   "pf": 3.583068111831205,
+   "expR": 0.6536714325321321,
+   "avgWin": 1.1857258288932881,
+   "avgLoss": -1.0755053556416252,
+   "maxDD": 3.057943877661296,
+   "retPct": 11.612354214573962,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.8495869664983937
+  },
+  "combo-comboOnly+daily+ceDepth+volExp+tau0": {
+   "trades": 8,
+   "targetWins": 5,
+   "targetRate": 0.625,
+   "targetCI": [
+    0.30573785458380187,
+    0.863158240538479
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.75,
+   "moneyCI": [
+    0.40926987910258916,
+    0.9285223111419724
+   ],
+   "pf": 3.228114966140535,
+   "expR": 0.6287273833041094,
+   "avgWin": 1.2145419223628806,
+   "avgLoss": -1.1287162338722039,
+   "maxDD": 1.2123687971562753,
+   "retPct": 5.093669684414026,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.340982101881597
+  },
+  "combo-comboOnly+daily+ceDepth+volExp+tau-0.05": {
+   "trades": 13,
+   "targetWins": 7,
+   "targetRate": 0.5384615384615384,
+   "targetCI": [
+    0.2914343243183205,
+    0.7679424569851186
+   ],
+   "moneyWins": 9,
+   "moneyRate": 0.6923076923076923,
+   "moneyCI": [
+    0.4236888781333764,
+    0.8731950283838191
+   ],
+   "pf": 2.452655615421938,
+   "expR": 0.48071965978128467,
+   "avgWin": 1.1723752221914667,
+   "avgLoss": -1.0755053556416252,
+   "maxDD": 3.0579438776612973,
+   "retPct": 6.349989531734068,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.1790959155575953
+  },
+  "combo-comboOnly+daily+ceDepth+volExp+tau-0.1": {
+   "trades": 14,
+   "targetWins": 7,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.2679886791947528,
+    0.7320113208052472
+   ],
+   "moneyWins": 10,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.4535045882751561,
+    0.882788120898909
+   ],
+   "pf": 2.550982031300876,
+   "expR": 0.476596994619434,
+   "avgWin": 1.0974379347238576,
+   "avgLoss": -1.0755053556416252,
+   "maxDD": 3.057943877661296,
+   "retPct": 6.799852484035651,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.346718678292795
+  },
+  "entry-d0-x20": {
+   "trades": 16,
+   "targetWins": 6,
+   "targetRate": 0.375,
+   "targetCI": [
+    0.18480982554752806,
+    0.613593529020652
+   ],
+   "moneyWins": 11,
+   "moneyRate": 0.6875,
+   "moneyCI": [
+    0.4440393186673406,
+    0.8583556494803894
+   ],
+   "pf": 2.3680718266701795,
+   "expR": 0.4201689750551229,
+   "avgWin": 1.0578820554693247,
+   "avgLoss": -0.9827998018561208,
+   "maxDD": 2.0090067839969397,
+   "retPct": 6.848958166887176,
+   "tradesPerMonth": null,
+   "tradesPerYear": 2.681964203763194
+  }
+ },
+ "tauFrontier": [
+  {
+   "offset": -0.15,
+   "trades": 35,
+   "targetWins": 13,
+   "targetRate": 0.37142857142857144,
+   "targetCI": [
+    0.23165607368891059,
+    0.5366335951197893
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.262854128967862,
+   "expR": 0.377070169038879,
+   "avgWin": 0.945918199962374,
+   "avgLoss": -1.0450499082698586,
+   "maxDD": 3.2143322737774893,
+   "retPct": 13.881411807507371,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  {
+   "offset": -0.1,
+   "trades": 35,
+   "targetWins": 13,
+   "targetRate": 0.37142857142857144,
+   "targetCI": [
+    0.23165607368891059,
+    0.5366335951197893
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.262854128967862,
+   "expR": 0.377070169038879,
+   "avgWin": 0.945918199962374,
+   "avgLoss": -1.0450499082698586,
+   "maxDD": 3.2143322737774893,
+   "retPct": 13.881411807507371,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  {
+   "offset": -0.05,
+   "trades": 35,
+   "targetWins": 13,
+   "targetRate": 0.37142857142857144,
+   "targetCI": [
+    0.23165607368891059,
+    0.5366335951197893
+   ],
+   "moneyWins": 25,
+   "moneyRate": 0.7142857142857143,
+   "moneyCI": [
+    0.5494475193017891,
+    0.8367363660170444
+   ],
+   "pf": 2.262854128967862,
+   "expR": 0.377070169038879,
+   "avgWin": 0.945918199962374,
+   "avgLoss": -1.0450499082698586,
+   "maxDD": 3.2143322737774893,
+   "retPct": 13.881411807507371,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.8667966957319875
+  },
+  {
+   "offset": 0,
+   "trades": 30,
+   "targetWins": 12,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.9461181671270804,
+   "expR": 0.47712271895419345,
+   "avgWin": 0.9421161978421198,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.637084977098838,
+   "retPct": 15.192229592658425,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989
+  },
+  {
+   "offset": 0.05,
+   "trades": 7,
+   "targetWins": 3,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.15821692226262685,
+    0.7495457695909742
+   ],
+   "moneyWins": 6,
+   "moneyRate": 0.8571428571428571,
+   "moneyCI": [
+    0.48686549668097007,
+    0.9743210440510253
+   ],
+   "pf": 4.683418911027194,
+   "expR": 0.5549756182221367,
+   "avgWin": 0.8232516030290506,
+   "avgLoss": -1.0546802906193464,
+   "maxDD": 1.0546802906193473,
+   "retPct": 3.9239429672845993,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.1733593391463975
+  },
+  {
+   "offset": 0.1,
+   "trades": 6,
+   "targetWins": 3,
+   "targetRate": 0.5,
+   "targetCI": [
+    0.18761280689940868,
+    0.8123871931005913
+   ],
+   "moneyWins": 5,
+   "moneyRate": 0.8333333333333334,
+   "moneyCI": [
+    0.43649056343635395,
+    0.9699474141282697
+   ],
+   "pf": 4.385336911310481,
+   "expR": 0.5950746862442231,
+   "avgWin": 0.9250256816169371,
+   "avgLoss": -1.0546802906193464,
+   "maxDD": 1.0546802906193535,
+   "retPct": 3.5982495367592904,
+   "tradesPerMonth": null,
+   "tradesPerYear": 1.0057365764111978
+  },
+  {
+   "offset": 0.15,
+   "trades": 5,
+   "targetWins": 2,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "moneyWins": 4,
+   "moneyRate": 0.8,
+   "moneyCI": [
+    0.3755282641185388,
+    0.9637768390302125
+   ],
+   "pf": 2.9879563274349006,
+   "expR": 0.41933167143152195,
+   "avgWin": 0.787834661944239,
+   "avgLoss": -1.0546802906193464,
+   "maxDD": 1.0546802906193526,
+   "retPct": 2.093604448468689,
+   "tradesPerMonth": null,
+   "tradesPerYear": 0.8381138136759981
+  },
+  {
+   "offset": 0.2,
+   "trades": 5,
+   "targetWins": 2,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "moneyWins": 4,
+   "moneyRate": 0.8,
+   "moneyCI": [
+    0.3755282641185388,
+    0.9637768390302125
+   ],
+   "pf": 2.9879563274349006,
+   "expR": 0.41933167143152195,
+   "avgWin": 0.787834661944239,
+   "avgLoss": -1.0546802906193464,
+   "maxDD": 1.0546802906193526,
+   "retPct": 2.093604448468689,
+   "tradesPerMonth": null,
+   "tradesPerYear": 0.8381138136759981
+  }
+ ],
+ "loserAnalysis": {
+  "testDescriptive": {
+   "wins": 23,
+   "losses": 7,
+   "feats": {
+    "atrPctile": {
+     "winMedian": 0.874,
+     "lossMedian": 0.88,
+     "winMean": 0.8028695652173914,
+     "lossMean": 0.8428571428571427
+    },
+    "dispAtrMult": {
+     "winMedian": 2.4422504976220494,
+     "lossMedian": 2.205582185096164,
+     "winMean": 2.477421254427443,
+     "lossMean": 2.566142667520186
+    },
+    "sizeAtr": {
+     "winMedian": 1.020783331393532,
+     "lossMedian": 1.4127335407961947,
+     "winMean": 1.2127295475139186,
+     "lossMean": 1.3905306545581
+    },
+    "ceDepth": {
+     "winMedian": 0.3408282269223155,
+     "lossMedian": 0.1555750273822514,
+     "winMean": 0.5092556645532312,
+     "lossMean": 0.35799331175861543
+    },
+    "volExp": {
+     "winMedian": 1.0937682748270294,
+     "lossMedian": 1.5167438937553723,
+     "winMean": 1.1456249285044522,
+     "lossMean": 1.4699422583272537
+    },
+    "trendStrength": {
+     "winMedian": 1.2466568451964126,
+     "lossMedian": 0.8075165729373505,
+     "winMean": 1.1104112123012357,
+     "lossMean": 0.8766737818699751
+    },
+    "roomPoolR": {
+     "winMedian": 1.1901412065886032,
+     "lossMedian": 1.1515494146586147,
+     "winMean": 2.172223989295499,
+     "lossMean": 1.5203767841905287
+    },
+    "roomSwingR": {
+     "winMedian": 0.029716053931274352,
+     "lossMedian": 0.04319940651385193,
+     "winMean": 0.13445971488979608,
+     "lossMean": 0.35576913188839443
+    },
+    "touchLag": {
+     "winMedian": 3,
+     "lossMedian": 7,
+     "winMean": 5.173913043478261,
+     "lossMean": 9
+    },
+    "htfSlopeBpsAligned": {
+     "winMedian": 15.385744976449585,
+     "lossMedian": 12.397459655312742,
+     "winMean": 17.965052518627033,
+     "lossMean": 16.801813380649158
+    }
+   },
+   "metaP": {
+    "winMedian": 0.51,
+    "lossMedian": 0.506
+   },
+   "timeToPartial": {
+    "winMedian": 0,
+    "lossMedian": null
+   },
+   "maxFavR": {
+    "winMedian": 2.13,
+    "lossMedian": 0.575
+   },
+   "partialTaken": {
+    "wins": 21,
+    "losses": 0
+   },
+   "sessions": {
+    "win": [
+     "other",
+     "NY",
+     "other",
+     "other",
+     "other",
+     "other",
+     "London",
+     "other",
+     "Asia",
+     "other",
+     "Asia",
+     "NY",
+     "London",
+     "other",
+     "other",
+     "Asia",
+     "other",
+     "other",
+     "other",
+     "other",
+     "Asia",
+     "Asia",
+     "London"
+    ],
+    "loss": [
+     "other",
+     "Asia",
+     "London",
+     "NY",
+     "other",
+     "NY",
+     "Asia"
+    ]
+   },
+   "exitReasons": [
+    {
+     "n": 1,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4492
+    },
+    {
+     "n": 2,
+     "win": true,
+     "reason": "time",
+     "rNet": 0.6958
+    },
+    {
+     "n": 3,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4466
+    },
+    {
+     "n": 4,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4777
+    },
+    {
+     "n": 5,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4074
+    },
+    {
+     "n": 6,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.1235
+    },
+    {
+     "n": 7,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.3024
+    },
+    {
+     "n": 8,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.439
+    },
+    {
+     "n": 9,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0411
+    },
+    {
+     "n": 10,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4488
+    },
+    {
+     "n": 11,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4191
+    },
+    {
+     "n": 12,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.3144
+    },
+    {
+     "n": 13,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4738
+    },
+    {
+     "n": 14,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0293
+    },
+    {
+     "n": 15,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.3892
+    },
+    {
+     "n": 16,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4297
+    },
+    {
+     "n": 17,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.3417
+    },
+    {
+     "n": 18,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.2959
+    },
+    {
+     "n": 19,
+     "win": true,
+     "reason": "time",
+     "rNet": 0.0839
+    },
+    {
+     "n": 20,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0547
+    },
+    {
+     "n": 21,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4329
+    },
+    {
+     "n": 22,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4684
+    },
+    {
+     "n": 23,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4402
+    },
+    {
+     "n": 24,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0874
+    },
+    {
+     "n": 25,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4611
+    },
+    {
+     "n": 26,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0121
+    },
+    {
+     "n": 27,
+     "win": true,
+     "reason": "be-stop",
+     "rNet": 0.4775
+    },
+    {
+     "n": 28,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.4939
+    },
+    {
+     "n": 29,
+     "win": false,
+     "reason": "stop",
+     "rNet": -1.0068
+    },
+    {
+     "n": 30,
+     "win": true,
+     "reason": "target",
+     "rNet": 1.48
+    }
+   ]
+  },
+  "pre2021Derivation": {
+   "wins": 5,
+   "losses": 9,
+   "feats": {
+    "atrPctile": {
+     "winMedian": 0.77,
+     "lossMedian": 0.844,
+     "winMean": 0.7316,
+     "lossMean": 0.8157777777777777
+    },
+    "dispAtrMult": {
+     "winMedian": 1.732430013651261,
+     "lossMedian": 1.9628270982035356,
+     "winMean": 1.8901264794813621,
+     "lossMean": 2.183220758130004
+    },
+    "sizeAtr": {
+     "winMedian": 1.125193175138055,
+     "lossMedian": 0.7116198994710511,
+     "winMean": 1.1854609569691594,
+     "lossMean": 1.1787847771738396
+    },
+    "ceDepth": {
+     "winMedian": 0.35503044360682423,
+     "lossMedian": 0.1259211197108064,
+     "winMean": 0.34459071506592887,
+     "lossMean": 0.3599306189544679
+    },
+    "volExp": {
+     "winMedian": 0.8017663058137532,
+     "lossMedian": 1.1447831634468033,
+     "winMean": 0.9118659394933072,
+     "lossMean": 1.2653270236658452
+    },
+    "trendStrength": {
+     "winMedian": 1.0745791007380128,
+     "lossMedian": 0.8957248047524846,
+     "winMean": 0.8758114088825388,
+     "lossMean": 0.7648385379997971
+    },
+    "roomPoolR": {
+     "winMedian": 0.9118715984208039,
+     "lossMedian": 2.528259842292138,
+     "winMean": 0.8096409688076127,
+     "lossMean": 4.543243319935673
+    },
+    "roomSwingR": {
+     "winMedian": 0.01081952912252031,
+     "lossMedian": 0.10510887682958736,
+     "winMean": 0.059980212027918964,
+     "lossMean": 0.24089417638328184
+    },
+    "touchLag": {
+     "winMedian": 1,
+     "lossMedian": 2,
+     "winMean": 4.2,
+     "lossMean": 2.7777777777777777
+    },
+    "htfSlopeBpsAligned": {
+     "winMedian": 14.40426520308011,
+     "lossMedian": 5.868939190282932,
+     "winMean": 13.890577128874032,
+     "lossMean": 9.97337683978492
+    }
+   }
+  }
+ },
+ "comboSelected": {
+  "stats": {
+   "trades": 18,
+   "targetWins": 6,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.1627855436366286,
+    0.5625093065574964
+   ],
+   "moneyWins": 13,
+   "moneyRate": 0.7222222222222222,
+   "moneyCI": [
+    0.49126922453805477,
+    0.8750043085364452
+   ],
+   "pf": 2.491093474422102,
+   "expR": 0.37843818016391295,
+   "avgWin": 0.8754054633006115,
+   "avgLoss": -0.9136767559915038,
+   "maxDD": 1.7635422391574913,
+   "retPct": 6.9522039829940985,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.0172097292335933
+  },
+  "perFold": [
+   {
+    "fold": 0,
+    "trades": 0,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     1
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     1
+    ],
+    "pf": 0,
+    "expR": 0,
+    "avgWin": 0,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 0,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 1,
+    "trades": 0,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     1
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     1
+    ],
+    "pf": 0,
+    "expR": 0,
+    "avgWin": 0,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 0,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 2,
+    "trades": 5,
+    "targetWins": 1,
+    "targetRate": 0.2,
+    "targetCI": [
+     0.03622316096978745,
+     0.6244717358814613
+    ],
+    "moneyWins": 3,
+    "moneyRate": 0.6,
+    "moneyCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "pf": 1.2797029992238254,
+    "expR": 0.08110607644970917,
+    "avgWin": 0.6184636893180216,
+    "avgLoss": -0.7249303428527596,
+    "maxDD": 1.0546802906193498,
+    "retPct": 0.3891596541095499,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 3,
+    "trades": 8,
+    "targetWins": 2,
+    "targetRate": 0.25,
+    "targetCI": [
+     0.07147768885802763,
+     0.5907301208974108
+    ],
+    "moneyWins": 6,
+    "moneyRate": 0.75,
+    "moneyCI": [
+     0.40926987910258916,
+     0.9285223111419724
+    ],
+    "pf": 2.1763128754365426,
+    "expR": 0.3097196814842673,
+    "avgWin": 0.7640222763468092,
+    "avgLoss": -1.0531881031033583,
+    "maxDD": 1.6643661130894123,
+    "retPct": 2.4732954211302394,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 4,
+    "trades": 1,
+    "targetWins": 0,
+    "targetRate": 0,
+    "targetCI": [
+     0,
+     0.7934567085261071
+    ],
+    "moneyWins": 0,
+    "moneyRate": 0,
+    "moneyCI": [
+     0,
+     0.7934567085261071
+    ],
+    "pf": 0,
+    "expR": -1.0121468880452833,
+    "avgWin": 0,
+    "avgLoss": -1.0121468880452833,
+    "maxDD": 1.0121468880452844,
+    "retPct": -1.0121468880452844,
+    "tradesPerMonth": null
+   },
+   {
+    "fold": 5,
+    "trades": 4,
+    "targetWins": 3,
+    "targetRate": 0.75,
+    "targetCI": [
+     0.3006360524426366,
+     0.9544139373553637
+    ],
+    "moneyWins": 4,
+    "moneyRate": 1,
+    "moneyCI": [
+     0.5100999795960008,
+     1
+    ],
+    "pf": null,
+    "expR": 1.235186574218258,
+    "avgWin": 1.235186574218258,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 5.029261480625902,
+    "tradesPerMonth": null
+   }
+  ]
+ },
+ "baselineSelectionVariants": {
+  "be0.8-f0.5-r2": {
+   "trades": 30,
+   "targetWins": 12,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.660597762654423,
+   "expR": 0.4071227189541934,
+   "avgWin": 0.8508118500160329,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.7349964171566499,
+   "retPct": 12.82052847795525,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "be0.8-f0.4-r2.5": {
+   "trades": 30,
+   "targetWins": 11,
+   "targetRate": 0.36666666666666664,
+   "targetCI": [
+    0.21873702204017678,
+    0.5448675356639506
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 3.2357538936929218,
+   "expR": 0.5481316575169379,
+   "avgWin": 1.0347365524891776,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.813325569202895,
+   "retPct": 17.61004713671641,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "be1-f0.4-r3": {
+   "trades": 30,
+   "targetWins": 8,
+   "targetRate": 0.26666666666666666,
+   "targetCI": [
+    0.14182495553910618,
+    0.4444830204431169
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 3.396020800042782,
+   "expR": 0.5874237125461066,
+   "avgWin": 1.0859870590489629,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.7349964171566357,
+   "retPct": 18.960789647248077,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "be1-f0.6-r2": {
+   "trades": 30,
+   "targetWins": 12,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.9053295379167006,
+   "expR": 0.4671227189541934,
+   "avgWin": 0.9290727195812502,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.5391735370410087,
+   "retPct": 14.861031080717012,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "be1-f0.5-r2-trail1.5": {
+   "trades": 30,
+   "targetWins": 10,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.19230295526846194,
+    0.5122027418616973
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.8265343957691615,
+   "expR": 0.44780480029085,
+   "avgWin": 0.9038754343681934,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.6370849770988394,
+   "retPct": 14.196554292032504,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "be0.8-f0.5-r2-trail1.5": {
+   "trades": 30,
+   "targetWins": 10,
+   "targetRate": 0.3333333333333333,
+   "targetCI": [
+    0.19230295526846194,
+    0.5122027418616973
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 2.541013991296504,
+   "expR": 0.37780480029084995,
+   "avgWin": 0.8125710865421066,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.7349964171566343,
+   "retPct": 11.844393930543795,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "flipsVsBaseline": 0
+  },
+  "entry-d0-x10": {
+   "trades": 28,
+   "targetWins": 12,
+   "targetRate": 0.42857142857142855,
+   "targetCI": [
+    0.2650829618073122,
+    0.609295210143846
+   ],
+   "moneyWins": 22,
+   "moneyRate": 0.7857142857142857,
+   "moneyCI": [
+    0.6046105292072612,
+    0.8978767829881058
+   ],
+   "pf": 3.4967854986214846,
+   "expR": 0.5596303065501723,
+   "avgWin": 0.99752625498952,
+   "avgLoss": -1.0459881710607692,
+   "maxDD": 2.0090067839969525,
+   "retPct": 16.76752931879446,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.69343735658559
+  },
+  "entry-d0-x20": {
+   "trades": 34,
+   "targetWins": 14,
+   "targetRate": 0.4117647058823529,
+   "targetCI": [
+    0.26365737785688864,
+    0.5777869585348072
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.6000353719173557,
+    0.8756316189075566
+   ],
+   "pf": 3.059142545386411,
+   "expR": 0.5063011115767977,
+   "avgWin": 0.9836209090418778,
+   "avgLoss": -1.0449882301847127,
+   "maxDD": 2.0090067839969312,
+   "retPct": 18.545414553757865,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787
+  },
+  "entry-d0.1-x10": {
+   "trades": 25,
+   "targetWins": 10,
+   "targetRate": 0.4,
+   "targetCI": [
+    0.23403057664190918,
+    0.5926087221487266
+   ],
+   "moneyWins": 18,
+   "moneyRate": 0.72,
+   "moneyCI": [
+    0.5242302810344169,
+    0.8571632616261843
+   ],
+   "pf": 2.475389938138287,
+   "expR": 0.4319257510608539,
+   "avgWin": 1.0064991318950396,
+   "avgLoss": -1.0455486567984802,
+   "maxDD": 2.0710676235443533,
+   "retPct": 11.235060089659598,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.1905690683799905
+  },
+  "entry-d0.1-x20": {
+   "trades": 31,
+   "targetWins": 12,
+   "targetRate": 0.3870967741935484,
+   "targetCI": [
+    0.23732875351271562,
+    0.5617619885886803
+   ],
+   "moneyWins": 22,
+   "moneyRate": 0.7096774193548387,
+   "moneyCI": [
+    0.5340734004245933,
+    0.8390437928156713
+   ],
+   "pf": 2.338652017772686,
+   "expR": 0.40603550007297684,
+   "avgWin": 0.9995417234074876,
+   "avgLoss": -1.0447574903002719,
+   "maxDD": 2.0710676235443333,
+   "retPct": 13.204438378549078,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.196305644791189
+  },
+  "entry-d0.25-x10": {
+   "trades": 19,
+   "targetWins": 8,
+   "targetRate": 0.42105263157894735,
+   "targetCI": [
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "moneyWins": 14,
+   "moneyRate": 0.7368421052631579,
+   "moneyCI": [
+    0.5120803155892935,
+    0.8819376166045982
+   ],
+   "pf": 2.610482360407534,
+   "expR": 0.4482148909222299,
+   "avgWin": 0.9859993683790887,
+   "avgLoss": -1.057581645956975,
+   "maxDD": 2.2494221826564664,
+   "retPct": 8.766619089624594,
+   "tradesPerMonth": null,
+   "tradesPerYear": 3.184832491968793
+  },
+  "entry-d0.25-x20": {
+   "trades": 27,
+   "targetWins": 11,
+   "targetRate": 0.4074074074074074,
+   "targetCI": [
+    0.24514513372857344,
+    0.5927361694463591
+   ],
+   "moneyWins": 20,
+   "moneyRate": 0.7407407407407407,
+   "moneyCI": [
+    0.553210695973843,
+    0.8682979157713322
+   ],
+   "pf": 2.6773715814228667,
+   "expR": 0.46046399322159104,
+   "avgWin": 0.9922219092982202,
+   "avgLoss": -1.0588443384259212,
+   "maxDD": 2.1160322453803326,
+   "retPct": 13.057529477547035,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.52581459385039
+  }
+ },
+ "milestone": {
+  "selectedHit": false,
+  "combinedHit": false,
+  "comboSelectedHit": false,
+  "baselineSelectionHits": [],
+  "fixedHits": [],
+  "maxWinGe30": [
+   {
+    "id": "combo-emaAtr+daily+tau0",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.760971784673595,
+    "expR": 0.4774862037967787
+   },
+   {
+    "id": "combo-emaAtr+ceDepth+tau-0.05",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.840485290769171,
+    "expR": 0.5097643185868542
+   },
+   {
+    "id": "combo-emaAtr+ceDepth+tau-0.1",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.840485290769171,
+    "expR": 0.5097643185868542
+   },
+   {
+    "id": "combo-comboOnly+noAsia+tau0",
+    "moneyRate": 0.717948717948718,
+    "trades": 39,
+    "pf": 2.325374094444231,
+    "expR": 0.400146082110866
+   },
+   {
+    "id": "tau-0.1",
+    "moneyRate": 0.7142857142857143,
+    "trades": 35,
+    "pf": 2.262854128967862,
+    "expR": 0.377070169038879
+   }
+  ],
+  "bestPfGe30": [
+   {
+    "id": "combo-emaAtr+ceDepth+tau-0.05",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.840485290769171,
+    "expR": 0.5097643185868542
+   },
+   {
+    "id": "combo-emaAtr+ceDepth+tau-0.1",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.840485290769171,
+    "expR": 0.5097643185868542
+   },
+   {
+    "id": "combo-emaAtr+daily+tau0",
+    "moneyRate": 0.71875,
+    "trades": 32,
+    "pf": 2.760971784673595,
+    "expR": 0.4774862037967787
+   },
+   {
+    "id": "combo-emaAtr+daily+tau-0.05",
+    "moneyRate": 0.7142857142857143,
+    "trades": 35,
+    "pf": 2.7607383992593686,
+    "expR": 0.4893410788094685
+   },
+   {
+    "id": "combo-emaAtr+daily+tau-0.1",
+    "moneyRate": 0.7142857142857143,
+    "trades": 35,
+    "pf": 2.7607383992593686,
+    "expR": 0.4893410788094685
+   }
+  ]
+ },
+ "hCandidates": {
+  "H1-edge-f0.4-r3": {
+   "trades": 34,
+   "targetWins": 8,
+   "targetRate": 0.23529411764705882,
+   "targetCI": [
+    0.12436838109244344,
+    0.3999646280826443
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.6000353719173557,
+    0.8756316189075566
+   ],
+   "pf": 3.432541995996186,
+   "expR": 0.598112412999069,
+   "avgWin": 1.1036818416710017,
+   "avgLoss": -1.0449882301847127,
+   "maxDD": 2.0090067839969574,
+   "retPct": 22.192250671314206,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787,
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 11,
+     "targetWins": 5,
+     "targetRate": 0.45454545454545453,
+     "targetCI": [
+      0.21270957543988045,
+      0.7199122443100118
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "moneyCI": [
+      0.5230138624217553,
+      0.9486333993289995
+     ],
+     "pf": 5.67576064409457,
+     "expR": 0.9201131609151016,
+     "avgWin": 1.3650960799701368,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884427,
+     "retPct": 10.512670323346086,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 4,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.48990002040399916
+     ],
+     "moneyWins": 3,
+     "moneyRate": 0.75,
+     "moneyCI": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "pf": 2.2225313472077155,
+     "expR": 0.3145868166913875,
+     "avgWin": 0.762547930419763,
+     "avgLoss": -1.0292965244937389,
+     "maxDD": 1.029296524493729,
+     "retPct": 1.2443169838021184,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 5,
+     "targetWins": 1,
+     "targetRate": 0.2,
+     "targetCI": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 2.513879012776463,
+     "expR": 0.3193316714315219,
+     "avgWin": 0.662834661944239,
+     "avgLoss": -1.0546802906193464,
+     "maxDD": 1.0546802906193542,
+     "retPct": 1.5805373065776784,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 7,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.35433884297520657
+     ],
+     "moneyWins": 6,
+     "moneyRate": 0.8571428571428571,
+     "moneyCI": [
+      0.48686549668097007,
+      0.9743210440510253
+     ],
+     "pf": 4.061569477263955,
+     "expR": 0.4756014064782327,
+     "avgWin": 0.7361048634089621,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061465,
+     "retPct": 3.350373301932774,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 4,
+     "targetWins": 1,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "pf": 1.4270493547642766,
+     "expR": 0.2155744811509016,
+     "avgWin": 1.4407488071248675,
+     "avgLoss": -1.009599844823064,
+     "maxDD": 2.0090067839969334,
+     "retPct": 0.8297162248195544,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 1,
+     "targetRate": 0.3333333333333333,
+     "targetCI": [
+      0.0614903152761605,
+      0.7923450448735121
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 4.153274855153265,
+     "expR": 1.0560212926759425,
+     "avgWin": 2.0863769649875286,
+     "avgLoss": -1.0046900519472297,
+     "maxDD": 1.0046900519472224,
+     "retPct": 3.169146130260203,
+     "tradesPerMonth": null
+    }
+   ]
+  },
+  "H2-edge10-f0.4-r3": {
+   "trades": 28,
+   "targetWins": 6,
+   "targetRate": 0.21428571428571427,
+   "targetCI": [
+    0.10212321701189422,
+    0.3953894707927388
+   ],
+   "moneyWins": 22,
+   "moneyRate": 0.7857142857142857,
+   "moneyCI": [
+    0.6046105292072612,
+    0.8978767829881058
+   ],
+   "pf": 3.7711009411838523,
+   "expR": 0.6211154582772158,
+   "avgWin": 1.0757800844603027,
+   "avgLoss": -1.0459881710607692,
+   "maxDD": 2.0090067839969326,
+   "retPct": 18.715343842827004,
+   "tradesPerMonth": null,
+   "tradesPerYear": 4.69343735658559,
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 9,
+     "targetWins": 4,
+     "targetRate": 0.4444444444444444,
+     "targetCI": [
+      0.188775429471914,
+      0.7333526542559703
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7777777777777778,
+     "moneyCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "pf": 4.375349223842649,
+     "expR": 0.8118164741129403,
+     "avgWin": 1.3529954595259397,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.123490151088435,
+     "retPct": 7.471609482190145,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 3,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.5615060804490177
+     ],
+     "moneyWins": 3,
+     "moneyRate": 1,
+     "moneyCI": [
+      0.43849391955098227,
+      1
+     ],
+     "pf": null,
+     "expR": 0.762547930419763,
+     "avgWin": 0.762547930419763,
+     "avgLoss": 0,
+     "maxDD": 0,
+     "retPct": 2.297259116541017,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 2,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.6576280471103807
+     ],
+     "moneyWins": 2,
+     "moneyRate": 1,
+     "moneyCI": [
+      0.34237195288961925,
+      1
+     ],
+     "pf": null,
+     "expR": 0.21883456275361274,
+     "avgWin": 0.21883456275361274,
+     "avgLoss": 0,
+     "maxDD": 0,
+     "retPct": 0.43814277302589577,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 7,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.35433884297520657
+     ],
+     "moneyWins": 6,
+     "moneyRate": 0.8571428571428571,
+     "moneyCI": [
+      0.48686549668097007,
+      0.9743210440510253
+     ],
+     "pf": 4.061569477263955,
+     "expR": 0.4756014064782327,
+     "avgWin": 0.7361048634089621,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061465,
+     "retPct": 3.350373301932774,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 4,
+     "targetWins": 1,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "pf": 1.4270493547642766,
+     "expR": 0.2155744811509016,
+     "avgWin": 1.4407488071248675,
+     "avgLoss": -1.009599844823064,
+     "maxDD": 2.0090067839969334,
+     "retPct": 0.8297162248195544,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 1,
+     "targetRate": 0.3333333333333333,
+     "targetCI": [
+      0.0614903152761605,
+      0.7923450448735121
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 4.153274855153265,
+     "expR": 1.0560212926759425,
+     "avgWin": 2.0863769649875286,
+     "avgLoss": -1.0046900519472297,
+     "maxDD": 1.0046900519472224,
+     "retPct": 3.169146130260203,
+     "tradesPerMonth": null
+    }
+   ]
+  },
+  "H3-foldentry-f0.4-r3": {
+   "trades": 30,
+   "targetWins": 8,
+   "targetRate": 0.26666666666666666,
+   "targetCI": [
+    0.14182495553910618,
+    0.4444830204431169
+   ],
+   "moneyWins": 23,
+   "moneyRate": 0.7666666666666667,
+   "moneyCI": [
+    0.5907132766967574,
+    0.8820776078949878
+   ],
+   "pf": 3.396020800042782,
+   "expR": 0.5874237125461066,
+   "avgWin": 1.0859870590489629,
+   "avgLoss": -1.0507129973918503,
+   "maxDD": 1.7349964171566357,
+   "retPct": 18.960789647248077,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.028682882055989,
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 11,
+     "targetWins": 5,
+     "targetRate": 0.45454545454545453,
+     "targetCI": [
+      0.21270957543988045,
+      0.7199122443100118
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "moneyCI": [
+      0.5230138624217553,
+      0.9486333993289995
+     ],
+     "pf": 5.67576064409457,
+     "expR": 0.9201131609151016,
+     "avgWin": 1.3650960799701368,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884427,
+     "retPct": 10.512670323346086,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 4,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.48990002040399916
+     ],
+     "moneyWins": 3,
+     "moneyRate": 0.75,
+     "moneyCI": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "pf": 2.2225313472077155,
+     "expR": 0.3145868166913875,
+     "avgWin": 0.762547930419763,
+     "avgLoss": -1.0292965244937389,
+     "maxDD": 1.029296524493729,
+     "retPct": 1.2443169838021184,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 5,
+     "targetWins": 1,
+     "targetRate": 0.2,
+     "targetCI": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 2.513879012776463,
+     "expR": 0.3193316714315219,
+     "avgWin": 0.662834661944239,
+     "avgLoss": -1.0546802906193464,
+     "maxDD": 1.0546802906193542,
+     "retPct": 1.5805373065776784,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 5,
+     "targetWins": 1,
+     "targetRate": 0.2,
+     "targetCI": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 2.945117371561119,
+     "expR": 0.42303164777727986,
+     "avgWin": 0.8006443934981353,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061503,
+     "retPct": 2.1061180826032366,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 2,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.6576280471103807
+     ],
+     "moneyWins": 1,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.09452865480086614,
+      0.9054713451991339
+     ],
+     "pf": 0.37299299128426655,
+     "expR": -0.3173115963271057,
+     "avgWin": 0.3775236953910719,
+     "avgLoss": -1.0121468880452833,
+     "maxDD": 1.0121468880452844,
+     "retPct": -0.6384442869887375,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 1,
+     "targetRate": 0.3333333333333333,
+     "targetCI": [
+      0.0614903152761605,
+      0.7923450448735121
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 4.144455612691992,
+     "expR": 1.0553086453872436,
+     "avgWin": 2.0863769649875286,
+     "avgLoss": -1.006827993813326,
+     "maxDD": 1.0068279938133369,
+     "retPct": 3.166918048577161,
+     "tradesPerMonth": null
+    }
+   ]
+  },
+  "H4-edge-f0.4-r2.5-be0.8": {
+   "trades": 34,
+   "targetWins": 12,
+   "targetRate": 0.35294117647058826,
+   "targetCI": [
+    0.21487714895296073,
+    0.5208634116998658
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.6000353719173557,
+    0.8756316189075566
+   ],
+   "pf": 3.201103941347561,
+   "expR": 0.5412065204991494,
+   "avgWin": 1.0292664437864911,
+   "avgLoss": -1.0449882301847127,
+   "maxDD": 2.0090067839969468,
+   "retPct": 19.904020297381386,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787,
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 11,
+     "targetWins": 6,
+     "targetRate": 0.5454545454545454,
+     "targetCI": [
+      0.28008775568998817,
+      0.7872904245601196
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "moneyCI": [
+      0.5230138624217553,
+      0.9486333993289995
+     ],
+     "pf": 5.3800967331623015,
+     "expR": 0.8619313427332834,
+     "avgWin": 1.293984968859026,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884379,
+     "retPct": 9.831057149418744,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 4,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.48990002040399916
+     ],
+     "moneyWins": 3,
+     "moneyRate": 0.75,
+     "moneyCI": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "pf": 1.989362387351328,
+     "expR": 0.2545868166913876,
+     "avgWin": 0.682547930419763,
+     "avgLoss": -1.0292965244937389,
+     "maxDD": 1.029296524493735,
+     "retPct": 1.003348557789363,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 5,
+     "targetWins": 2,
+     "targetRate": 0.4,
+     "targetCI": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 3.4241074569206633,
+     "expR": 0.5113316714315219,
+     "avgWin": 0.9028346619442391,
+     "avgLoss": -1.0546802906193464,
+     "maxDD": 1.0546802906193495,
+     "retPct": 2.5549354532306445,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 7,
+     "targetWins": 1,
+     "targetRate": 0.14285714285714285,
+     "targetCI": [
+      0.02567895594897479,
+      0.51313450331903
+     ],
+     "moneyWins": 6,
+     "moneyRate": 0.8571428571428571,
+     "moneyCI": [
+      0.48686549668097007,
+      0.9743210440510253
+     ],
+     "pf": 3.462786111363601,
+     "expR": 0.3825830336753784,
+     "avgWin": 0.6275834284722985,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.087419335106149,
+     "retPct": 2.6862550219635795,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 4,
+     "targetWins": 1,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "pf": 1.0284210820730846,
+     "expR": 0.014346960025344802,
+     "avgWin": 1.0382937648737538,
+     "avgLoss": -1.009599844823064,
+     "maxDD": 2.009006783996936,
+     "retPct": 0.030873932919561753,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 2,
+     "targetRate": 0.6666666666666666,
+     "targetCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 3.5971215919731434,
+     "expR": 0.8697674090509232,
+     "avgWin": 1.8069961395499996,
+     "avgLoss": -1.0046900519472297,
+     "maxDD": 1.004690051947225,
+     "retPct": 2.605316623377907,
+     "tradesPerMonth": null
+    }
+   ]
+  },
+  "H5-H1+valFilter": {
+   "trades": 34,
+   "targetWins": 8,
+   "targetRate": 0.23529411764705882,
+   "targetCI": [
+    0.12436838109244344,
+    0.3999646280826443
+   ],
+   "moneyWins": 26,
+   "moneyRate": 0.7647058823529411,
+   "moneyCI": [
+    0.6000353719173557,
+    0.8756316189075566
+   ],
+   "pf": 3.432541995996186,
+   "expR": 0.598112412999069,
+   "avgWin": 1.1036818416710017,
+   "avgLoss": -1.0449882301847127,
+   "maxDD": 2.0090067839969574,
+   "retPct": 22.192250671314206,
+   "tradesPerMonth": null,
+   "tradesPerYear": 5.699173932996787,
+   "choices": [
+    {
+     "fold": 0,
+     "filter": "none",
+     "valMoneyRate": null,
+     "valTrades": null
+    },
+    {
+     "fold": 1,
+     "filter": "none",
+     "valMoneyRate": 0.75,
+     "valTrades": 8
+    },
+    {
+     "fold": 2,
+     "filter": "none",
+     "valMoneyRate": null,
+     "valTrades": null
+    },
+    {
+     "fold": 3,
+     "filter": "none",
+     "valMoneyRate": null,
+     "valTrades": null
+    },
+    {
+     "fold": 4,
+     "filter": "none",
+     "valMoneyRate": 0.8181818181818182,
+     "valTrades": 11
+    },
+    {
+     "fold": 5,
+     "filter": "none",
+     "valMoneyRate": 0.6666666666666666,
+     "valTrades": 9
+    }
+   ],
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 11,
+     "targetWins": 5,
+     "targetRate": 0.45454545454545453,
+     "targetCI": [
+      0.21270957543988045,
+      0.7199122443100118
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "moneyCI": [
+      0.5230138624217553,
+      0.9486333993289995
+     ],
+     "pf": 5.67576064409457,
+     "expR": 0.9201131609151016,
+     "avgWin": 1.3650960799701368,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884427,
+     "retPct": 10.512670323346086,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 4,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.48990002040399916
+     ],
+     "moneyWins": 3,
+     "moneyRate": 0.75,
+     "moneyCI": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "pf": 2.2225313472077155,
+     "expR": 0.3145868166913875,
+     "avgWin": 0.762547930419763,
+     "avgLoss": -1.0292965244937389,
+     "maxDD": 1.029296524493729,
+     "retPct": 1.2443169838021184,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 5,
+     "targetWins": 1,
+     "targetRate": 0.2,
+     "targetCI": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 2.513879012776463,
+     "expR": 0.3193316714315219,
+     "avgWin": 0.662834661944239,
+     "avgLoss": -1.0546802906193464,
+     "maxDD": 1.0546802906193542,
+     "retPct": 1.5805373065776784,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 7,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.35433884297520657
+     ],
+     "moneyWins": 6,
+     "moneyRate": 0.8571428571428571,
+     "moneyCI": [
+      0.48686549668097007,
+      0.9743210440510253
+     ],
+     "pf": 4.061569477263955,
+     "expR": 0.4756014064782327,
+     "avgWin": 0.7361048634089621,
+     "avgLoss": -1.0874193351061423,
+     "maxDD": 1.0874193351061465,
+     "retPct": 3.350373301932774,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 4,
+     "targetWins": 1,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "pf": 1.4270493547642766,
+     "expR": 0.2155744811509016,
+     "avgWin": 1.4407488071248675,
+     "avgLoss": -1.009599844823064,
+     "maxDD": 2.0090067839969334,
+     "retPct": 0.8297162248195544,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 1,
+     "targetRate": 0.3333333333333333,
+     "targetCI": [
+      0.0614903152761605,
+      0.7923450448735121
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 4.153274855153265,
+     "expR": 1.0560212926759425,
+     "avgWin": 2.0863769649875286,
+     "avgLoss": -1.0046900519472297,
+     "maxDD": 1.0046900519472224,
+     "retPct": 3.169146130260203,
+     "tradesPerMonth": null
+    }
+   ]
+  },
+  "H6-H1+valTau": {
+   "trades": 37,
+   "targetWins": 9,
+   "targetRate": 0.24324324324324326,
+   "targetCI": [
+    0.13361203432663304,
+    0.4011760249070895
+   ],
+   "moneyWins": 27,
+   "moneyRate": 0.7297297297297297,
+   "moneyCI": [
+    0.5702152452607867,
+    0.8460270175300932
+   ],
+   "pf": 3.0229127572800807,
+   "expR": 0.5583760237262303,
+   "avgWin": 1.1434394763112938,
+   "avgLoss": -1.0212952982534413,
+   "maxDD": 2.009006783996947,
+   "retPct": 22.549494515299706,
+   "tradesPerMonth": null,
+   "tradesPerYear": 6.202042221202387,
+   "choices": [
+    {
+     "fold": 0,
+     "tauOffset": 0,
+     "valMoneyRate": null,
+     "valTrades": null
+    },
+    {
+     "fold": 1,
+     "tauOffset": -0.05,
+     "valMoneyRate": 0.7777777777777778,
+     "valTrades": 9
+    },
+    {
+     "fold": 2,
+     "tauOffset": 0,
+     "valMoneyRate": null,
+     "valTrades": null
+    },
+    {
+     "fold": 3,
+     "tauOffset": -0.05,
+     "valMoneyRate": 0.625,
+     "valTrades": 8
+    },
+    {
+     "fold": 4,
+     "tauOffset": 0,
+     "valMoneyRate": 0.8181818181818182,
+     "valTrades": 11
+    },
+    {
+     "fold": 5,
+     "tauOffset": 0,
+     "valMoneyRate": 0.6666666666666666,
+     "valTrades": 9
+    }
+   ],
+   "perFold": [
+    {
+     "fold": 0,
+     "year": 2021,
+     "trades": 11,
+     "targetWins": 5,
+     "targetRate": 0.45454545454545453,
+     "targetCI": [
+      0.21270957543988045,
+      0.7199122443100118
+     ],
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "moneyCI": [
+      0.5230138624217553,
+      0.9486333993289995
+     ],
+     "pf": 5.67576064409457,
+     "expR": 0.9201131609151016,
+     "avgWin": 1.3650960799701368,
+     "avgLoss": -1.0823099748325578,
+     "maxDD": 1.1234901510884427,
+     "retPct": 10.512670323346086,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 1,
+     "year": 2022,
+     "trades": 5,
+     "targetWins": 0,
+     "targetRate": 0,
+     "targetCI": [
+      0,
+      0.43449149475208104
+     ],
+     "moneyWins": 3,
+     "moneyRate": 0.6,
+     "moneyCI": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "pf": 1.1000118697611112,
+     "expR": 0.04159801165798789,
+     "avgWin": 0.762547930419763,
+     "avgLoss": -1.0398268664846748,
+     "maxDD": 1.785620967582869,
+     "retPct": 0.18089000219085882,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 2,
+     "year": 2023,
+     "trades": 5,
+     "targetWins": 1,
+     "targetRate": 0.2,
+     "targetCI": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "moneyCI": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "pf": 2.513879012776463,
+     "expR": 0.3193316714315219,
+     "avgWin": 0.662834661944239,
+     "avgLoss": -1.0546802906193464,
+     "maxDD": 1.0546802906193542,
+     "retPct": 1.5805373065776784,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 3,
+     "year": 2024,
+     "trades": 9,
+     "targetWins": 1,
+     "targetRate": 0.1111111111111111,
+     "targetCI": [
+      0.019890371327130535,
+      0.4350062147680601
+     ],
+     "moneyWins": 7,
+     "moneyRate": 0.7777777777777778,
+     "moneyCI": [
+      0.4525833436728054,
+      0.9367762376877727
+     ],
+     "pf": 3.4885640053396765,
+     "expR": 0.5226286544139351,
+     "avgWin": 0.9419667367732376,
+     "avgLoss": -0.9450546338436232,
+     "maxDD": 1.180092267371432,
+     "retPct": 4.752809319185314,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 4,
+     "year": 2025,
+     "trades": 4,
+     "targetWins": 1,
+     "targetRate": 0.25,
+     "targetCI": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "moneyCI": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "pf": 1.4270493547642766,
+     "expR": 0.2155744811509016,
+     "avgWin": 1.4407488071248675,
+     "avgLoss": -1.009599844823064,
+     "maxDD": 2.0090067839969334,
+     "retPct": 0.8297162248195544,
+     "tradesPerMonth": null
+    },
+    {
+     "fold": 5,
+     "year": 2026,
+     "trades": 3,
+     "targetWins": 1,
+     "targetRate": 0.3333333333333333,
+     "targetCI": [
+      0.0614903152761605,
+      0.7923450448735121
+     ],
+     "moneyWins": 2,
+     "moneyRate": 0.6666666666666666,
+     "moneyCI": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "pf": 4.153274855153265,
+     "expR": 1.0560212926759425,
+     "avgWin": 2.0863769649875286,
+     "avgLoss": -1.0046900519472297,
+     "maxDD": 1.0046900519472224,
+     "retPct": 3.169146130260203,
+     "tradesPerMonth": null
+    }
+   ]
+  }
+ }
+}

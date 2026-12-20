@@ -89,7 +89,7 @@ independent confirmation. Forward results on GC are therefore the
 evidence that matters for D/E; the v8 spot numbers are the
 reference, not a promise.
 
-### Portfolio F — frequency-stacked {S1,S5} (SPEC ONLY, not wired)
+### Portfolio F — frequency-stacked {S1,S5} (WIRED, live since 2026-12-20T05:39:59Z)
 
 v10 ([BENCHMARK-V10.md](BENCHMARK-V10.md)) tested stacking eight 1h
 streams into one account against Siddarth's 150–200 trades/year
@@ -100,8 +100,13 @@ brief's paper gate (PF > 1.2 in-band, >= 100 trades) is therefore
 (PF > 1.2, >= 100 trades at achievable frequency) is cleared by the
 fixed stack {S1,S5} (142 test trades, PF 1.40, +0.207R, DD 11.1%,
 23.8/yr on spot) and by the per-fold selection-clean balanced pick
-(PF 1.23). This spec is written for the parent's decision; **the
-live paper engine and state are unchanged** — F is not trading.
+(PF 1.23). On the parent's decision F was wired into the live
+paper engine on 2026-12-20 (start 2026-12-20T05:39:59Z, 11:09 IST)
+as **STACK-F**: one $10,000 account, trades only from signals whose
+touch candle closes after the F start; A–E state, equity and log
+history were not disturbed (additive migration, hash-verified:
+A–E portfolio sections, seen decisions, equity curve and log file
+byte-identical across the wiring runs).
 
 **Frequency expectation (read before wiring):** ~24 trades/year on
 spot, ~12/year on the GC live feed (v10 GC transfer: 18 trades,
@@ -122,11 +127,21 @@ frequency solution.
   p >= tau (model v2 recipe, tau 0.55 as frozen for D/E).
 - **S5 — Greedy pure2R filtersOnly**: same candidate/touch/entry/
   stop as S1; exit: pure 2R target, time stop 24, SL-first. Filter:
-  the fold-greedy filter subset over {htfEma, htfBos, atrPct50,
-  sweepSess, roundSweep, ob, bpr, newsFree, sessNoAsia, room,
-  q25depth} selected on trailing validation data by the v8 greedy
-  rule (PF >= 1.3, >= 50 trades, max expR) — latest fold subset:
-  {sweepSess, sessNoAsia, newsFree}. No meta filter.
+  the v8/v10 greedy filter subset, **recomputed selection-clean at
+  F wiring time** and frozen in `model/paper-stack-f.json` (pool:
+  spot XAUUSD 1h candidates with labelEnd <= F start, 293
+  candidates; 70/30 time split with label-end purge; greedy forward
+  selection on the 77 validation candidates, entry=edge,
+  exit=pure2R, min 25 trades, max 4 filters). **Frozen set:
+  {htfCombo}** (4h EMA50-slope + BOS aligned; validation: 26
+  trades, 46.2% target-hit, PF 1.84, +0.434R; GC validation
+  transfer: 16 trades, PF 1.82 vs unfiltered PF 1.11). No meta
+  filter. Entry is fixed to edge per this spec (S5 shares S1's
+  touch/entry/stop live); v10's per-fold entry choice picked q25
+  in folds 3–5 and is not replicated live (disclosed in the frozen
+  config's provenance). Live filter evaluation uses the v8 causal
+  features at the edge touch; the minStop3x filter (not in the
+  frozen set) would approximate risk by |close(touch) − stop|.
 
 **Portfolio mechanics:** one $10,000 paper account, 1% risk/trade;
 dedupe (same-direction entries within 2 candles across S1/S5, or the
@@ -135,7 +150,17 @@ concurrency (b) — max 2 open, per-stream busy (a trade occupies
 [entryTime, exitTime]); fixed priority S1 > S5 (v10 ablation:
 concurrency/priority variants are trade-identical at 1h — caps
 almost never bind after dedupe; (b) is chosen for symmetry with the
-spec and headroom if supply grows).
+spec and headroom if supply grows). Forward form of dedupe: applied
+at decision time against pending/open/recent entries — a pending
+S5 entry inside the window is cancelled in favour of S1 (logged
+`dedupe-s1`); filled trades are never retro-cancelled (an S1 signal
+arriving after an S5 fill inside the window is itself deduped).
+Every F signal is logged per stream (`setup_type` =
+`MSS+disp FVG [STACK-F/S1|S5]`) with skip reasons `htf-stack`,
+`metaMoney<tau`, `s5-filter`, `dedupe-s1`, `dedupe`, `stream-busy`,
+`concurrency-cap`, `invalid-entry`, `no-touch-expiry`,
+`features-dropped`. `status` reports F with per-stream stats,
+Gate-2 progress and the frequency caveat.
 
 **Feed:** live GC=F 1h via the existing paper-forward fetch
 (`data/paper-gc-1h.json`), closed candles only, entry next open —
@@ -144,9 +169,10 @@ A–E.
 
 **Retrain protocol:** monthly review only (existing policy);
 retraining refits metas/taus/greedy on data with labelEnd <=
-retrain date, versioned, and restarts F's evidence clock. Stream
-set {S1,S5} is fixed by this spec; changing it creates a new
-portfolio version, not a retrain.
+retrain date, versioned, and restarts F's evidence clock
+(`node engine/paper-forward.mjs train-stack-f --force` archives the
+previous frozen config). Stream set {S1,S5} is fixed by this spec;
+changing it creates a new portfolio version, not a retrain.
 
 **Backtest references (spot, test 2021→2026):** {S1,S5} 48.6% win
 [41–57], PF 1.40, +0.207R, DD 11.1%, 142 trades. Semi-clean
@@ -156,6 +182,64 @@ per-fold estimate is PF 1.23. GC transfer PF 1.89 (18 trades).
 Gate 2 pass conditions are the same pre-stated ones below (win
 within CI, PF > 1.2, DD within 1.5x of 11.1%, >= 90% compliance)
 with the 30-trade minimum understood to take ~2.5 years on GC.
+
+### Portfolio H — S1 improved geometry (SPEC ONLY, not wired)
+
+v12 ([BENCHMARK-V12.md](BENCHMARK-V12.md)) pushed the S1 config
+(htfStack+metaMoney partial, 76.7%/30tr/PF 2.95) toward 80%.
+**80% was not hit selection-clean** (validation-selected track:
+71.1%/38tr/PF 2.87; all 7 S1 losers are full stops that never
+reached +0.8R, so no exit tweak flips them). The best improved
+config, **H1**, materially improves PF/expectancy at >= 30 trades
+and is specified here for forward paper confirmation. **H is not
+wired** — wiring is the parent's decision; this section is the
+complete spec.
+
+**Exact rules (H1):**
+
+- Candidate: MSS+displacement FVG (dispK 1.5, size >= 0.1 ATR) on
+  1h candles; decision at first edge touch (touch window <= 20
+  candles); **enter next candle open (edge entry in all regimes)**;
+  stop = FVG zone far edge + 0.1 ATR(touch); min-risk 0.3 ATR;
+  SL-first intrabar; time stop 24 candles.
+- Filter: htfStack (4h EMA50-slope aligned AND 4h BOS aligned AND
+  ATR percentile trailing-500 >= 0.5, causal at touch) AND
+  metaMoney mP p >= tau. Meta: pooled money-label ensemble
+  (GBDT+logistic+RF, Platt on validation; v8 recipe / model v2
+  family). Tau: tuned on validation by the v8 rule (max money-win
+  s.t. >= 20 validation trades and PF > 1, fallbacks disclosed)
+  on data with labelEnd <= H start, then frozen; monthly retrain
+  protocol as for D/E/F (versioned, restarts the evidence clock).
+- Exits: **bank 40% at +1R**, stop to breakeven (entry price)
+  effective the candle after the trigger, **runner (60%) to +3R**;
+  time stop 24 candles (remainder at close). Win = net R > 0 after
+  the 0.30 USD/oz round-trip spread charged once.
+- Account: $10,000 paper, 1% risk/trade, one position at a time
+  (busy rule on [entryTime, exitTime]), trades only from signals
+  whose touch candle closes after the H start timestamp. Log every
+  signal (taken/skipped with reason) in the standard log columns
+  with setup_type `MSS+disp FVG [HTF-H1]`.
+
+**Feed:** live GC=F 1h via the existing paper-forward fetch
+(closed candles only), identical plumbing to A–F. Costs:
+`costR = 0.30 / stopDist`.
+
+**Backtest references (spot, test 2021→2026):** H1 **76.5% win
+[59–88], 34 trades, PF 3.43, +0.598R, DD 2.0%** vs S1 76.7%/30tr/
+PF 2.95/+0.477R; PF > 1 in all six test years (2021 PF 5.68 …
+2025 PF 1.43). H2 (10-candle entry expiry): 78.6%/28tr/PF 3.77 —
+below the 30-trade floor, not the spec. **Semi-clean disclosure:**
+H1's exit geometry (40%/3R) and fixed edge entry were informed by
+v12's baseline-selection analysis on test data, and htfStack
+itself is semi-clean from v8; treat the backtest as a hypothesis.
+The fully selection-clean v12 estimate for the S1 family is the
+validation-selected track (71.1%/PF 2.87/+0.532R).
+
+**Frequency expectation:** ~5.7 trades/year on spot, fewer on GC;
+Gate 2's 30-trade minimum takes ~5+ years. H is a quality
+portfolio (like D/F), not a frequency solution. Gate 2 pass
+conditions: the pre-stated ones below (win within CI, PF > 1.2,
+DD within 1.5x of 2.0%, >= 90% compliance).
 
 ## Costs (stated assumption)
 
@@ -231,6 +315,7 @@ node engine/paper-forward.mjs run     # fetch + process new candles, JSON summar
 node engine/paper-forward.mjs status  # portfolios, open trades, stats, equity curve
 node engine/paper-forward.mjs train   # frozen-model info / retrain (--force, monthly review only)
 node engine/paper-forward.mjs train-v2 # metaMoney model v2 info / retrain (--force, monthly review only)
+node engine/paper-forward.mjs train-stack-f # STACK-F frozen config info / retrain (--force, monthly review only)
 node test-paper.mjs                   # engine tests (causality, idempotency, accounting, busy, no-backfill)
 ```
 

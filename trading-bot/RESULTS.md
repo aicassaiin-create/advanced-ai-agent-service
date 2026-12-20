@@ -6,6 +6,49 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v11 — Non-ICT edge hunt: nine 1h/4h families stacked with R6 (2026-12-20)
+
+**Frequency is solved; edge at frequency is not.** Nine non-ICT
+families (RSI/BB/VWAP mean-reversion, Donchian/Asian range,
+EMA/ADX/weekly momentum, vol-compression; 1h + 4h rows) supply
+**4,124 candidates/year** raw — the ICT ceiling (54.6/yr) is gone —
+and are genuinely independent of R6 (dedupe overlap 0–3%, daily
+correlations −0.09…+0.04). But no family holds PF > 1.1 on test at
+scale: BB-1h/VWAP/Donchian/VOL-1h never cleared the validation
+PF ≥ 1.1 gate; EMA/ADX families are breakeven (PF ≈ 1.00 over
+295–374 trades); RSI fades lose (PF 0.84–0.97). Combined
+validation-selected stack (R6 + eligible families, robust ladder):
+**1,357 trades, 227.5/yr, 40.7% win, PF 0.90, DD 72.8%** —
+validation PFs of 1.26–1.40 collapsed to 0.79–0.87 in 2021–2024
+(winner's curse on 30–120-trade validation samples + regime shift).
+**100+/yr: reached in frequency only. 150–200/yr at PF > 1.2: NOT
+reached** — the fastest test stack holding PF ≥ 1.2 is R6+VOL1 at
+56.2/yr (PF 1.23); max PF at ≥100/yr is R6+WK1 PF 1.18 (109.8/yr);
+even the test-mined greedy frontier holds PF ≥ 1.2 only to 79/yr.
+Best single additions: R6+VOL4 (47.8/yr, PF 1.29), R6+VOL1
+(56.2/yr, PF 1.23). GC transfer of the spot-selected stack:
+159 trades, 108.1/yr, PF 1.23 (directional, short window). Paper
+portfolio G gate (PF > 1.2 at ≥100/yr) **NOT cleared** — no G spec.
+R6 replication exact (142 trades, PF 1.40). Full report:
+BENCHMARK-V11.md.
+
+## v12 — Push S1 76.7% to 80%+ (2026-12-20)
+
+**80% NOT hit selection-clean.** S1 baseline reproduced bit-identical
+(30 trades, 23W/7L, PF 2.95, +0.477R; trade table in
+[BENCHMARK-V12.md](BENCHMARK-V12.md) + model/s1-trades.json). All 7
+losers are full stops that never reached +0.8R, so exit tweaks flip
+**0** trades — the gap is selection, and 8–14-trade validation
+slices cannot select loser filters reliably (per-fold validation
+never chose one). Validation-selected track: **71.1% / 38tr /
+PF 2.87 / +0.532R**. **Best improved config H1** (S1 selection,
+edge entry, 40% @1R → BE → 3R runner): **76.5% [59–88], 34tr,
+PF 3.43, +0.598R, DD 2.0%** — PF +16%, expectancy +25% vs S1,
+PF > 1 in all six test years (semi-clean geometry; forward paper
+portfolio H spec written). H2 (10-candle expiry): 78.6%/28tr
+(below the 30-trade floor). Tau frontier crosses 80% only at
+5–7 trades. Tests: test-v12 33/33; all prior suites green.
+
 ## v10 — Frequency-stacked 1h portfolio vs 150–200 trades/year (2026-12-20)
 
 **150–200 trades/year: INFEASIBLE at 1h.** The all-streams frequency
@@ -22,9 +65,9 @@ was small-sample optimism). ">50% win at PF>1.2" exists only at
 ~5/yr (S1 standalone 76.7%/PF 2.95); at ~24/yr win caps at 48.6%.
 80% in-band NOT hit (band unreachable). GC transfer of {S1,S5}:
 18tr, PF 1.89 (small-n, directional). Paper gate as stated NOT
-cleared (band infeasible); quality candidate gate cleared — spec
-for paper portfolio F written in PAPER-TRADING.md (parent decision;
-live engine untouched). Full report: BENCHMARK-V10.md.
+cleared (band infeasible); quality candidate gate cleared — paper
+portfolio F (R6 {S1,S5}) wired live 2026-12-20T05:39:59Z (see
+Forward paper trading section). Full report: BENCHMARK-V10.md.
 
 ## v9 — Dedicated 15m scalping (2026-12-20)
 
@@ -94,6 +137,20 @@ validation AUC 0.531 pooled / 0.631 GC subset). A–C state/log
 untouched by the addition (hash-verified). D/E are the forward
 confirmation test for the semi-clean htfStack numbers under the
 same Gate-2 criteria (>= 30 trades, PF > 1.2).
+
+**STACK-F added 2026-12-20T05:39:59Z** (v10 R6 {S1,S5} combined
+account): S1 HTF-PARTIAL stream + S5 greedy pure2R filtersOnly
+stream in one $10,000 account — dedupe same-direction entries
+within 2 candles (attributed to S1), concurrency (b) max 2 open
+with per-stream busy, fixed priority S1>S5. S5's greedy filter set
+was recomputed selection-clean at wiring time (spot validation,
+labelEnd <= F start) and frozen in `model/paper-stack-f.json`:
+**{htfCombo}** (validation 26tr PF 1.84; GC validation PF 1.82).
+Backtest reference: v10 spot 48.6% win, PF 1.40, +0.207R, 142
+trades (semi-clean subset; selection-clean PF 1.23); GC frequency
+expectation ~12 trades/year, so Gate 2's 30-trade minimum takes
+~2.5 years on GC alone — F is a quality portfolio, not a frequency
+solution. A–E state/log untouched by the wiring (hash-verified).
 
 ## v7 benchmark (SCALPING: MSS/displacement FVG on gold 5m/15m vs costs) — see BENCHMARK-V7-SCALP.md
 
