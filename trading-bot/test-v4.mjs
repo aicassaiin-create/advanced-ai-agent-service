@@ -4,13 +4,14 @@
 // portfolio busy semantics, tau tuning.
 import { readFileSync } from "node:fs";
 import {
-  buildCryptoEvents, buildGoldSeriesContext, buildGoldEvents, executeSetupStandalone,
+  buildCryptoEvents, buildGoldSeriesContext, buildGoldEvents, buildGoldFvgEvents, executeSetupStandalone,
   FEATURE_NAMES_V4,
 } from "./engine/events-v4.mjs";
 import { executeTrades } from "./engine/ict-xau.mjs";
+import { buildFvgContext, fvgStrategyTrades } from "./engine/fvg-v5.mjs";
 import {
   makeGlobalTimeFolds, makeInnerTimeFolds, trainMetaV4, predictMetaV4,
-  aucScore, tuneTau, goldPortfolio,
+  aucScore, tuneTau, goldPortfolio, fvgPortfolio,
 } from "./engine/meta-v4.mjs";
 import { buildReleaseCalendar, isNewsExposed, firstFriday, cpiApproxDay, nyWallToUtc } from "./engine/news-calendar.mjs";
 import { mulberry32 } from "./engine/model-v2.mjs";
@@ -85,7 +86,7 @@ check("inner folds purged by labelEnd", inner.every((f) => f.fit.every((e) => e.
 const btc = load("BTC-USD-1h-3y.json");
 const { events: btcEv } = buildCryptoEvents("BTC", btc.candles);
 check("crypto events built", btcEv.length > 1000);
-check("feature length 87 everywhere (crypto)", btcEv.every((e) => e.x.length === 87 && e.x.length === FEATURE_NAMES_V4.length));
+check("feature length 109 everywhere (crypto)", FEATURE_NAMES_V4.length === 109 && btcEv.every((e) => e.x.length === 109 && e.x.length === FEATURE_NAMES_V4.length));
 check("features finite (crypto)", btcEv.every((e) => e.x.every(Number.isFinite)));
 check("label == money win (crypto)", btcEv.every((e) => e.outcome.label === (e.outcome.rNet > 0 ? 1 : 0)));
 check("labelEndTime > decisionTime (crypto)", btcEv.every((e) => e.labelEndTime > e.decisionTime));
@@ -100,7 +101,7 @@ const fixedParams = { A: { p: { dispK: 1.5, fvgMinAtr: 0.1, fractalN: 2, targetM
 const { events: goldEv, accounting } = buildGoldEvents(gc.candles, gcCtx, fixedParams);
 check("gold events built", goldEv.length > 50);
 check("gold accounting filled+noTouch+invalid = setups", ["A", "C"].every((s) => accounting[s].filled + accounting[s].noTouch + accounting[s].invalid + accounting[s].droppedFeatures === accounting[s].setups));
-check("feature length 87 (gold)", goldEv.every((e) => e.x.length === 87 && e.x.every(Number.isFinite)));
+check("feature length 109 (gold)", goldEv.every((e) => e.x.length === 109 && e.x.every(Number.isFinite)));
 check("label == money win (gold)", goldEv.every((e) => e.outcome.label === (e.outcome.rNet > 0 ? 1 : 0)));
 check("gold exit reasons valid", goldEv.every((e) => ["tp", "stop", "time"].includes(e.outcome.exitReason)));
 check("gold entry after touch, exit after entry", goldEv.every((e) => e.entryIdx === e.touchIdx + 1 && e.exitIdx >= e.entryIdx));
@@ -151,6 +152,60 @@ const syn2 = synCandles.map((c) => ({ ...c }));
 syn2[12] = { openTime: 12 * H, open: 100, high: 107, low: 96, close: 100, volume: 1 };
 const slFirst = executeSetupStandalone(syn2, synSetup);
 check("SL-first on double touch", slFirst.filled && slFirst.exitReason === "stop" && slFirst.exitIdx === 12);
+
+// ---------- Gold MSS+displacement FVG events ----------
+const { events: fvgEv, accounting: fvgAcc } = buildGoldFvgEvents(gc.candles, gcCtx);
+check("gold FVG events built", fvgEv.length > 20);
+check("FVG accounting sums", fvgAcc.filled + fvgAcc.noTouch + fvgAcc.invalid + fvgAcc.droppedFeatures === fvgAcc.mssDispFvgs);
+check("FVG family purity: MSS+displacement, size>=0.1", fvgEv.every((e) => e.fvgMeta.mssLinked && e.fvgMeta.displacement && e.fvgMeta.sizeAtr >= 0.1));
+check("FVG source/asset", fvgEv.every((e) => e.source === "goldFVG" && e.asset === "GC" && e.tf === "1h"));
+check("FVG feature length 109, finite", fvgEv.every((e) => e.x.length === 109 && e.x.every(Number.isFinite)));
+check("FVG label == money win (1R and 1.5R)", fvgEv.every((e) => e.outcome.label === (e.outcome.rNet > 0 ? 1 : 0) && e.outcome15.label === (e.outcome15.rNet > 0 ? 1 : 0)));
+check("FVG exit reasons valid", fvgEv.every((e) => ["tp", "stop", "time"].includes(e.outcome.exitReason)));
+check("FVG entry after touch, exit after entry", fvgEv.every((e) => e.entryIdx === e.touchIdx + 1 && e.exitIdx >= e.entryIdx && e.touchIdx > e.signalIdx && e.touchIdx - e.signalIdx <= 20));
+check("FVG labelEndTime after exit (purge-safe)", fvgEv.every((e) => e.labelEndTime > e.exitTime && e.labelEndTime > e.decisionTime));
+check("FVG targetR feature = 1", fvgEv.every((e) => e.x[FEATURE_NAMES_V4.indexOf("g_targetR")] === 1));
+check("FVG src one-hot set", fvgEv.every((e) => e.x[FEATURE_NAMES_V4.indexOf("src_goldFVG")] === 1));
+check("FVG block zero for crypto and gold A/C", (() => {
+  const j = FEATURE_NAMES_V4.indexOf("f_dispAtrMult");
+  return btcEv.every((e) => e.x[j] === 0) && goldEv.every((e) => e.x[j] === 0);
+})());
+check("FVG CE depth in [0,1.5], reachedCE consistent", fvgEv.every((e) => {
+  const d = e.x[FEATURE_NAMES_V4.indexOf("f_ceDepth")];
+  return d >= 0 && d <= 1.5 && e.x[FEATURE_NAMES_V4.indexOf("f_reachedCE")] === (d >= 0.5 ? 1 : 0);
+}));
+check("FVG size band one-hot sums to 1", fvgEv.every((e) => ["f_size_lt025", "f_size_025_05", "f_size_05_1", "f_size_gt1"].reduce((s, n) => s + e.x[FEATURE_NAMES_V4.indexOf(n)], 0) === 1));
+check("no IFVG: event side equals FVG side (never flipped)", (() => {
+  const fctx = buildFvgContext(gc.candles, { dispK: 1.5 });
+  const byIdx = new Map(fctx.fvgs.map((f) => [f.idx, f]));
+  return fvgEv.every((e) => byIdx.get(e.signalIdx) && byIdx.get(e.signalIdx).side === e.side);
+})());
+// Standalone outcome matches fvg-v5 strategy trade for the same FVG
+check("FVG outcome matches fvgStrategyTrades (first trade)", (() => {
+  const fctx = buildFvgContext(gc.candles, { dispK: 1.5 });
+  const trades = fvgStrategyTrades(gc.candles, fctx, { mssOnly: true, displacementOnly: true, entryDepth: "edge", targetR: 1 });
+  if (!trades.length) return false;
+  const t0 = trades[0];
+  const ev = fvgEv.find((e) => e.signalIdx === t0.formIdx);
+  return !!ev && ev.entryIdx === t0.entryIdx && ev.exitIdx === t0.exitIdx && Math.abs(ev.outcome.rNet - t0.r) < 1e-9;
+})());
+// Truncation invariance for FVG events
+const { events: fvgTrunc } = buildGoldFvgEvents(truncGc, truncCtx);
+const fvgById = new Map(fvgEv.map((e) => [e.id, e]));
+let fvgOk = true, fvgCompared = 0;
+for (const e of fvgTrunc) {
+  if (e.decisionIdx > 6800) continue;
+  const f = fvgById.get(e.id);
+  if (!f) { fvgOk = false; break; }
+  fvgCompared++;
+  if (JSON.stringify(e.x) !== JSON.stringify(f.x) || e.outcome.rNet !== f.outcome.rNet || e.outcome.label !== f.outcome.label || e.outcome15.rNet !== f.outcome15.rNet) { fvgOk = false; break; }
+}
+check(`FVG truncation invariance (${fvgCompared} events compared)`, fvgOk && fvgCompared > 5);
+// FVG portfolio busy semantics (entryIdx <= busyUntil skipped)
+const mkFvg = (entryIdx, exitIdx, rNet) => ({ entryIdx, exitIdx, signalIdx: entryIdx - 2, decisionTime: entryIdx * H, outcome: { rNet, label: rNet > 0 ? 1 : 0, exitReason: "tp" } });
+const fvgPf = [mkFvg(10, 20, 0.9), mkFvg(20, 30, 0.9), mkFvg(21, 31, -1), mkFvg(22, 32, 0.9)];
+check("fvgPortfolio skips entry at/before previous exit", fvgPortfolio(fvgPf, () => true).trades.length === 2 && fvgPortfolio(fvgPf, () => true).trades[1].entryIdx === 21);
+check("fvgPortfolio rejected candidate does not set busyUntil", fvgPortfolio(fvgPf, (e) => e.entryIdx !== 21).trades.length === 2 && fvgPortfolio(fvgPf, (e) => e.entryIdx !== 21).trades[1].entryIdx === 22);
 
 // ---------- Gold portfolio busy semantics ----------
 const mkGold = (signalIdx, exitIdx, rNet) => ({ signalIdx, exitIdx, decisionTime: signalIdx * H, outcome: { rNet, label: rNet > 0 ? 1 : 0, exitReason: "tp" } });

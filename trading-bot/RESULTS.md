@@ -3,35 +3,55 @@
 > Paper trading only. Education/research tooling, not financial advice.
 > Past backtest performance does not predict future results.
 
-## v4 benchmark (pooled meta-labeling, gold ICT-A primary) — see BENCHMARK-V4.md
+## v4 benchmark (pooled meta-labeling; gold ICT-A + MSS/displacement FVG primary) — see BENCHMARK-V4.md
 
 Pipeline v4 pools candidate events across assets/timeframes (gold ICT-A/C
-on GC=F 1h + v3 crypto primaries on BTC/ETH 1h+4h) under global time
-folds purged by label end time, and asks whether pooling lifts the gold
-ICT-A meta filter. Gold ICT parameters are re-tuned per fold on train
-inner folds only; the ICT-XAU A-noKZ baseline reproduces exactly
-(24 trades, 54.2%, PF 2.05, +0.343R). Headline honest numbers (v4 folds):
+and gold MSS+displacement FVG retraces on GC=F 1h + v3 crypto primaries
+on BTC/ETH 1h+4h) under global time folds purged by label end time, and
+asks whether pooling lifts the gold meta filters. The FVG family (from
+the placebo-controlled FVG study, BENCHMARK-FVG.md: MSS+displacement is
+the real conditional edge, Δ+1.02R vs placebo; IFVG excluded) is a
+primary event family with Phase-1 features; its 1R geometry is primary,
+1.5R a sensitivity. Gold ICT parameters are re-tuned per fold on train
+inner folds only; FVG parameters are the FVG study's frozen ones. The
+ICT-XAU A-noKZ baseline reproduces exactly (24 trades, 54.2%, PF 2.05,
++0.343R). Headline honest numbers (v4 folds):
 
-- **93% target: NOT hit.** Closest honest config (>= 30 trades): gold
-  ICT-A **unfiltered** — 45.2% win [29–62] over 31 trades, PF 1.59,
-  +0.291R/trade. No meta variant beats it on expectancy at >= 30 trades.
-- **Pooling hurts gold, helps crypto ranking.** Gold A test AUC: goldOnly
-  0.571 vs pooled 0.483 vs pooledX3 0.479 (n=31) — crypto-dominated
-  training (gold ≈ 2% of pooled train events) degrades gold ranking;
-  pooled @tau expectancy -0.049R vs unfiltered +0.291R. GoldOnly @tau:
-  46.2%, 13 trades, PF 1.76, +0.322R (marginal lift, tiny sample).
-  On crypto, pooled AUC beats per-asset models on all four asset/TF
-  combos (e.g. ETH-4h 0.592 vs 0.518), and pooled top-5% expectancy
-  beats assetOnly top-5% on 3 of 4 combos — but every crypto config
-  with >= 30 trades remains negative-expectancy after costs.
+- **93% target: NOT hit. 80% milestone: NOT hit.** Closest honest
+  config (>= 30 trades): **gold MSS+disp FVG + pooled meta @tau (1R)** —
+  68.8% win [51–82] over 32 trades, PF 1.75, +0.255R/trade — 11.3 points
+  short of 80% (FVG study's closest was 67.7%, 12.3 short). Best
+  expectancy >= 30 trades: FVG + pooled @tau at 1.5R outcomes —
+  +0.334R (59.4%, PF 1.77, 32 trades).
+- **Pooling is the lever for FVG ranking; gold-only ranking fails.**
+  FVG unfiltered: 62.2% [46–76], 37 trades, PF 1.30, +0.124R. Pooled
+  meta lifts precision to 68.8% at >= 30 trades with PF > 1 (test AUC
+  0.519, n=37). GoldOnly meta *hurts* FVG: 52.4%, 21 trades, PF 0.92,
+  -0.042R (AUC 0.432 — anti-ranking on 37 candidates). PooledX3: 66.7%,
+  30 trades, PF 1.61, +0.219R (AUC 0.450). Ranking skill remains weak
+  in absolute terms — the lift comes from dropping a handful of
+  candidates, and top-20% descriptive precision is 75% on only
+  8 candidates.
+- **Gold ICT-A:** unfiltered 45.2% [29–62], 31 trades, PF 1.59,
+  +0.291R. With FVG events in the training pools: pooledX3 @tau 48.1%,
+  27 trades, PF 1.88, +0.389R; pooled @tau 38.9%, 18 trades, PF 1.51,
+  +0.248R; goldOnly @tau 45.5%, 11 trades, PF 1.76, +0.304R. Test AUC
+  on A stays weak/noisy (goldOnly 0.525, pooled 0.416, pooledX3 0.429;
+  n=31) — expectancy lifts at these counts are within fold noise.
+- **Crypto pooling:** pooled AUC beats per-asset models on all four
+  asset/TF combos (e.g. ETH-4h 0.601 vs 0.533), and pooled top-5%
+  expectancy beats assetOnly top-5% on 3 of 4 combos — but every
+  crypto config with >= 30 trades remains negative-expectancy after
+  costs.
 - **News exclusion (CPI/NFP/FOMC ±30 min):** near-zero effect on gold A —
   exact-calendar (NFP+FOMC) exclusion removes 0 of 31 trades; adding
   approximate CPI removes 2 (which averaged +0.384R). Gold A entries
   rarely land in release windows at 1h resolution.
 - At gold A's observed win/loss sizes (avg win 1.74R / avg loss -0.90R),
   empirical break-even precision is 34.1%; a true 93% win rate would
-  imply PF ≈ 25.7. Observed pooled-meta money precision peaks at 57.1%
-  (top-20% coverage, 7 candidates) — the gap to 93% remains large.
+  imply PF ≈ 25.7. At FVG 1R sizes (avg win 0.87R / avg loss -1.10R),
+  empirical break-even is 55.9%; a true 80% implies PF ≈ 3.2. The gap
+  to both milestones remains large.
 
 Full tables (variants, coverage curves, AUC comparison, per-fold
 stability, news diagnostics): [BENCHMARK-V4.md](BENCHMARK-V4.md).

@@ -22,6 +22,7 @@ import { aggregateCandles } from "./aggregate.mjs";
 import { prepare, generateSetups, executeTrades, tradeMetrics, aggregate4h, sessionsAt } from "./ict-xau.mjs";
 import { makeInnerFolds } from "./folds.mjs";
 import { ema, adx, atr } from "./indicators.mjs";
+import { buildFvgContext, entryTouchIdx, bracketTrade, GC_COSTS } from "./fvg-v5.mjs";
 
 // Feature indices that flip sign with trade side (same set as meta-v3).
 const DIRECTIONAL = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 20, 27, 28, 30, 31, 32, 33, 34]);
@@ -38,7 +39,7 @@ export const FEATURE_NAMES_V4 = [
   "trendAligned", "adxTrendFlag", "squeezeFlag",
   // asset / timeframe / source one-hots
   "asset_GC", "asset_BTC", "asset_ETH", "tf_1h", "tf_4h",
-  "src_goldA", "src_goldC", "src_trend-breakout", "src_pullback", "src_mean-reversion", "src_vol-breakout",
+  "src_goldA", "src_goldC", "src_goldFVG", "src_trend-breakout", "src_pullback", "src_mean-reversion", "src_vol-breakout",
   // gold ICT context (0 for crypto; asset_GC flags presence)
   "g_poolSession", "g_poolEqual", "g_poolRound10", "g_poolRound50", "g_roundPool",
   "g_dispAtrMult", "g_zoneSizeAtr", "g_sweepLag", "g_touchLag", "g_sweepDepthAtr",
@@ -48,6 +49,11 @@ export const FEATURE_NAMES_V4 = [
   // higher-timeframe / daily context (all events)
   "htf_ema50SlopeSide", "htf_adx", "htf_distEma50Atr", "htf_atrPercentile", "htf_trendAligned",
   "d_rangePosFavour", "d_ema200SlopeSide", "d_emaAvail", "d_priorRangeAtr", "d_distOppPriorAtr",
+  // FVG Phase-1 context (goldFVG family; 0 elsewhere, src_goldFVG flags presence)
+  "f_dispAtrMult", "f_sizeAtr", "f_size_lt025", "f_size_025_05", "f_size_05_1", "f_size_gt1",
+  "f_obOverlap", "f_ceDepth", "f_reachedCE", "f_poolSession", "f_poolRound",
+  "f_sweepBefore", "f_sweepSession", "f_bpr", "f_htfAligned", "f_inDiscount", "f_chainDisc",
+  "f_sessKillzone", "f_sessAsian", "f_touchLag", "f_stopDistAtr",
 ];
 
 function donchian(candles, period = 20) {
@@ -203,7 +209,7 @@ function baseAndContext(ctx, i, side, { stopDist, costPerSideTotal }) {
 }
 
 const ASSETS = ["GC", "BTC", "ETH"];
-const SOURCES = ["goldA", "goldC", "trend-breakout", "pullback", "mean-reversion", "vol-breakout"];
+const SOURCES = ["goldA", "goldC", "goldFVG", "trend-breakout", "pullback", "mean-reversion", "vol-breakout"];
 function oneHots(asset, tf, source) {
   return [
     ...ASSETS.map((a) => (asset === a ? 1 : 0)),
@@ -213,12 +219,13 @@ function oneHots(asset, tf, source) {
 }
 
 const GOLD_CTX_LEN = 22;
+const FVG_CTX_LEN = 21;
 const zeros = (n) => new Array(n).fill(0);
 
-function assembleX(ctx, i, side, { asset, tf, source, stopDist, costPerSideTotal, goldCtx = null }) {
+function assembleX(ctx, i, side, { asset, tf, source, stopDist, costPerSideTotal, goldCtx = null, fvgCtx = null }) {
   const bc = baseAndContext(ctx, i, side, { stopDist, costPerSideTotal });
   if (!bc) return null;
-  const x = [...bc.row, ...bc.generic, ...oneHots(asset, tf, source), ...(goldCtx || zeros(GOLD_CTX_LEN)), ...htfBlock(ctx, i, side)];
+  const x = [...bc.row, ...bc.generic, ...oneHots(asset, tf, source), ...(goldCtx || zeros(GOLD_CTX_LEN)), ...htfBlock(ctx, i, side), ...(fvgCtx || zeros(FVG_CTX_LEN))];
   return x.every(Number.isFinite) ? x : null;
 }
 
@@ -473,4 +480,162 @@ export function buildGoldSeriesContext(candles) {
   const htf = aggregate4h(candles);
   const daily = aggregateDailyUtc(candles);
   return buildSeriesContext(candles, { htfCandles: htf, htfMs: 4 * 3600000, dailyCandles: daily });
+}
+
+// ---------- gold MSS+displacement FVG events (FVG deep-research family) ----------
+// Generation logic and parameters are pre-registered from BENCHMARK-FVG.md
+// (engine/fvg-v5.mjs): FVGs with MSS-linked displacement (dispK 1.5), size
+// >= 0.1 ATR, edge entry within 20 candles, stop beyond far zone edge
+// + 0.1*ATR, min-risk 0.3*ATR, time stop 24, GC futures-style costs.
+// Primary geometry 1R (the FVG study's win-rate-favourable, still
+// positive-expectancy geometry); 1.5R outcomes stored for sensitivity.
+// IFVG candidates are excluded (FVG study: -0.50R). Parameters are FIXED
+// (not tuned per fold) — they were frozen by the FVG study's protocol.
+export const FVG_TARGET_R = 1;
+export const FVG_MAX_AGE = 20;
+export const FVG_TIME_STOP = 24;
+
+function fvgGoldBlock(ctx4, fctx, f, touch, stop) {
+  const candles = ctx4.candles;
+  const side = f.side;
+  const atrT = ctx4.aux.atr[touch] || candles[touch].close * 0.002;
+  const close = candles[touch].close;
+  const zoneMid = f.ce;
+  const riskEst = Math.abs(close - stop) || atrT;
+
+  const kind = f.sweepPoolKind || "";
+  const poolSession = ["priorDayHigh", "priorDayLow", "asianHigh", "asianLow", "londonHigh", "londonLow"].includes(kind) ? 1 : 0;
+  const poolEqual = kind === "equalHighs" || kind === "equalLows" ? 1 : 0;
+  const poolRound10 = kind === "round10" ? 1 : 0;
+  const poolRound50 = kind === "round50" ? 1 : 0;
+
+  const mid = candles[f.idx - 1];
+  const atrMid = fctx.atrArr[f.idx - 1] || atrT;
+  const dispAtrMult = clip((side * (mid.close - mid.open)) / atrMid, -3, 5);
+  const zoneSizeAtr = clip((f.hi - f.lo) / atrT, 0, 3);
+  const sweepLag = f.sweepIdx !== null && f.sweepIdx !== undefined ? f.idx - f.sweepIdx : 0;
+  const touchLag = touch - f.idx;
+
+  let sweepDepthAtr = 0;
+  if (f.sweepIdx !== null && f.sweepIdx !== undefined && f.sweepExtreme !== null) {
+    const match = fctx.ctx.sweeps.find((s) => s.idx === f.sweepIdx && (s.side === "long" ? 1 : -1) === side && s.pool.kind === kind);
+    if (match) sweepDepthAtr = clip(Math.abs(f.sweepExtreme - match.pool.level) / atrT, 0, 4);
+  }
+
+  const premDiscFavour = f.inDiscount === true ? 1 : f.inDiscount === false ? 0 : 0.5;
+
+  const pools = fctx.ctx.poolsAt(touch).filter((p) => (side > 0 ? p.side === "high" && p.level > zoneMid : p.side === "low" && p.level < zoneMid));
+  let oppLiqDistR = 6, hasOppLiq = 0;
+  if (pools.length) {
+    const lvl = side > 0 ? Math.min(...pools.map((p) => p.level)) : Math.max(...pools.map((p) => p.level));
+    oppLiqDistR = clip(Math.abs(lvl - close) / riskEst, 0, 6);
+    hasOppLiq = 1;
+  }
+
+  const sess = sessionsAt(candles[touch].openTime);
+  return [
+    poolSession, poolEqual, poolRound10, poolRound50, (poolRound10 || poolRound50) ? 1 : 0,
+    dispAtrMult, zoneSizeAtr, sweepLag, touchLag, sweepDepthAtr,
+    premDiscFavour, oppLiqDistR, hasOppLiq,
+    clip(riskEst / atrT, 0, 6),
+    clip((side * (close - zoneMid)) / atrT, -4, 4),
+    sess.killzone ? 1 : 0, sess.silverBullet ? 1 : 0, sess.asian ? 1 : 0,
+    sess.londonKZ ? 1 : 0, sess.nyAM ? 1 : 0, sess.londonClose ? 1 : 0,
+    FVG_TARGET_R, // targetR (FVG family fixed 1R)
+  ];
+}
+
+// Phase-1 FVG features at the touch candle (all causal: formation context
+// uses candles <= formation; CE depth uses the touch candle itself, the
+// decision point — entry fills next open).
+function fvgPhase1Block(ctx4, fctx, f, touch, stop) {
+  const candles = ctx4.candles;
+  const side = f.side;
+  const atrT = ctx4.aux.atr[touch] || candles[touch].close * 0.002;
+  const close = candles[touch].close;
+  const mid = candles[f.idx - 1];
+  const atrMid = fctx.atrArr[f.idx - 1] || atrT;
+  const dispAtrMult = clip((side * (mid.close - mid.open)) / atrMid, -3, 5);
+  const zoneSize = f.hi - f.lo;
+  const penetration = side > 0 ? f.hi - candles[touch].low : candles[touch].high - f.lo;
+  const ceDepth = zoneSize > 0 ? clip(penetration / zoneSize, 0, 1.5) : 0;
+  const kind = f.sweepPoolKind || "";
+  return [
+    dispAtrMult,
+    clip(f.sizeAtr, 0, 3),
+    f.sizeBand === "<0.25" ? 1 : 0,
+    f.sizeBand === "0.25-0.5" ? 1 : 0,
+    f.sizeBand === "0.5-1" ? 1 : 0,
+    f.sizeBand === ">1" ? 1 : 0,
+    f.obOverlap ? 1 : 0,
+    ceDepth,
+    ceDepth >= 0.5 ? 1 : 0,
+    f.sweepSession ? 1 : 0,
+    (kind === "round10" || kind === "round50") ? 1 : 0,
+    f.sweepBefore ? 1 : 0,
+    f.sweepSession ? 1 : 0,
+    f.bpr ? 1 : 0,
+    f.htfAligned ? 1 : 0,
+    f.inDiscount === true ? 1 : f.inDiscount === false ? 0 : 0.5,
+    f.chainDiscount === true ? 1 : f.chainDiscount === false ? -1 : 0,
+    f.session === "killzone" ? 1 : 0,
+    f.session === "asian" ? 1 : 0,
+    touch - f.idx,
+    clip(Math.abs(close - stop) / atrT, 0, 6),
+  ];
+}
+
+export function buildGoldFvgEvents(candles, ctx4) {
+  const n = candles.length;
+  const fctx = buildFvgContext(candles, { dispK: 1.5 });
+  const events = [];
+  const acc = { mssDispFvgs: 0, filled: 0, noTouch: 0, invalid: 0, droppedFeatures: 0 };
+  for (const f of fctx.fvgs) {
+    if (!(f.mssLinked && f.displacement)) continue;
+    if (f.sizeAtr < 0.1) continue;
+    acc.mssDispFvgs++;
+    const touch = entryTouchIdx(candles, f, "edge", FVG_MAX_AGE);
+    if (touch === null) { acc.noTouch++; continue; }
+    const entryIdx = touch + 1;
+    if (entryIdx + FVG_TIME_STOP >= n) { acc.invalid++; continue; }
+    const aTouch = fctx.atrArr[touch] || f.atr;
+    const stop = f.side === 1 ? f.lo - 0.1 * aTouch : f.hi + 0.1 * aTouch;
+    const t1 = bracketTrade(candles, { entryIdx, side: f.side, stopPrice: stop, targetR: FVG_TARGET_R, timeStop: FVG_TIME_STOP, costs: GC_COSTS, minRisk: 0.3 * aTouch });
+    if (!t1) { acc.invalid++; continue; }
+    const t15 = bracketTrade(candles, { entryIdx, side: f.side, stopPrice: stop, targetR: 1.5, timeStop: FVG_TIME_STOP, costs: GC_COSTS, minRisk: 0.3 * aTouch });
+    const goldCtxBlock = fvgGoldBlock(ctx4, fctx, f, touch, stop);
+    const fvgCtxBlock = fvgPhase1Block(ctx4, fctx, f, touch, stop);
+    const x = assembleX(ctx4, touch, f.side, {
+      asset: "GC", tf: "1h", source: "goldFVG",
+      stopDist: Math.abs(candles[touch].close - stop),
+      costPerSideTotal: GOLD_COST_PER_SIDE, goldCtx: goldCtxBlock, fvgCtx: fvgCtxBlock,
+    });
+    if (!x) { acc.droppedFeatures++; continue; }
+    acc.filled++;
+    const toOutcome = (t) => {
+      const risk = Math.abs(t.entry - t.stopPrice);
+      const rGross = (t.side * (t.exit - t.entry)) / risk;
+      return {
+        label: t.win ? 1 : 0, rNet: t.r, rGross, costR: rGross - t.r,
+        exitReason: t.reason === "target" ? "tp" : t.reason, entryIdx: t.entryIdx, exitIdx: t.exitIdx,
+      };
+    };
+    const labelEndIdx = Math.min(n - 1, f.idx + FVG_MAX_AGE + 1 + FVG_TIME_STOP);
+    events.push({
+      id: `GC-1h-goldFVG-${f.idx}-${f.side}`,
+      asset: "GC", tf: "1h", source: "goldFVG", side: f.side,
+      t: touch,
+      decisionIdx: touch, signalIdx: f.idx, touchIdx: touch,
+      decisionTime: candles[touch].openTime,
+      entryIdx, entryTime: candles[entryIdx].openTime,
+      exitIdx: t1.exitIdx, exitTime: candles[t1.exitIdx].openTime,
+      labelEndTime: candles[labelEndIdx].openTime + 3600000,
+      outcome: toOutcome(t1),
+      outcome15: t15 ? toOutcome(t15) : toOutcome(t1),
+      fvgMeta: { mssLinked: f.mssLinked, displacement: f.displacement, sizeAtr: f.sizeAtr, formIdx: f.idx, sweepPoolKind: f.sweepPoolKind, obOverlap: f.obOverlap, zoneLo: f.lo, zoneHi: f.hi, stop },
+      x,
+    });
+  }
+  events.sort((a, b) => a.decisionTime - b.decisionTime);
+  return { events, accounting: acc };
 }

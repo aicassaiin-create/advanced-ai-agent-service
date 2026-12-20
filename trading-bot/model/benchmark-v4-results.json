@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:51:19.301Z",
+  "generatedAt": "2026-12-20T03:56:50.996Z",
   "reproduction": {
     "trades": 24,
     "winRate": 0.5416666666666666,
@@ -48,33 +48,41 @@
         }
       },
       "trainCounts": {
-        "all": 1877,
-        "gold": 40,
+        "all": 1888,
+        "gold": 51,
         "goldA": 13,
         "crypto": 1837
       },
       "testCounts": {
-        "all": 404,
-        "gold": 22,
-        "goldA": 7
+        "all": 410,
+        "gold": 28,
+        "goldA": 7,
+        "goldFVG": 6
       },
       "variants": {
         "goldOnly": {
-          "trainEvents": 40,
-          "innerFolds": 1,
-          "oofAuc": 0.9166666666666666,
+          "trainEvents": 51,
+          "innerFolds": 2,
+          "oofAuc": 0.85,
           "tauGold": {
             "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
+            "trades": 3,
+            "expectancyR": -0.21717767506726746,
+            "winRate": 0.6666666666666666,
             "fallback": true
           },
           "tauGoldC": {
             "tau": 0.5,
-            "trades": 2,
-            "expectancyR": -0.7869393939589591,
-            "winRate": 0.5,
+            "trades": 3,
+            "expectancyR": -0.8886423312774241,
+            "winRate": 0.3333333333333333,
+            "fallback": true
+          },
+          "tauFvg": {
+            "tau": 0.5,
+            "trades": 5,
+            "expectancyR": -0.7368255122280001,
+            "winRate": 0.2,
             "fallback": true
           },
           "tauCrypto": {
@@ -84,39 +92,48 @@
             "winRate": null,
             "fallback": true
           },
-          "testAucGoldA": 0.7
+          "testAucGoldA": 0.4,
+          "testAucGoldFvg": 0.375
         },
         "pooled": {
-          "trainEvents": 1877,
+          "trainEvents": 1888,
           "innerFolds": 3,
-          "oofAuc": 0.5572848861685935,
+          "oofAuc": 0.5559055723094063,
           "tauGold": {
-            "tau": 0.3,
-            "trades": 13,
-            "expectancyR": -0.43679229073473347,
-            "winRate": 0.3076923076923077,
+            "tau": 0.45,
+            "trades": 8,
+            "expectancyR": -0.4294758282129864,
+            "winRate": 0.375,
             "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.3,
-            "trades": 27,
-            "expectancyR": -0.27609007119219175,
-            "winRate": 0.37037037037037035,
+            "tau": 0.4,
+            "trades": 16,
+            "expectancyR": -0.22852390847453397,
+            "winRate": 0.375,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.45,
+            "trades": 9,
+            "expectancyR": -0.3647675994858963,
+            "winRate": 0.4444444444444444,
             "fallback": false
           },
           "tauCrypto": {
-            "tau": 0.525,
-            "trades": 19,
-            "expectancyR": 0.14448588386668115,
-            "winRate": 0.5789473684210527,
+            "tau": 0.475,
+            "trades": 92,
+            "expectancyR": 0.11764468388565957,
+            "winRate": 0.5434782608695652,
             "fallback": false
           },
-          "testAucGoldA": 0.8
+          "testAucGoldA": 0.8,
+          "testAucGoldFvg": 0.5
         },
         "pooledX3": {
-          "trainEvents": 1877,
+          "trainEvents": 1888,
           "innerFolds": 3,
-          "oofAuc": 0.5563068752226432,
+          "oofAuc": 0.5548395151841109,
           "tauGold": {
             "tau": 0.3,
             "trades": 13,
@@ -125,62 +142,70 @@
             "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.35,
-            "trades": 26,
-            "expectancyR": -0.2441031897537096,
-            "winRate": 0.38461538461538464,
+            "tau": 0.375,
+            "trades": 20,
+            "expectancyR": -0.14394127442335858,
+            "winRate": 0.4,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.45,
+            "trades": 10,
+            "expectancyR": -0.4265445194834719,
+            "winRate": 0.4,
             "fallback": false
           },
           "tauCrypto": {
-            "tau": 0.525,
-            "trades": 17,
-            "expectancyR": 0.16885867614909308,
-            "winRate": 0.5882352941176471,
+            "tau": 0.475,
+            "trades": 88,
+            "expectancyR": 0.06404626492609376,
+            "winRate": 0.5227272727272727,
             "fallback": false
           },
-          "testAucGoldA": 0.8
+          "testAucGoldA": 0.7,
+          "testAucGoldFvg": 0.5
         },
         "assetOnly-BTC-1h": {
           "trainEvents": 656,
-          "oofAuc": 0.5252530536447572,
+          "oofAuc": 0.5312164883739178,
           "tau": {
             "tau": 0.45,
-            "trades": 105,
-            "expectancyR": -0.14294609790626173,
-            "winRate": 0.47619047619047616,
+            "trades": 123,
+            "expectancyR": -0.1357669854736789,
+            "winRate": 0.4796747967479675,
             "fallback": false
           }
         },
         "assetOnly-BTC-4h": {
           "trainEvents": 246,
-          "oofAuc": 0.5824657534246576,
+          "oofAuc": 0.5888584474885845,
           "tau": {
             "tau": 0.475,
-            "trades": 90,
-            "expectancyR": 0.20237631019189714,
-            "winRate": 0.5777777777777777,
+            "trades": 89,
+            "expectancyR": 0.22202221335444533,
+            "winRate": 0.5842696629213483,
             "fallback": false
           }
         },
         "assetOnly-ETH-1h": {
           "trainEvents": 701,
-          "oofAuc": 0.5960393719240684,
+          "oofAuc": 0.5890086711975627,
           "tau": {
-            "tau": 0.475,
-            "trades": 60,
-            "expectancyR": 0.15625644494832808,
-            "winRate": 0.55,
+            "tau": 0.5,
+            "trades": 25,
+            "expectancyR": 0.3824046705586159,
+            "winRate": 0.64,
             "fallback": false
           }
         },
         "assetOnly-ETH-4h": {
           "trainEvents": 234,
-          "oofAuc": 0.5712087912087912,
+          "oofAuc": 0.5716483516483516,
           "tau": {
-            "tau": 0.425,
-            "trades": 15,
-            "expectancyR": 0.13696616145611648,
-            "winRate": 0.4666666666666667,
+            "tau": 0.4,
+            "trades": 25,
+            "expectancyR": 0.035343510287536455,
+            "winRate": 0.44,
             "fallback": false
           }
         }
@@ -221,33 +246,41 @@
         }
       },
       "trainCounts": {
-        "all": 2248,
-        "gold": 34,
+        "all": 2265,
+        "gold": 51,
         "goldA": 14,
         "crypto": 2214
       },
       "testCounts": {
-        "all": 357,
-        "gold": 14,
-        "goldA": 9
+        "all": 365,
+        "gold": 22,
+        "goldA": 9,
+        "goldFVG": 8
       },
       "variants": {
         "goldOnly": {
-          "trainEvents": 34,
-          "innerFolds": 0,
-          "oofAuc": null,
+          "trainEvents": 51,
+          "innerFolds": 1,
+          "oofAuc": 0.5666666666666667,
           "tauGold": {
             "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
+            "trades": 1,
+            "expectancyR": -0.8233591336482393,
+            "winRate": 0,
             "fallback": true
           },
           "tauGoldC": {
             "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
+            "trades": 1,
+            "expectancyR": 1.7811157691466935,
+            "winRate": 1,
+            "fallback": true
+          },
+          "tauFvg": {
+            "tau": 0.5,
+            "trades": 2,
+            "expectancyR": -0.10017811783947023,
+            "winRate": 0.5,
             "fallback": true
           },
           "tauCrypto": {
@@ -257,103 +290,120 @@
             "winRate": null,
             "fallback": true
           },
-          "testAucGoldA": 0.7777777777777778
+          "testAucGoldA": 0.8333333333333334,
+          "testAucGoldFvg": 0.7142857142857143
         },
         "pooled": {
-          "trainEvents": 2248,
+          "trainEvents": 2265,
           "innerFolds": 3,
-          "oofAuc": 0.5632380177982563,
+          "oofAuc": 0.559269948158837,
           "tauGold": {
             "tau": 0.375,
-            "trades": 9,
-            "expectancyR": -0.3744677777640511,
-            "winRate": 0.4444444444444444,
+            "trades": 10,
+            "expectancyR": -0.3816768076934499,
+            "winRate": 0.4,
             "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.35,
+            "tau": 0.3,
             "trades": 19,
             "expectancyR": -0.16425768732926696,
             "winRate": 0.3684210526315789,
             "fallback": false
           },
-          "tauCrypto": {
-            "tau": 0.5,
-            "trades": 43,
-            "expectancyR": 0.41036116234907644,
-            "winRate": 0.6511627906976745,
+          "tauFvg": {
+            "tau": 0.325,
+            "trades": 15,
+            "expectancyR": -0.3864112047802047,
+            "winRate": 0.4,
             "fallback": false
           },
-          "testAucGoldA": 0.4444444444444444
+          "tauCrypto": {
+            "tau": 0.5,
+            "trades": 20,
+            "expectancyR": 0.3849375503802278,
+            "winRate": 0.65,
+            "fallback": false
+          },
+          "testAucGoldA": 0.3333333333333333,
+          "testAucGoldFvg": 1
         },
         "pooledX3": {
-          "trainEvents": 2248,
+          "trainEvents": 2265,
           "innerFolds": 3,
-          "oofAuc": 0.5617585942087907,
+          "oofAuc": 0.5589960451071562,
           "tauGold": {
-            "tau": 0.4,
-            "trades": 9,
-            "expectancyR": -0.3744677777640511,
-            "winRate": 0.4444444444444444,
+            "tau": 0.325,
+            "trades": 12,
+            "expectancyR": -0.4118229720174246,
+            "winRate": 0.4166666666666667,
             "fallback": false
           },
           "tauGoldC": {
             "tau": 0.3,
-            "trades": 20,
-            "expectancyR": -0.32124429384990955,
-            "winRate": 0.35,
+            "trades": 19,
+            "expectancyR": -0.16425768732926696,
+            "winRate": 0.3684210526315789,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.3,
+            "trades": 14,
+            "expectancyR": -0.4770290316278305,
+            "winRate": 0.35714285714285715,
             "fallback": false
           },
           "tauCrypto": {
             "tau": 0.5,
-            "trades": 38,
-            "expectancyR": 0.43422370573762714,
-            "winRate": 0.6578947368421053,
+            "trades": 21,
+            "expectancyR": 0.43701252086702674,
+            "winRate": 0.6666666666666666,
             "fallback": false
           },
-          "testAucGoldA": 0.6111111111111112
+          "testAucGoldA": 0.5555555555555556,
+          "testAucGoldFvg": 1
         },
         "assetOnly-BTC-1h": {
           "trainEvents": 793,
-          "oofAuc": 0.527177812858783,
+          "oofAuc": 0.5269984213547646,
           "tau": {
-            "tau": 0.475,
-            "trades": 19,
-            "expectancyR": 0.10371574272192503,
-            "winRate": 0.5789473684210527,
+            "tau": 0.425,
+            "trades": 357,
+            "expectancyR": -0.2717565357220649,
+            "winRate": 0.4481792717086835,
             "fallback": false
           }
         },
         "assetOnly-BTC-4h": {
           "trainEvents": 307,
-          "oofAuc": 0.5845370589628226,
+          "oofAuc": 0.5805114847264977,
           "tau": {
-            "tau": 0.5,
-            "trades": 38,
-            "expectancyR": 0.1632013131746378,
-            "winRate": 0.5263157894736842,
+            "tau": 0.475,
+            "trades": 51,
+            "expectancyR": 0.11260415234178048,
+            "winRate": 0.5294117647058824,
             "fallback": false
           }
         },
         "assetOnly-ETH-1h": {
           "trainEvents": 833,
-          "oofAuc": 0.5691075818991295,
+          "oofAuc": 0.5603030101667885,
           "tau": {
             "tau": 0.5,
-            "trades": 17,
-            "expectancyR": 0.09883082775042797,
-            "winRate": 0.5294117647058824,
+            "trades": 16,
+            "expectancyR": 0.512658267189578,
+            "winRate": 0.6875,
             "fallback": false
           }
         },
         "assetOnly-ETH-4h": {
           "trainEvents": 281,
-          "oofAuc": 0.591747146619842,
+          "oofAuc": 0.5921861281826163,
           "tau": {
             "tau": 0.475,
-            "trades": 20,
-            "expectancyR": 0.5696409045199788,
-            "winRate": 0.65,
+            "trades": 25,
+            "expectancyR": 0.3880199993175363,
+            "winRate": 0.6,
             "fallback": false
           }
         }
@@ -394,33 +444,41 @@
         }
       },
       "trainCounts": {
-        "all": 2609,
-        "gold": 47,
+        "all": 2633,
+        "gold": 71,
         "goldA": 22,
         "crypto": 2562
       },
       "testCounts": {
-        "all": 394,
-        "gold": 10,
-        "goldA": 4
+        "all": 399,
+        "gold": 15,
+        "goldA": 4,
+        "goldFVG": 5
       },
       "variants": {
         "goldOnly": {
-          "trainEvents": 47,
-          "innerFolds": 1,
-          "oofAuc": 0.5333333333333333,
+          "trainEvents": 71,
+          "innerFolds": 2,
+          "oofAuc": 0.5904761904761905,
           "tauGold": {
             "tau": 0.5,
-            "trades": 1,
-            "expectancyR": 1.9550893736962465,
-            "winRate": 1,
+            "trades": 6,
+            "expectancyR": 0.9480459718819717,
+            "winRate": 0.6666666666666666,
             "fallback": true
           },
           "tauGoldC": {
             "tau": 0.5,
-            "trades": 2,
-            "expectancyR": -1.1102384448677607,
-            "winRate": 0,
+            "trades": 4,
+            "expectancyR": -0.46516453909596084,
+            "winRate": 0.25,
+            "fallback": true
+          },
+          "tauFvg": {
+            "tau": 0.5,
+            "trades": 6,
+            "expectancyR": 0.5297427841475978,
+            "winRate": 0.8333333333333334,
             "fallback": true
           },
           "tauCrypto": {
@@ -430,103 +488,120 @@
             "winRate": null,
             "fallback": true
           },
-          "testAucGoldA": 0.5
+          "testAucGoldA": 0.75,
+          "testAucGoldFvg": 0.5
         },
         "pooled": {
-          "trainEvents": 2609,
+          "trainEvents": 2633,
           "innerFolds": 3,
-          "oofAuc": 0.5763901111547366,
+          "oofAuc": 0.5746044898801324,
           "tauGold": {
             "tau": 0.3,
-            "trades": 19,
-            "expectancyR": 0.02226938918631977,
-            "winRate": 0.47368421052631576,
+            "trades": 22,
+            "expectancyR": 0.00486196651839618,
+            "winRate": 0.45454545454545453,
             "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.4,
-            "trades": 8,
-            "expectancyR": -0.13758820698797142,
-            "winRate": 0.375,
+            "tau": 0.375,
+            "trades": 10,
+            "expectancyR": -0.301106998837803,
+            "winRate": 0.3,
             "fallback": false
           },
-          "tauCrypto": {
-            "tau": 0.5,
-            "trades": 27,
-            "expectancyR": 0.38988370901305247,
-            "winRate": 0.6296296296296297,
-            "fallback": false
-          },
-          "testAucGoldA": 1
-        },
-        "pooledX3": {
-          "trainEvents": 2609,
-          "innerFolds": 3,
-          "oofAuc": 0.5754610010695766,
-          "tauGold": {
-            "tau": 0.35,
-            "trades": 8,
-            "expectancyR": -0.20506203802951373,
-            "winRate": 0.5,
-            "fallback": false
-          },
-          "tauGoldC": {
+          "tauFvg": {
             "tau": 0.325,
-            "trades": 17,
-            "expectancyR": -0.19634633047174624,
-            "winRate": 0.35294117647058826,
+            "trades": 20,
+            "expectancyR": -0.07768286393238777,
+            "winRate": 0.55,
             "fallback": false
           },
           "tauCrypto": {
             "tau": 0.475,
-            "trades": 68,
-            "expectancyR": 0.32162899175953646,
-            "winRate": 0.6176470588235294,
+            "trades": 46,
+            "expectancyR": 0.3733345802785831,
+            "winRate": 0.6304347826086957,
             "fallback": false
           },
-          "testAucGoldA": 0.75
+          "testAucGoldA": 1,
+          "testAucGoldFvg": 0.3333333333333333
+        },
+        "pooledX3": {
+          "trainEvents": 2633,
+          "innerFolds": 3,
+          "oofAuc": 0.5709854974076367,
+          "tauGold": {
+            "tau": 0.3,
+            "trades": 18,
+            "expectancyR": -0.08018954579223131,
+            "winRate": 0.4444444444444444,
+            "fallback": false
+          },
+          "tauGoldC": {
+            "tau": 0.3,
+            "trades": 21,
+            "expectancyR": -0.25435109280912344,
+            "winRate": 0.3333333333333333,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.325,
+            "trades": 17,
+            "expectancyR": -0.12958085704735584,
+            "winRate": 0.5294117647058824,
+            "fallback": false
+          },
+          "tauCrypto": {
+            "tau": 0.475,
+            "trades": 34,
+            "expectancyR": 0.27088100258793424,
+            "winRate": 0.5882352941176471,
+            "fallback": false
+          },
+          "testAucGoldA": 0.75,
+          "testAucGoldFvg": 0.3333333333333333
         },
         "assetOnly-BTC-1h": {
           "trainEvents": 918,
-          "oofAuc": 0.5394941529878768,
+          "oofAuc": 0.5386224654007081,
           "tau": {
-            "tau": 0.475,
-            "trades": 22,
-            "expectancyR": -0.12069277475592287,
-            "winRate": 0.5,
+            "tau": 0.45,
+            "trades": 115,
+            "expectancyR": -0.049460646708886856,
+            "winRate": 0.5304347826086957,
             "fallback": false
           }
         },
         "assetOnly-BTC-4h": {
           "trainEvents": 355,
-          "oofAuc": 0.5340266374749133,
+          "oofAuc": 0.5273672687465791,
           "tau": {
-            "tau": 0.4,
-            "trades": 136,
-            "expectancyR": -0.061920900650754014,
-            "winRate": 0.4411764705882353,
+            "tau": 0.425,
+            "trades": 42,
+            "expectancyR": 0.07421205314901318,
+            "winRate": 0.5,
             "fallback": false
           }
         },
         "assetOnly-ETH-1h": {
           "trainEvents": 958,
-          "oofAuc": 0.5485475172975173,
+          "oofAuc": 0.5607702482702482,
           "tau": {
-            "tau": 0.45,
-            "trades": 33,
-            "expectancyR": 0.13985646636611931,
-            "winRate": 0.5454545454545454,
+            "tau": 0.475,
+            "trades": 15,
+            "expectancyR": 0.29815777905402086,
+            "winRate": 0.6,
             "fallback": false
           }
         },
         "assetOnly-ETH-4h": {
           "trainEvents": 331,
-          "oofAuc": 0.5619198312236287,
+          "oofAuc": 0.5683544303797469,
           "tau": {
             "tau": 0.45,
-            "trades": 15,
-            "expectancyR": 0.13641281720033005,
-            "winRate": 0.4666666666666667,
+            "trades": 21,
+            "expectancyR": 0.13699463252224958,
+            "winRate": 0.47619047619047616,
             "fallback": false
           }
         }
@@ -567,80 +642,62 @@
         }
       },
       "trainCounts": {
-        "all": 2982,
-        "gold": 37,
+        "all": 3012,
+        "gold": 67,
         "goldA": 27,
         "crypto": 2945
       },
       "testCounts": {
-        "all": 365,
-        "gold": 10,
-        "goldA": 8
+        "all": 377,
+        "gold": 22,
+        "goldA": 8,
+        "goldFVG": 12
       },
       "variants": {
         "goldOnly": {
-          "trainEvents": 37,
-          "innerFolds": 0,
-          "oofAuc": null,
+          "trainEvents": 67,
+          "innerFolds": 2,
+          "oofAuc": 0.63125,
           "tauGold": {
             "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
+            "trades": 5,
+            "expectancyR": 1.5191211159086564,
+            "winRate": 0.8,
             "fallback": true
           },
           "tauGoldC": {
             "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
+            "trades": 2,
+            "expectancyR": 1.8510570790175984,
+            "winRate": 1,
             "fallback": true
           },
-          "tauCrypto": {
-            "tau": 0.5,
-            "trades": 0,
-            "expectancyR": null,
-            "winRate": null,
-            "fallback": true
-          },
-          "testAucGoldA": 0.4
-        },
-        "pooled": {
-          "trainEvents": 2982,
-          "innerFolds": 3,
-          "oofAuc": 0.5665756393076712,
-          "tauGold": {
+          "tauFvg": {
             "tau": 0.3,
-            "trades": 26,
-            "expectancyR": 0.24628452022469788,
-            "winRate": 0.5,
-            "fallback": false
-          },
-          "tauGoldC": {
-            "tau": 0.35,
             "trades": 8,
-            "expectancyR": 0.9796917081119801,
+            "expectancyR": 0.40287039984324113,
             "winRate": 0.75,
             "fallback": false
           },
           "tauCrypto": {
-            "tau": 0.475,
-            "trades": 34,
-            "expectancyR": 0.1676583138993974,
-            "winRate": 0.5588235294117647,
-            "fallback": false
+            "tau": 0.5,
+            "trades": 0,
+            "expectancyR": null,
+            "winRate": null,
+            "fallback": true
           },
-          "testAucGoldA": 0.7333333333333333
+          "testAucGoldA": 0.3333333333333333,
+          "testAucGoldFvg": 0.37037037037037035
         },
-        "pooledX3": {
-          "trainEvents": 2982,
+        "pooled": {
+          "trainEvents": 3012,
           "innerFolds": 3,
-          "oofAuc": 0.5653111533908668,
+          "oofAuc": 0.5582051399561062,
           "tauGold": {
             "tau": 0.3,
-            "trades": 26,
-            "expectancyR": 0.24628452022469788,
-            "winRate": 0.5,
+            "trades": 27,
+            "expectancyR": 0.1955747689382679,
+            "winRate": 0.48148148148148145,
             "fallback": false
           },
           "tauGoldC": {
@@ -650,56 +707,99 @@
             "winRate": 0.7,
             "fallback": false
           },
-          "tauCrypto": {
-            "tau": 0.475,
-            "trades": 30,
-            "expectancyR": 0.21349716328026508,
-            "winRate": 0.5666666666666667,
+          "tauFvg": {
+            "tau": 0.325,
+            "trades": 29,
+            "expectancyR": -0.055990314896146656,
+            "winRate": 0.5517241379310345,
             "fallback": false
           },
-          "testAucGoldA": 0.6
+          "tauCrypto": {
+            "tau": 0.475,
+            "trades": 20,
+            "expectancyR": 0.030316711887059665,
+            "winRate": 0.5,
+            "fallback": false
+          },
+          "testAucGoldA": 0.6,
+          "testAucGoldFvg": 0.48148148148148145
+        },
+        "pooledX3": {
+          "trainEvents": 3012,
+          "innerFolds": 3,
+          "oofAuc": 0.5546737752249431,
+          "tauGold": {
+            "tau": 0.3,
+            "trades": 27,
+            "expectancyR": 0.1955747689382679,
+            "winRate": 0.48148148148148145,
+            "fallback": false
+          },
+          "tauGoldC": {
+            "tau": 0.3,
+            "trades": 10,
+            "expectancyR": 0.6131161444629801,
+            "winRate": 0.7,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.325,
+            "trades": 27,
+            "expectancyR": 0.02546997188967098,
+            "winRate": 0.5925925925925926,
+            "fallback": false
+          },
+          "tauCrypto": {
+            "tau": 0.45,
+            "trades": 65,
+            "expectancyR": 0.12433591037163103,
+            "winRate": 0.5384615384615384,
+            "fallback": false
+          },
+          "testAucGoldA": 0.6,
+          "testAucGoldFvg": 0.4074074074074074
         },
         "assetOnly-BTC-1h": {
           "trainEvents": 1056,
-          "oofAuc": 0.5208744026669694,
+          "oofAuc": 0.5231140789976159,
           "tau": {
             "tau": 0.425,
-            "trades": 52,
-            "expectancyR": -0.24714409741083257,
-            "winRate": 0.4423076923076923,
+            "trades": 49,
+            "expectancyR": -0.2794610315794817,
+            "winRate": 0.42857142857142855,
             "fallback": false
           }
         },
         "assetOnly-BTC-4h": {
           "trainEvents": 405,
-          "oofAuc": 0.5458781362007169,
+          "oofAuc": 0.5586379928315413,
           "tau": {
             "tau": 0.425,
-            "trades": 17,
-            "expectancyR": 0.1596904512401208,
-            "winRate": 0.5294117647058824,
+            "trades": 22,
+            "expectancyR": 0.16844207153652196,
+            "winRate": 0.5454545454545454,
             "fallback": false
           }
         },
         "assetOnly-ETH-1h": {
           "trainEvents": 1100,
-          "oofAuc": 0.5660905349794239,
+          "oofAuc": 0.5546840958605664,
           "tau": {
-            "tau": 0.475,
-            "trades": 17,
-            "expectancyR": -0.025580677430529556,
-            "winRate": 0.47058823529411764,
+            "tau": 0.45,
+            "trades": 21,
+            "expectancyR": -0.006491779714563754,
+            "winRate": 0.47619047619047616,
             "fallback": false
           }
         },
         "assetOnly-ETH-4h": {
           "trainEvents": 384,
-          "oofAuc": 0.5965988507532225,
+          "oofAuc": 0.6008697002640162,
           "tau": {
-            "tau": 0.525,
-            "trades": 18,
-            "expectancyR": 0.2736358800978156,
-            "winRate": 0.5555555555555556,
+            "tau": 0.475,
+            "trades": 47,
+            "expectancyR": 0.25786016469760015,
+            "winRate": 0.5531914893617021,
             "fallback": false
           }
         }
@@ -740,34 +840,42 @@
         }
       },
       "trainCounts": {
-        "all": 3351,
-        "gold": 51,
+        "all": 3393,
+        "gold": 93,
         "goldA": 35,
         "crypto": 3300
       },
       "testCounts": {
-        "all": 346,
-        "gold": 7,
-        "goldA": 3
+        "all": 352,
+        "gold": 13,
+        "goldA": 3,
+        "goldFVG": 6
       },
       "variants": {
         "goldOnly": {
-          "trainEvents": 51,
-          "innerFolds": 1,
-          "oofAuc": 0.6071428571428571,
+          "trainEvents": 93,
+          "innerFolds": 3,
+          "oofAuc": 0.517379679144385,
           "tauGold": {
-            "tau": 0.5,
-            "trades": 3,
-            "expectancyR": 0.17215738684648665,
-            "winRate": 0.3333333333333333,
-            "fallback": true
+            "tau": 0.6,
+            "trades": 12,
+            "expectancyR": 0.8468502135513872,
+            "winRate": 0.5833333333333334,
+            "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.5,
-            "trades": 2,
-            "expectancyR": 0.19106936574230404,
+            "tau": 0.3,
+            "trades": 8,
+            "expectancyR": 0.24253628986549128,
             "winRate": 0.5,
-            "fallback": true
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.3,
+            "trades": 26,
+            "expectancyR": 0.3377130704961079,
+            "winRate": 0.7307692307692307,
+            "fallback": false
           },
           "tauCrypto": {
             "tau": 0.5,
@@ -776,103 +884,120 @@
             "winRate": null,
             "fallback": true
           },
-          "testAucGoldA": 1
+          "testAucGoldA": 1,
+          "testAucGoldFvg": 0.5
         },
         "pooled": {
-          "trainEvents": 3351,
+          "trainEvents": 3393,
           "innerFolds": 3,
-          "oofAuc": 0.551686549300011,
+          "oofAuc": 0.5495025476809055,
           "tauGold": {
-            "tau": 0.4,
-            "trades": 9,
-            "expectancyR": 0.6210130722626741,
-            "winRate": 0.6666666666666666,
+            "tau": 0.3,
+            "trades": 35,
+            "expectancyR": 0.20266855425575228,
+            "winRate": 0.45714285714285713,
             "fallback": false
           },
           "tauGoldC": {
             "tau": 0.375,
-            "trades": 11,
-            "expectancyR": 0.37818644530775347,
-            "winRate": 0.6363636363636364,
+            "trades": 14,
+            "expectancyR": 0.24305681147906336,
+            "winRate": 0.5714285714285714,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.35,
+            "trades": 37,
+            "expectancyR": 0.04118092143149539,
+            "winRate": 0.5945945945945946,
             "fallback": false
           },
           "tauCrypto": {
             "tau": 0.45,
-            "trades": 47,
-            "expectancyR": -0.0491742954753874,
-            "winRate": 0.46808510638297873,
+            "trades": 36,
+            "expectancyR": -0.0961430485153319,
+            "winRate": 0.4444444444444444,
             "fallback": false
           },
-          "testAucGoldA": 0
+          "testAucGoldA": 0,
+          "testAucGoldFvg": 0.75
         },
         "pooledX3": {
-          "trainEvents": 3351,
+          "trainEvents": 3393,
           "innerFolds": 3,
-          "oofAuc": 0.5553187340664082,
+          "oofAuc": 0.54521076269309,
           "tauGold": {
-            "tau": 0.4,
-            "trades": 10,
-            "expectancyR": 0.4747568963829358,
-            "winRate": 0.6,
+            "tau": 0.3,
+            "trades": 35,
+            "expectancyR": 0.20266855425575228,
+            "winRate": 0.45714285714285713,
             "fallback": false
           },
           "tauGoldC": {
-            "tau": 0.375,
-            "trades": 10,
-            "expectancyR": 0.2579536928645914,
-            "winRate": 0.6,
+            "tau": 0.3,
+            "trades": 16,
+            "expectancyR": 0.22150464537971415,
+            "winRate": 0.5625,
+            "fallback": false
+          },
+          "tauFvg": {
+            "tau": 0.3,
+            "trades": 42,
+            "expectancyR": 0.04077950222059724,
+            "winRate": 0.5952380952380952,
             "fallback": false
           },
           "tauCrypto": {
             "tau": 0.45,
-            "trades": 49,
-            "expectancyR": -0.04126156469220036,
-            "winRate": 0.46938775510204084,
+            "trades": 18,
+            "expectancyR": 0.042026822888424804,
+            "winRate": 0.5,
             "fallback": false
           },
-          "testAucGoldA": 0
+          "testAucGoldA": 0,
+          "testAucGoldFvg": 0.625
         },
         "assetOnly-BTC-1h": {
           "trainEvents": 1185,
-          "oofAuc": 0.5072900498662528,
+          "oofAuc": 0.5058700175027245,
           "tau": {
-            "tau": 0.375,
-            "trades": 710,
-            "expectancyR": -0.3759050212695204,
-            "winRate": 0.39859154929577467,
+            "tau": 0.4,
+            "trades": 227,
+            "expectancyR": -0.37510354840723786,
+            "winRate": 0.40969162995594716,
             "fallback": false
           }
         },
         "assetOnly-BTC-4h": {
           "trainEvents": 450,
-          "oofAuc": 0.5189990732159406,
+          "oofAuc": 0.5168558850787767,
           "tau": {
-            "tau": 0.375,
-            "trades": 209,
-            "expectancyR": -0.21168975638174864,
-            "winRate": 0.3923444976076555,
+            "tau": 0.4,
+            "trades": 47,
+            "expectancyR": -0.15445665051271432,
+            "winRate": 0.40425531914893614,
             "fallback": false
           }
         },
         "assetOnly-ETH-1h": {
           "trainEvents": 1235,
-          "oofAuc": 0.537565850635265,
+          "oofAuc": 0.5396575766966223,
           "tau": {
             "tau": 0.425,
-            "trades": 19,
-            "expectancyR": -0.13966174310342533,
-            "winRate": 0.42105263157894735,
+            "trades": 21,
+            "expectancyR": -0.041427211579205404,
+            "winRate": 0.47619047619047616,
             "fallback": false
           }
         },
         "assetOnly-ETH-4h": {
           "trainEvents": 430,
-          "oofAuc": 0.5493881118881119,
+          "oofAuc": 0.5582542457542458,
           "tau": {
-            "tau": 0.45,
-            "trades": 25,
-            "expectancyR": 0.11847729270118978,
-            "winRate": 0.48,
+            "tau": 0.475,
+            "trades": 19,
+            "expectancyR": 0.3214610812994705,
+            "winRate": 0.5789473684210527,
             "fallback": false
           }
         }
@@ -900,175 +1025,175 @@
       "tpRate": 0.3870967741935484
     },
     "A + goldOnly meta @tau": {
-      "trades": 13,
-      "wins": 6,
-      "winRate": 0.46153846153846156,
+      "trades": 11,
+      "wins": 5,
+      "winRate": 0.45454545454545453,
       "winRateCI95": [
-        0.232,
-        0.709
+        0.213,
+        0.72
       ],
-      "selectivityCandlesPct": 0.15537229592446516,
-      "selectivityCandidatesPct": 41.935483870967744,
-      "profitFactor": 1.7615608451142475,
-      "expectancyR": 0.32223370047990596,
-      "avgWinR": 1.6149389231302447,
-      "avgLossR": -0.7857993475060984,
-      "sumR": 4.189038106238778,
-      "totalReturnPct": 4.154994982134919,
-      "maxDrawdownPct": 3.4967808263893354,
-      "tpRate": 0.38461538461538464
+      "selectivityCandlesPct": 0.13146886578223976,
+      "selectivityCandidatesPct": 35.483870967741936,
+      "profitFactor": 1.7620619686131875,
+      "expectancyR": 0.3044591855545357,
+      "avgWinR": 1.5487547505370682,
+      "avgLossR": -0.7324537852642413,
+      "sumR": 3.3490510410998926,
+      "totalReturnPct": 3.3094537618579167,
+      "maxDrawdownPct": 1.8687082861657256,
+      "tpRate": 0.36363636363636365
     },
     "A + goldOnly meta @tau + news-exact": {
-      "trades": 13,
-      "wins": 6,
-      "winRate": 0.46153846153846156,
+      "trades": 11,
+      "wins": 5,
+      "winRate": 0.45454545454545453,
       "winRateCI95": [
-        0.232,
-        0.709
+        0.213,
+        0.72
       ],
-      "selectivityCandlesPct": 0.15537229592446516,
-      "selectivityCandidatesPct": 41.935483870967744,
-      "profitFactor": 1.7615608451142475,
-      "expectancyR": 0.32223370047990596,
-      "avgWinR": 1.6149389231302447,
-      "avgLossR": -0.7857993475060984,
-      "sumR": 4.189038106238778,
-      "totalReturnPct": 4.154994982134919,
-      "maxDrawdownPct": 3.4967808263893354,
-      "tpRate": 0.38461538461538464
+      "selectivityCandlesPct": 0.13146886578223976,
+      "selectivityCandidatesPct": 35.483870967741936,
+      "profitFactor": 1.7620619686131875,
+      "expectancyR": 0.3044591855545357,
+      "avgWinR": 1.5487547505370682,
+      "avgLossR": -0.7324537852642413,
+      "sumR": 3.3490510410998926,
+      "totalReturnPct": 3.3094537618579167,
+      "maxDrawdownPct": 1.8687082861657256,
+      "tpRate": 0.36363636363636365
     },
     "A + goldOnly meta @tau + news-full": {
-      "trades": 13,
-      "wins": 6,
-      "winRate": 0.46153846153846156,
+      "trades": 11,
+      "wins": 5,
+      "winRate": 0.45454545454545453,
       "winRateCI95": [
-        0.232,
-        0.709
+        0.213,
+        0.72
       ],
-      "selectivityCandlesPct": 0.15537229592446516,
-      "selectivityCandidatesPct": 41.935483870967744,
-      "profitFactor": 1.7615608451142475,
-      "expectancyR": 0.32223370047990596,
-      "avgWinR": 1.6149389231302447,
-      "avgLossR": -0.7857993475060984,
-      "sumR": 4.189038106238778,
-      "totalReturnPct": 4.154994982134919,
-      "maxDrawdownPct": 3.4967808263893354,
-      "tpRate": 0.38461538461538464
+      "selectivityCandlesPct": 0.13146886578223976,
+      "selectivityCandidatesPct": 35.483870967741936,
+      "profitFactor": 1.7620619686131875,
+      "expectancyR": 0.3044591855545357,
+      "avgWinR": 1.5487547505370682,
+      "avgLossR": -0.7324537852642413,
+      "sumR": 3.3490510410998926,
+      "totalReturnPct": 3.3094537618579167,
+      "maxDrawdownPct": 1.8687082861657256,
+      "tpRate": 0.36363636363636365
     },
     "A + pooled meta @tau": {
-      "trades": 21,
+      "trades": 18,
       "wins": 7,
-      "winRate": 0.3333333333333333,
+      "winRate": 0.3888888888888889,
       "winRateCI95": [
-        0.172,
-        0.546
+        0.203,
+        0.614
       ],
-      "selectivityCandlesPct": 0.25098601649336677,
-      "selectivityCandidatesPct": 67.74193548387096,
-      "profitFactor": 0.9145940309852862,
-      "expectancyR": -0.04889262727620797,
-      "avgWinR": 1.570741679365676,
-      "avgLossR": -0.8587097805971499,
-      "sumR": -1.0267451728003674,
-      "totalReturnPct": -1.180458775614046,
-      "maxDrawdownPct": 5.873106698613587,
-      "tpRate": 0.23809523809523808
+      "selectivityCandlesPct": 0.2151308712800287,
+      "selectivityCandidatesPct": 58.06451612903226,
+      "profitFactor": 1.508806966069198,
+      "expectancyR": 0.24820401986590512,
+      "avgWinR": 1.8926221041905866,
+      "avgLossR": -0.7982438519770738,
+      "sumR": 4.467672357586292,
+      "totalReturnPct": 4.394935698387248,
+      "maxDrawdownPct": 3.2367012399157695,
+      "tpRate": 0.3888888888888889
     },
     "A + pooled meta @tau + news-exact": {
-      "trades": 21,
+      "trades": 18,
       "wins": 7,
-      "winRate": 0.3333333333333333,
+      "winRate": 0.3888888888888889,
       "winRateCI95": [
-        0.172,
-        0.546
+        0.203,
+        0.614
       ],
-      "selectivityCandlesPct": 0.25098601649336677,
-      "selectivityCandidatesPct": 67.74193548387096,
-      "profitFactor": 0.9145940309852862,
-      "expectancyR": -0.04889262727620797,
-      "avgWinR": 1.570741679365676,
-      "avgLossR": -0.8587097805971499,
-      "sumR": -1.0267451728003674,
-      "totalReturnPct": -1.180458775614046,
-      "maxDrawdownPct": 5.873106698613587,
-      "tpRate": 0.23809523809523808
+      "selectivityCandlesPct": 0.2151308712800287,
+      "selectivityCandidatesPct": 58.06451612903226,
+      "profitFactor": 1.508806966069198,
+      "expectancyR": 0.24820401986590512,
+      "avgWinR": 1.8926221041905866,
+      "avgLossR": -0.7982438519770738,
+      "sumR": 4.467672357586292,
+      "totalReturnPct": 4.394935698387248,
+      "maxDrawdownPct": 3.2367012399157695,
+      "tpRate": 0.3888888888888889
     },
     "A + pooled meta @tau + news-full": {
-      "trades": 20,
+      "trades": 17,
       "wins": 7,
-      "winRate": 0.35,
+      "winRate": 0.4117647058823529,
       "winRateCI95": [
-        0.181,
-        0.567
+        0.216,
+        0.64
       ],
-      "selectivityCandlesPct": 0.23903430142225407,
-      "selectivityCandidatesPct": 64.51612903225806,
-      "profitFactor": 1.0065990737398935,
-      "expectancyR": 0.003604120203966943,
-      "avgWinR": 1.570741679365676,
-      "avgLossR": -0.840239180883107,
-      "sumR": 0.07208240407933886,
-      "totalReturnPct": -0.08253815069563242,
-      "maxDrawdownPct": 5.873106698613587,
-      "tpRate": 0.25
+      "selectivityCandlesPct": 0.20317915620891597,
+      "selectivityCandidatesPct": 54.83870967741935,
+      "profitFactor": 1.7246296738366789,
+      "expectancyR": 0.327441172615647,
+      "avgWinR": 1.8926221041905866,
+      "avgLossR": -0.7681854794868105,
+      "sumR": 5.566499934465999,
+      "totalReturnPct": 5.554800960056827,
+      "maxDrawdownPct": 2.1616262079177124,
+      "tpRate": 0.4117647058823529
     },
     "A + pooledX3 meta @tau": {
-      "trades": 22,
-      "wins": 8,
-      "winRate": 0.36363636363636365,
+      "trades": 27,
+      "wins": 13,
+      "winRate": 0.48148148148148145,
       "winRateCI95": [
-        0.197,
-        0.57
+        0.307,
+        0.66
       ],
-      "selectivityCandlesPct": 0.2629377315644795,
-      "selectivityCandidatesPct": 70.96774193548387,
-      "profitFactor": 1.0757075951139294,
-      "expectancyR": 0.04118857880676114,
-      "avgWinR": 1.6094010675704533,
-      "avgLossR": -0.85493284334392,
-      "sumR": 0.906148733748745,
-      "totalReturnPct": 0.7311864603712248,
-      "maxDrawdownPct": 4.837015777142553,
-      "tpRate": 0.2727272727272727
+      "selectivityCandlesPct": 0.32269630692004303,
+      "selectivityCandidatesPct": 87.09677419354838,
+      "profitFactor": 1.8770105491438498,
+      "expectancyR": 0.38862677040713284,
+      "avgWinR": 1.7274879293985135,
+      "avgLossR": -0.8546014486562923,
+      "sumR": 10.492922800992586,
+      "totalReturnPct": 10.765638501322528,
+      "maxDrawdownPct": 3.2367012399157513,
+      "tpRate": 0.4074074074074074
     },
     "A + pooledX3 meta @tau + news-exact": {
-      "trades": 22,
-      "wins": 8,
-      "winRate": 0.36363636363636365,
+      "trades": 27,
+      "wins": 13,
+      "winRate": 0.48148148148148145,
       "winRateCI95": [
-        0.197,
-        0.57
+        0.307,
+        0.66
       ],
-      "selectivityCandlesPct": 0.2629377315644795,
-      "selectivityCandidatesPct": 70.96774193548387,
-      "profitFactor": 1.0757075951139294,
-      "expectancyR": 0.04118857880676114,
-      "avgWinR": 1.6094010675704533,
-      "avgLossR": -0.85493284334392,
-      "sumR": 0.906148733748745,
-      "totalReturnPct": 0.7311864603712248,
-      "maxDrawdownPct": 4.837015777142553,
-      "tpRate": 0.2727272727272727
+      "selectivityCandlesPct": 0.32269630692004303,
+      "selectivityCandidatesPct": 87.09677419354838,
+      "profitFactor": 1.8770105491438498,
+      "expectancyR": 0.38862677040713284,
+      "avgWinR": 1.7274879293985135,
+      "avgLossR": -0.8546014486562923,
+      "sumR": 10.492922800992586,
+      "totalReturnPct": 10.765638501322528,
+      "maxDrawdownPct": 3.2367012399157513,
+      "tpRate": 0.4074074074074074
     },
     "A + pooledX3 meta @tau + news-full": {
-      "trades": 21,
-      "wins": 8,
-      "winRate": 0.38095238095238093,
+      "trades": 25,
+      "wins": 12,
+      "winRate": 0.48,
       "winRateCI95": [
-        0.208,
-        0.591
+        0.3,
+        0.665
       ],
-      "selectivityCandlesPct": 0.25098601649336677,
-      "selectivityCandidatesPct": 67.74193548387096,
-      "profitFactor": 1.1844465019898118,
-      "expectancyR": 0.09547506241087862,
-      "avgWinR": 1.6094010675704533,
-      "avgLossR": -0.8361717099950133,
-      "sumR": 2.004976310628451,
-      "totalReturnPct": 1.850346151026172,
-      "maxDrawdownPct": 4.837015777142553,
-      "tpRate": 0.2857142857142857
+      "selectivityCandlesPct": 0.29879287677781763,
+      "selectivityCandidatesPct": 80.64516129032258,
+      "profitFactor": 1.8950473686737623,
+      "expectancyR": 0.38900880636288215,
+      "avgWinR": 1.7159010719483696,
+      "avgLossR": -0.8358148234083373,
+      "sumR": 9.725220159072054,
+      "totalReturnPct": 9.944143891622858,
+      "maxDrawdownPct": 4.205052620319648,
+      "tpRate": 0.4
     },
     "A unfiltered + news-exact": {
       "trades": 31,
@@ -1130,42 +1255,514 @@
       "tpRate": 0.28125
     },
     "C + pooled meta @tau": {
-      "trades": 26,
-      "wins": 10,
-      "winRate": 0.38461538461538464,
+      "trades": 21,
+      "wins": 8,
+      "winRate": 0.38095238095238093,
       "winRateCI95": [
-        0.224,
-        0.575
+        0.208,
+        0.591
       ],
-      "selectivityCandlesPct": 0.31074459184893033,
-      "selectivityCandidatesPct": 81.25,
-      "profitFactor": 0.7194504244821324,
-      "expectancyR": -0.2337003425243966,
-      "avgWinR": 1.5582027056470484,
-      "avgLossR": -1.3536397476315503,
-      "sumR": -6.076208905634311,
-      "totalReturnPct": -6.175455486326542,
-      "maxDrawdownPct": 8.741310603064845,
-      "tpRate": 0.2692307692307692
+      "selectivityCandlesPct": 0.25098601649336677,
+      "selectivityCandidatesPct": 65.625,
+      "profitFactor": 0.8556637438682683,
+      "expectancyR": -0.10421890113599003,
+      "avgWinR": 1.621823137056997,
+      "avgLossR": -1.1663986169470588,
+      "sumR": -2.1885969238557905,
+      "totalReturnPct": -2.359934293924326,
+      "maxDrawdownPct": 6.224405052851649,
+      "tpRate": 0.2857142857142857
     },
     "C + goldOnly meta @tau": {
       "trades": 14,
-      "wins": 5,
-      "winRate": 0.35714285714285715,
+      "wins": 6,
+      "winRate": 0.42857142857142855,
       "winRateCI95": [
-        0.163,
-        0.612
+        0.214,
+        0.674
       ],
       "selectivityCandlesPct": 0.16732401099557787,
       "selectivityCandidatesPct": 43.75,
-      "profitFactor": 0.8670047492534121,
-      "expectancyR": -0.09598749137531101,
-      "avgWinR": 1.7520964785403184,
-      "avgLossR": -1.1227008079951049,
-      "sumR": -1.3438248792543541,
-      "totalReturnPct": -1.4688071341330544,
-      "maxDrawdownPct": 5.2532099359682585,
+      "profitFactor": 1.1320824050001577,
+      "expectancyR": 0.08335686132937924,
+      "avgWinR": 1.6670599245181057,
+      "avgLossR": -1.1044204360621657,
+      "sumR": 1.1669960586113093,
+      "totalReturnPct": 1.036833511022195,
+      "maxDrawdownPct": 4.152002933378166,
       "tpRate": 0.35714285714285715
+    }
+  },
+  "goldFvg": {
+    "accounting": {
+      "mssDispFvgs": 67,
+      "filled": 48,
+      "noTouch": 9,
+      "invalid": 10,
+      "droppedFeatures": 0
+    },
+    "overlapWithA": 25,
+    "results": {
+      "FVG MSS+disp unfiltered (1R)": {
+        "trades": 37,
+        "wins": 23,
+        "winRate": 0.6216216216216216,
+        "winRateCI95": [
+          0.461,
+          0.759
+        ],
+        "selectivityCandlesPct": 0.4422134576311701,
+        "selectivityCandidatesPct": 100,
+        "profitFactor": 1.2985661360978278,
+        "expectancyR": 0.12393494068395439,
+        "avgWinR": 0.8671439067914727,
+        "avgLossR": -1.0970512179212544,
+        "sumR": 4.585592805306312,
+        "totalReturnPct": 4.512824104122215,
+        "maxDrawdownPct": 3.0524799894899535,
+        "tpRate": 0.6216216216216216
+      },
+      "FVG + goldOnly meta @tau (1R)": {
+        "trades": 21,
+        "wins": 11,
+        "winRate": 0.5238095238095238,
+        "winRateCI95": [
+          0.324,
+          0.717
+        ],
+        "selectivityCandlesPct": 0.25098601649336677,
+        "selectivityCandidatesPct": 56.75675675675676,
+        "profitFactor": 0.917049011208076,
+        "expectancyR": -0.04239302000200056,
+        "avgWinR": 0.8947298886027357,
+        "avgLossR": -1.0732282194672105,
+        "sumR": -0.8902534200420118,
+        "totalReturnPct": -0.9873413623630589,
+        "maxDrawdownPct": 2.5726808566664245,
+        "tpRate": 0.5238095238095238
+      },
+      "FVG + pooled meta @tau (1R)": {
+        "trades": 32,
+        "wins": 22,
+        "winRate": 0.6875,
+        "winRateCI95": [
+          0.514,
+          0.82
+        ],
+        "selectivityCandlesPct": 0.3824548822756066,
+        "selectivityCandidatesPct": 86.48648648648648,
+        "profitFactor": 1.7509079166804076,
+        "expectancyR": 0.2551880094790252,
+        "avgWinR": 0.8654942464636449,
+        "avgLossR": -1.0874857118871382,
+        "sumR": 8.166016303328806,
+        "totalReturnPct": 8.354560694037904,
+        "maxDrawdownPct": 2.0804905690576723,
+        "tpRate": 0.6875
+      },
+      "FVG + pooledX3 meta @tau (1R)": {
+        "trades": 30,
+        "wins": 20,
+        "winRate": 0.6666666666666666,
+        "winRateCI95": [
+          0.488,
+          0.808
+        ],
+        "selectivityCandlesPct": 0.35855145213338113,
+        "selectivityCandidatesPct": 81.08108108108108,
+        "profitFactor": 1.6135111505320707,
+        "expectancyR": 0.2194876053181928,
+        "avgWinR": 0.8658661662726548,
+        "avgLossR": -1.0732695165907309,
+        "sumR": 6.584628159545784,
+        "totalReturnPct": 6.664152656136091,
+        "maxDrawdownPct": 2.572680856666426,
+        "tpRate": 0.6666666666666666
+      },
+      "FVG MSS+disp unfiltered (1.5R)": {
+        "trades": 37,
+        "wins": 20,
+        "winRate": 0.5405405405405406,
+        "winRateCI95": [
+          0.384,
+          0.69
+        ],
+        "selectivityCandlesPct": 0.4422134576311701,
+        "selectivityCandidatesPct": 100,
+        "profitFactor": 1.4159045492199778,
+        "expectancyR": 0.20593317468653669,
+        "avgWinR": 1.2969951421030317,
+        "avgLossR": -1.0776691399211042,
+        "sumR": 7.619527463401857,
+        "totalReturnPct": 7.619552798247886,
+        "maxDrawdownPct": 4.317328706116339,
+        "tpRate": 0.5135135135135135
+      },
+      "FVG + pooled meta @tau (1.5R outcomes)": {
+        "trades": 32,
+        "wins": 19,
+        "winRate": 0.59375,
+        "winRateCI95": [
+          0.423,
+          0.745
+        ],
+        "selectivityCandlesPct": 0.3824548822756066,
+        "selectivityCandidatesPct": 86.48648648648648,
+        "profitFactor": 1.7733269971543626,
+        "expectancyR": 0.33437971691951063,
+        "avgWinR": 1.2914034941082597,
+        "avgLossR": -1.064347342048661,
+        "sumR": 10.70015094142434,
+        "totalReturnPct": 11.025550742615241,
+        "maxDrawdownPct": 4.317328706116364,
+        "tpRate": 0.5625
+      },
+      "FVG + goldOnly meta @tau (1.5R outcomes)": {
+        "trades": 21,
+        "wins": 9,
+        "winRate": 0.42857142857142855,
+        "winRateCI95": [
+          0.245,
+          0.635
+        ],
+        "selectivityCandlesPct": 0.25098601649336677,
+        "selectivityCandidatesPct": 56.75675675675676,
+        "profitFactor": 0.8918481579274665,
+        "expectancyR": -0.06453899533078508,
+        "avgWinR": 1.2418123784137114,
+        "avgLossR": -1.0443025256391576,
+        "sumR": -1.3553189019464866,
+        "totalReturnPct": -1.4880928000274962,
+        "maxDrawdownPct": 3.225822245298418,
+        "tpRate": 0.38095238095238093
+      }
+    },
+    "coverage": {
+      "goldOnly": [
+        {
+          "frac": 0.05,
+          "candidates": 2,
+          "labelPrecision": 0.5,
+          "moneyPrecision": 0.5,
+          "metrics": {
+            "trades": 2,
+            "wins": 1,
+            "winRate": 0.5,
+            "winRateCI95": [
+              0.095,
+              0.905
+            ],
+            "selectivityCandlesPct": 0.023903430142225412,
+            "selectivityCandidatesPct": 5.405405405405405,
+            "profitFactor": 0.8928369983446417,
+            "expectancyR": -0.05750816407676568,
+            "avgWinR": 0.9582676073173105,
+            "avgLossR": -1.0732839354708419,
+            "sumR": -0.11501632815353136,
+            "totalReturnPct": -0.12530126044167922,
+            "maxDrawdownPct": 1.0732839354708368,
+            "tpRate": 0.5
+          }
+        },
+        {
+          "frac": 0.1,
+          "candidates": 4,
+          "labelPrecision": 0.5,
+          "moneyPrecision": 0.5,
+          "metrics": {
+            "trades": 4,
+            "wins": 2,
+            "winRate": 0.5,
+            "winRateCI95": [
+              0.15,
+              0.85
+            ],
+            "selectivityCandlesPct": 0.047806860284450824,
+            "selectivityCandidatesPct": 10.81081081081081,
+            "profitFactor": 0.8800699912124218,
+            "expectancyR": -0.0636952453572413,
+            "avgWinR": 0.9348164748508951,
+            "avgLossR": -1.0622069655653776,
+            "sumR": -0.2547809814289652,
+            "totalReturnPct": -0.27445841792601566,
+            "maxDrawdownPct": 2.113132321746425,
+            "tpRate": 0.5
+          }
+        },
+        {
+          "frac": 0.2,
+          "candidates": 8,
+          "labelPrecision": 0.625,
+          "moneyPrecision": 0.625,
+          "metrics": {
+            "trades": 8,
+            "wins": 5,
+            "winRate": 0.625,
+            "winRateCI95": [
+              0.306,
+              0.863
+            ],
+            "selectivityCandlesPct": 0.09561372056890165,
+            "selectivityCandidatesPct": 21.62162162162162,
+            "profitFactor": 1.4234509420842778,
+            "expectancyR": 0.167702476452303,
+            "avgWinR": 0.90198405291874,
+            "avgLossR": -1.0561001509917585,
+            "sumR": 1.341619811618424,
+            "totalReturnPct": 1.313054530423985,
+            "maxDrawdownPct": 1.2586507393242963,
+            "tpRate": 0.625
+          }
+        },
+        {
+          "frac": 0.4,
+          "candidates": 15,
+          "labelPrecision": 0.5333333333333333,
+          "moneyPrecision": 0.5333333333333333,
+          "metrics": {
+            "trades": 15,
+            "wins": 8,
+            "winRate": 0.5333333333333333,
+            "winRateCI95": [
+              0.301,
+              0.752
+            ],
+            "selectivityCandlesPct": 0.17927572606669057,
+            "selectivityCandidatesPct": 40.54054054054054,
+            "profitFactor": 0.9712393182644771,
+            "expectancyR": -0.01435760784000184,
+            "avgWinR": 0.9090974471674825,
+            "avgLossR": -1.0697348135628413,
+            "sumR": -0.2153641176000276,
+            "totalReturnPct": -0.2882399187622342,
+            "maxDrawdownPct": 3.445760746150069,
+            "tpRate": 0.5333333333333333
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "frac": 0.05,
+          "candidates": 2,
+          "labelPrecision": 0.5,
+          "moneyPrecision": 0.5,
+          "metrics": {
+            "trades": 2,
+            "wins": 1,
+            "winRate": 0.5,
+            "winRateCI95": [
+              0.095,
+              0.905
+            ],
+            "selectivityCandlesPct": 0.023903430142225412,
+            "selectivityCandidatesPct": 5.405405405405405,
+            "profitFactor": 0.7161118876718772,
+            "expectancyR": -0.14920165513968037,
+            "avgWinR": 0.7527266853805524,
+            "avgLossR": -1.0511299956599132,
+            "sumR": -0.29840331027936073,
+            "totalReturnPct": -0.3063154462547346,
+            "maxDrawdownPct": 1.0511299956599163,
+            "tpRate": 0.5
+          }
+        },
+        {
+          "frac": 0.1,
+          "candidates": 4,
+          "labelPrecision": 0.75,
+          "moneyPrecision": 0.75,
+          "metrics": {
+            "trades": 4,
+            "wins": 3,
+            "winRate": 0.75,
+            "winRateCI95": [
+              0.301,
+              0.954
+            ],
+            "selectivityCandlesPct": 0.047806860284450824,
+            "selectivityCandidatesPct": 10.81081081081081,
+            "profitFactor": 2.417686206465892,
+            "expectancyR": 0.3725431240124029,
+            "avgWinR": 0.8471008305698416,
+            "avgLossR": -1.0511299956599132,
+            "sumR": 1.4901724960496117,
+            "totalReturnPct": 1.4847256734217495,
+            "maxDrawdownPct": 1.0511299956599163,
+            "tpRate": 0.75
+          }
+        },
+        {
+          "frac": 0.2,
+          "candidates": 8,
+          "labelPrecision": 0.75,
+          "moneyPrecision": 0.75,
+          "metrics": {
+            "trades": 8,
+            "wins": 6,
+            "winRate": 0.75,
+            "winRateCI95": [
+              0.409,
+              0.929
+            ],
+            "selectivityCandlesPct": 0.09561372056890165,
+            "selectivityCandidatesPct": 21.62162162162162,
+            "profitFactor": 2.3596513069399263,
+            "expectancyR": 0.36112795935287434,
+            "avgWinR": 0.8356417628648259,
+            "avgLossR": -1.0624134511829806,
+            "sumR": 2.8890236748229947,
+            "totalReturnPct": 2.8978573503280813,
+            "maxDrawdownPct": 1.0736969067060445,
+            "tpRate": 0.75
+          }
+        },
+        {
+          "frac": 0.4,
+          "candidates": 15,
+          "labelPrecision": 0.5333333333333333,
+          "moneyPrecision": 0.5333333333333333,
+          "metrics": {
+            "trades": 15,
+            "wins": 8,
+            "winRate": 0.5333333333333333,
+            "winRateCI95": [
+              0.301,
+              0.752
+            ],
+            "selectivityCandlesPct": 0.17927572606669057,
+            "selectivityCandidatesPct": 40.54054054054054,
+            "profitFactor": 0.9133456056362889,
+            "expectancyR": -0.04296014018973172,
+            "avgWinR": 0.8490074756434287,
+            "avgLossR": -1.0623517011419152,
+            "sumR": -0.6444021028459758,
+            "totalReturnPct": -0.7105192000998906,
+            "maxDrawdownPct": 2.213311714704484,
+            "tpRate": 0.5333333333333333
+          }
+        }
+      ],
+      "pooledX3": [
+        {
+          "frac": 0.05,
+          "candidates": 2,
+          "labelPrecision": 0,
+          "moneyPrecision": 0,
+          "metrics": {
+            "trades": 2,
+            "wins": 0,
+            "winRate": 0,
+            "winRateCI95": [
+              0,
+              0.658
+            ],
+            "selectivityCandlesPct": 0.023903430142225412,
+            "selectivityCandidatesPct": 5.405405405405405,
+            "profitFactor": 0,
+            "expectancyR": -1.0624134511829806,
+            "avgWinR": 0,
+            "avgLossR": -1.0624134511829806,
+            "sumR": -2.124826902365961,
+            "totalReturnPct": -2.113540952117099,
+            "maxDrawdownPct": 2.113540952117099,
+            "tpRate": 0
+          }
+        },
+        {
+          "frac": 0.1,
+          "candidates": 4,
+          "labelPrecision": 0.25,
+          "moneyPrecision": 0.25,
+          "metrics": {
+            "trades": 4,
+            "wins": 1,
+            "winRate": 0.25,
+            "winRateCI95": [
+              0.046,
+              0.699
+            ],
+            "selectivityCandlesPct": 0.047806860284450824,
+            "selectivityCandidatesPct": 10.81081081081081,
+            "profitFactor": 0.26566818880623627,
+            "expectancyR": -0.580695295950101,
+            "avgWinR": 0.8403409203944062,
+            "avgLossR": -1.0543740347316035,
+            "sumR": -2.322781183800404,
+            "totalReturnPct": -2.315852197116075,
+            "maxDrawdownPct": 3.1298913596514377,
+            "tpRate": 0.25
+          }
+        },
+        {
+          "frac": 0.2,
+          "candidates": 8,
+          "labelPrecision": 0.5,
+          "moneyPrecision": 0.5,
+          "metrics": {
+            "trades": 8,
+            "wins": 4,
+            "winRate": 0.5,
+            "winRateCI95": [
+              0.215,
+              0.785
+            ],
+            "selectivityCandlesPct": 0.09561372056890165,
+            "selectivityCandidatesPct": 21.62162162162162,
+            "profitFactor": 0.7975306918969216,
+            "expectancyR": -0.1081123411480689,
+            "avgWinR": 0.8517133885252252,
+            "avgLossR": -1.0679380708213628,
+            "sumR": -0.8648987291845512,
+            "totalReturnPct": -0.8983493484476468,
+            "maxDrawdownPct": 2.1354145269639644,
+            "tpRate": 0.5
+          }
+        },
+        {
+          "frac": 0.4,
+          "candidates": 15,
+          "labelPrecision": 0.6,
+          "moneyPrecision": 0.6,
+          "metrics": {
+            "trades": 15,
+            "wins": 9,
+            "winRate": 0.6,
+            "winRateCI95": [
+              0.357,
+              0.802
+            ],
+            "selectivityCandlesPct": 0.17927572606669057,
+            "selectivityCandidatesPct": 40.54054054054054,
+            "profitFactor": 1.210625442317784,
+            "expectancyR": 0.08934981166728972,
+            "avgWinR": 0.8559361275035455,
+            "avgLossR": -1.060529662087094,
+            "sumR": 1.3402471750093459,
+            "totalReturnPct": 1.2814077960374703,
+            "maxDrawdownPct": 2.080490569057659,
+            "tpRate": 0.6
+          }
+        }
+      ]
+    },
+    "milestone80": {
+      "hit": [],
+      "closest": {
+        "name": "FVG + pooled meta @tau (1R)",
+        "winRate": 0.6875,
+        "trades": 32,
+        "profitFactor": 1.7509079166804076,
+        "expectancyR": 0.2551880094790252
+      }
+    },
+    "whatWouldHaveToBeTrue": {
+      "avgWinR": 0.8671439067914727,
+      "avgLossR": -1.0970512179212544,
+      "empiricalBreakevenPrecision": 0.5585245600697147,
+      "precisionForPF15": 0.6548984154224762,
+      "precisionForPF2": 0.7167350125617927,
+      "impliedPFat80": 3.1617262444121033,
+      "impliedPFat93": 10.50144788322592
     }
   },
   "coverage": {
@@ -1185,13 +1782,13 @@
           ],
           "selectivityCandlesPct": 0.023903430142225412,
           "selectivityCandidatesPct": 6.451612903225806,
-          "profitFactor": 3.4950428696314226,
-          "expectancyR": 0.6978500669789219,
+          "profitFactor": 2.3745280689768995,
+          "expectancyR": 0.5658651200240036,
           "avgWinR": 1.9550893736962465,
-          "avgLossR": -0.5593892397384026,
-          "sumR": 1.3957001339578439,
-          "totalReturnPct": 1.384763574374115,
-          "maxDrawdownPct": 0.5593892397383988,
+          "avgLossR": -0.8233591336482393,
+          "sumR": 1.1317302400480072,
+          "totalReturnPct": 1.1156328331186849,
+          "maxDrawdownPct": 0.8233591336482382,
           "tpRate": 0.5
         }
       },
@@ -1210,12 +1807,12 @@
           ],
           "selectivityCandlesPct": 0.047806860284450824,
           "selectivityCandidatesPct": 12.903225806451612,
-          "profitFactor": 2.7735387236848865,
-          "expectancyR": 0.6130894463283745,
-          "avgWinR": 1.91755307935007,
+          "profitFactor": 2.8170564324593923,
+          "expectancyR": 0.6281329565837397,
+          "avgWinR": 1.9476400998608006,
           "avgLossR": -0.691374186693321,
-          "sumR": 2.452357785313498,
-          "totalReturnPct": 2.4403597945098277,
+          "sumR": 2.5125318263349588,
+          "totalReturnPct": 2.5008647944799067,
           "maxDrawdownPct": 0.8233591336482382,
           "tpRate": 0.5
         }
@@ -1235,13 +1832,13 @@
           ],
           "selectivityCandlesPct": 0.08366200549778893,
           "selectivityCandidatesPct": 22.58064516129032,
-          "profitFactor": 2.3176089879619015,
-          "expectancyR": 0.4690538059297437,
+          "profitFactor": 2.513630327990494,
+          "expectancyR": 0.49681499485254343,
           "avgWinR": 1.9250989949084982,
-          "avgLossR": -0.6229800858043222,
-          "sumR": 3.283376641508206,
-          "totalReturnPct": 3.270406145508886,
-          "maxDrawdownPct": 1.5894716642074795,
+          "avgLossR": -0.5743980051894226,
+          "sumR": 3.477704963967804,
+          "totalReturnPct": 3.473190388722003,
+          "maxDrawdownPct": 1.396230393473469,
           "tpRate": 0.42857142857142855
         }
       },
@@ -1260,13 +1857,13 @@
           ],
           "selectivityCandlesPct": 0.15537229592446516,
           "selectivityCandidatesPct": 41.935483870967744,
-          "profitFactor": 1.7615608451142475,
-          "expectancyR": 0.32223370047990596,
-          "avgWinR": 1.6149389231302447,
+          "profitFactor": 1.7680848042894708,
+          "expectancyR": 0.32499413586770054,
+          "avgWinR": 1.620919866470466,
           "avgLossR": -0.7857993475060984,
-          "sumR": 4.189038106238778,
-          "totalReturnPct": 4.154994982134919,
-          "maxDrawdownPct": 3.4967808263893354,
+          "sumR": 4.224923766280107,
+          "totalReturnPct": 4.191672221540599,
+          "maxDrawdownPct": 2.9539154719519716,
           "tpRate": 0.38461538461538464
         }
       }
@@ -1275,26 +1872,26 @@
       {
         "frac": 0.05,
         "candidates": 2,
-        "labelPrecision": 0,
-        "moneyPrecision": 0,
+        "labelPrecision": 0.5,
+        "moneyPrecision": 0.5,
         "metrics": {
           "trades": 2,
-          "wins": 0,
-          "winRate": 0,
+          "wins": 1,
+          "winRate": 0.5,
           "winRateCI95": [
-            0,
-            0.658
+            0.095,
+            0.905
           ],
           "selectivityCandlesPct": 0.023903430142225412,
           "selectivityCandidatesPct": 6.451612903225806,
-          "profitFactor": 0,
-          "expectancyR": -0.8103214607859265,
-          "avgWinR": 0,
-          "avgLossR": -0.8103214607859265,
-          "sumR": -1.620642921571853,
-          "totalReturnPct": -1.6147063826693508,
-          "maxDrawdownPct": 1.6147063826693508,
-          "tpRate": 0
+          "profitFactor": 1.8067405745061846,
+          "expectancyR": 0.42807820248956074,
+          "avgWinR": 1.9174100868125719,
+          "avgLossR": -1.0612536818334504,
+          "sumR": 0.8561564049791215,
+          "totalReturnPct": 0.8358078198369645,
+          "maxDrawdownPct": 1.0612536818334517,
+          "tpRate": 0.5
         }
       },
       {
@@ -1312,39 +1909,39 @@
           ],
           "selectivityCandlesPct": 0.047806860284450824,
           "selectivityCandidatesPct": 12.903225806451612,
-          "profitFactor": 2.109688067035483,
-          "expectancyR": 0.44960202774845204,
-          "avgWinR": 1.7095255162828304,
-          "avgLossR": -0.8103214607859265,
-          "sumR": 1.7984081109938082,
-          "totalReturnPct": 1.7773537049766253,
+          "profitFactor": 3.024162585757354,
+          "expectancyR": 0.6459679680280552,
+          "avgWinR": 1.9301929343558413,
+          "avgLossR": -0.6382569982997308,
+          "sumR": 2.583871872112221,
+          "totalReturnPct": 2.5737462548724555,
           "maxDrawdownPct": 1.0612536818334517,
-          "tpRate": 0.25
+          "tpRate": 0.5
         }
       },
       {
         "frac": 0.2,
         "candidates": 7,
-        "labelPrecision": 0.5714285714285714,
-        "moneyPrecision": 0.5714285714285714,
+        "labelPrecision": 0.2857142857142857,
+        "moneyPrecision": 0.2857142857142857,
         "metrics": {
           "trades": 7,
-          "wins": 4,
-          "winRate": 0.5714285714285714,
+          "wins": 2,
+          "winRate": 0.2857142857142857,
           "winRateCI95": [
-            0.25,
-            0.842
+            0.082,
+            0.641
           ],
           "selectivityCandlesPct": 0.08366200549778893,
           "selectivityCandidatesPct": 22.58064516129032,
-          "profitFactor": 2.8927114356843364,
-          "expectancyR": 0.6657454590727568,
-          "avgWinR": 1.7806024554039648,
-          "avgLossR": -0.8207305360355207,
-          "sumR": 4.660218213509298,
-          "totalReturnPct": 4.692868101060155,
-          "maxDrawdownPct": 1.0612536818334517,
-          "tpRate": 0.42857142857142855
+          "profitFactor": 0.9705185196970254,
+          "expectancyR": -0.01675244251110421,
+          "avgWinR": 1.9301929343558413,
+          "avgLossR": -0.7955305932578824,
+          "sumR": -0.11726709757772946,
+          "totalReturnPct": -0.17293952080833508,
+          "maxDrawdownPct": 2.130294248686434,
+          "tpRate": 0.2857142857142857
         }
       },
       {
@@ -1362,14 +1959,14 @@
           ],
           "selectivityCandlesPct": 0.15537229592446516,
           "selectivityCandidatesPct": 41.935483870967744,
-          "profitFactor": 1.285084913314592,
-          "expectancyR": 0.15408584959212387,
-          "avgWinR": 1.805899988694728,
-          "avgLossR": -0.8782979873470038,
-          "sumR": 2.0031160446976104,
-          "totalReturnPct": 1.9048710021798643,
-          "maxDrawdownPct": 2.1616262079177395,
-          "tpRate": 0.3076923076923077
+          "profitFactor": 1.3625725462903902,
+          "expectancyR": 0.19624817357557697,
+          "avgWinR": 1.9175367203197424,
+          "avgLossR": -0.8795571681395262,
+          "sumR": 2.551226256482501,
+          "totalReturnPct": 2.455121032761176,
+          "maxDrawdownPct": 3.482219375864621,
+          "tpRate": 0.38461538461538464
         }
       }
     ],
@@ -1377,26 +1974,26 @@
       {
         "frac": 0.05,
         "candidates": 2,
-        "labelPrecision": 0,
-        "moneyPrecision": 0,
+        "labelPrecision": 0.5,
+        "moneyPrecision": 0.5,
         "metrics": {
           "trades": 2,
-          "wins": 0,
-          "winRate": 0,
+          "wins": 1,
+          "winRate": 0.5,
           "winRateCI95": [
-            0,
-            0.658
+            0.095,
+            0.905
           ],
           "selectivityCandlesPct": 0.023903430142225412,
           "selectivityCandidatesPct": 6.451612903225806,
-          "profitFactor": 0,
-          "expectancyR": -0.8103214607859265,
-          "avgWinR": 0,
-          "avgLossR": -0.8103214607859265,
-          "sumR": -1.620642921571853,
-          "totalReturnPct": -1.6147063826693508,
-          "maxDrawdownPct": 1.6147063826693508,
-          "tpRate": 0
+          "profitFactor": 1.8067405745061846,
+          "expectancyR": 0.42807820248956074,
+          "avgWinR": 1.9174100868125719,
+          "avgLossR": -1.0612536818334504,
+          "sumR": 0.8561564049791215,
+          "totalReturnPct": 0.8358078198369645,
+          "maxDrawdownPct": 1.0612536818334517,
+          "tpRate": 0.5
         }
       },
       {
@@ -1414,14 +2011,14 @@
           ],
           "selectivityCandlesPct": 0.047806860284450824,
           "selectivityCandidatesPct": 12.903225806451612,
-          "profitFactor": 0.5994964997064789,
-          "expectancyR": -0.24652908936000295,
-          "avgWinR": 1.4760752506665504,
-          "avgLossR": -0.8207305360355207,
-          "sumR": -0.9861163574400118,
-          "totalReturnPct": -1.002646874271429,
-          "maxDrawdownPct": 1.3962303934734814,
-          "tpRate": 0
+          "profitFactor": 0.7217751558159518,
+          "expectancyR": -0.1847774609383971,
+          "avgWinR": 1.9174100868125719,
+          "avgLossR": -0.8855066435220534,
+          "sumR": -0.7391098437535883,
+          "totalReturnPct": -0.7669487728340418,
+          "maxDrawdownPct": 1.6147063826693508,
+          "tpRate": 0.25
         }
       },
       {
@@ -1439,39 +2036,39 @@
           ],
           "selectivityCandlesPct": 0.08366200549778893,
           "selectivityCandidatesPct": 22.58064516129032,
-          "profitFactor": 1.495617967397585,
-          "expectancyR": 0.25262811290206144,
-          "avgWinR": 1.7788203731260774,
-          "avgLossR": -0.8920160822659507,
-          "sumR": 1.76839679031443,
-          "totalReturnPct": 1.7184587381722682,
-          "maxDrawdownPct": 1.1058727209572559,
-          "tpRate": 0.2857142857142857
+          "profitFactor": 1.541725500763024,
+          "expectancyR": 0.2911691490305195,
+          "avgWinR": 1.9335255649123457,
+          "avgLossR": -0.9405981628808503,
+          "sumR": 2.0381840432136364,
+          "totalReturnPct": 1.9834257918684317,
+          "maxDrawdownPct": 2.1302942486864334,
+          "tpRate": 0.42857142857142855
         }
       },
       {
         "frac": 0.4,
         "candidates": 13,
-        "labelPrecision": 0.46153846153846156,
-        "moneyPrecision": 0.46153846153846156,
+        "labelPrecision": 0.3076923076923077,
+        "moneyPrecision": 0.3076923076923077,
         "metrics": {
           "trades": 13,
-          "wins": 6,
-          "winRate": 0.46153846153846156,
+          "wins": 4,
+          "winRate": 0.3076923076923077,
           "winRateCI95": [
-            0.232,
-            0.709
+            0.127,
+            0.576
           ],
           "selectivityCandlesPct": 0.15537229592446516,
           "selectivityCandidatesPct": 41.935483870967744,
-          "profitFactor": 1.8373521344894663,
-          "expectancyR": 0.38245284309546385,
-          "avgWinR": 1.8182527880795891,
-          "avgLossR": -0.8482328240337862,
-          "sumR": 4.97188696024103,
-          "totalReturnPct": 4.963494058882123,
-          "maxDrawdownPct": 2.1616262079177107,
-          "tpRate": 0.38461538461538464
+          "profitFactor": 1.009467448147936,
+          "expectancyR": 0.005541049669935772,
+          "avgWinR": 1.9201483699352326,
+          "avgLossR": -0.8453955371146407,
+          "sumR": 0.07203364570916504,
+          "totalReturnPct": -0.037351151608477906,
+          "maxDrawdownPct": 2.7081797434308164,
+          "tpRate": 0.3076923076923077
         }
       }
     ]
@@ -1479,111 +2076,126 @@
   "auc": {
     "goldOnly": {
       "goldA": {
-        "auc": 0.5714285714285714,
+        "auc": 0.5252100840336135,
         "n": 31,
         "baseRate": 0.45161290322580644
       },
+      "goldFvg": {
+        "auc": 0.43167701863354035,
+        "n": 37,
+        "baseRate": 0.6216216216216216
+      },
       "goldAll": {
-        "auc": 0.5363825363825364,
-        "n": 63,
-        "baseRate": 0.4126984126984127
+        "auc": 0.5198079231692677,
+        "n": 100,
+        "baseRate": 0.49
       },
       "cryptoAll": {
-        "auc": 0.49402032203084584,
+        "auc": 0.49744082311272125,
         "n": 1803,
         "baseRate": 0.3804769828064337
       },
       "btc1h": {
-        "auc": 0.48700230012690354,
+        "auc": 0.4707626110406091,
         "n": 650,
         "baseRate": 0.39384615384615385
       },
       "btc4h": {
-        "auc": 0.5112958226768969,
+        "auc": 0.5338874680306905,
         "n": 245,
         "baseRate": 0.37551020408163266
       },
       "eth1h": {
-        "auc": 0.4911390672805294,
+        "auc": 0.5011192242651731,
         "n": 664,
         "baseRate": 0.36596385542168675
       },
       "eth4h": {
-        "auc": 0.5128223242670434,
+        "auc": 0.5307665135994348,
         "n": 244,
         "baseRate": 0.38934426229508196
       }
     },
     "pooled": {
       "goldA": {
-        "auc": 0.4831932773109244,
+        "auc": 0.41596638655462187,
         "n": 31,
         "baseRate": 0.45161290322580644
       },
+      "goldFvg": {
+        "auc": 0.5186335403726708,
+        "n": 37,
+        "baseRate": 0.6216216216216216
+      },
       "goldAll": {
-        "auc": 0.47401247401247404,
-        "n": 63,
-        "baseRate": 0.4126984126984127
+        "auc": 0.48259303721488594,
+        "n": 100,
+        "baseRate": 0.49
       },
       "cryptoAll": {
-        "auc": 0.5464475597119524,
+        "auc": 0.546365342402468,
         "n": 1803,
         "baseRate": 0.3804769828064337
       },
       "btc1h": {
-        "auc": 0.5310616275380711,
+        "auc": 0.5258367703045685,
         "n": 650,
         "baseRate": 0.39384615384615385
       },
       "btc4h": {
-        "auc": 0.5326797385620915,
+        "auc": 0.5299090650753054,
         "n": 245,
         "baseRate": 0.37551020408163266
       },
       "eth1h": {
-        "auc": 0.5471882544988905,
+        "auc": 0.5531411591057935,
         "n": 664,
         "baseRate": 0.36596385542168675
       },
       "eth4h": {
-        "auc": 0.5924408336276934,
+        "auc": 0.6012009890498057,
         "n": 244,
         "baseRate": 0.38934426229508196
       }
     },
     "pooledX3": {
       "goldA": {
-        "auc": 0.4789915966386555,
+        "auc": 0.42857142857142855,
         "n": 31,
         "baseRate": 0.45161290322580644
       },
+      "goldFvg": {
+        "auc": 0.4503105590062112,
+        "n": 37,
+        "baseRate": 0.6216216216216216
+      },
       "goldAll": {
-        "auc": 0.4885654885654886,
-        "n": 63,
-        "baseRate": 0.4126984126984127
+        "auc": 0.4673869547819128,
+        "n": 100,
+        "baseRate": 0.49
       },
       "cryptoAll": {
-        "auc": 0.5476586337310215,
+        "auc": 0.5496501196718616,
         "n": 1803,
         "baseRate": 0.3804769828064337
       },
       "btc1h": {
-        "auc": 0.5261143718274112,
+        "auc": 0.5325686072335025,
         "n": 650,
         "baseRate": 0.39384615384615385
       },
       "btc4h": {
-        "auc": 0.5394998579141802,
+        "auc": 0.5477408354646206,
         "n": 245,
         "baseRate": 0.37551020408163266
       },
       "eth1h": {
-        "auc": 0.5525839906943101,
+        "auc": 0.5455949483397359,
         "n": 664,
         "baseRate": 0.36596385542168675
       },
       "eth4h": {
-        "auc": 0.5994348286824444,
+        "auc": 0.6084069233486401,
         "n": 244,
         "baseRate": 0.38934426229508196
       }
@@ -1591,22 +2203,22 @@
   },
   "assetAuc": {
     "BTC-1h": {
-      "auc": 0.5159026015228426,
+      "auc": 0.5143063927664975,
       "n": 650,
       "baseRate": 0.39384615384615385
     },
     "BTC-4h": {
-      "auc": 0.5254333617504973,
+      "auc": 0.5219522591645354,
       "n": 245,
       "baseRate": 0.37551020408163266
     },
     "ETH-1h": {
-      "auc": 0.512057319922192,
+      "auc": 0.5241684017086498,
       "n": 664,
       "baseRate": 0.36596385542168675
     },
     "ETH-4h": {
-      "auc": 0.5182620981985164,
+      "auc": 0.5325326739667962,
       "n": 244,
       "baseRate": 0.38934426229508196
     }
@@ -1633,80 +2245,80 @@
         "tpRate": 0.39223300970873787
       },
       "pooledTau": {
-        "trades": 9,
+        "trades": 12,
         "wins": 2,
-        "winRate": 0.2222222222222222,
+        "winRate": 0.16666666666666666,
         "winRateCI95": [
-          0.063,
-          0.547
+          0.047,
+          0.448
         ],
-        "selectivityCandlesPct": 0.06983240223463687,
-        "selectivityCandidatesPct": 1.3846153846153846,
-        "profitFactor": 0.23959263441037615,
-        "expectancyR": -0.764510982717907,
+        "selectivityCandlesPct": 0.0931098696461825,
+        "selectivityCandidatesPct": 1.8461538461538463,
+        "profitFactor": 0.16529757655559899,
+        "expectancyR": -0.9122992713268895,
         "avgWinR": 1.0839852939793349,
-        "avgLossR": -1.292652776059976,
-        "sumR": -6.880598844461162,
-        "totalReturnPct": -6.715629775109299,
-        "maxDrawdownPct": 7.857480531102812,
-        "tpRate": 0.2222222222222222
+        "avgLossR": -1.3115561843881345,
+        "sumR": -10.947591255922674,
+        "totalReturnPct": -10.458332410926374,
+        "maxDrawdownPct": 11.554370478000353,
+        "tpRate": 0.16666666666666666
       },
       "pooledTop5": {
-        "trades": 30,
-        "wins": 11,
-        "winRate": 0.36666666666666664,
+        "trades": 29,
+        "wins": 10,
+        "winRate": 0.3448275862068966,
         "winRateCI95": [
-          0.219,
-          0.545
+          0.199,
+          0.527
         ],
-        "selectivityCandlesPct": 0.23277467411545624,
-        "selectivityCandidatesPct": 4.615384615384616,
-        "profitFactor": 0.47489598415962286,
-        "expectancyR": -0.4375995327156016,
-        "avgWinR": 1.0793407565036794,
-        "avgLossR": -1.3158281212109748,
-        "sumR": -13.127985981468047,
-        "totalReturnPct": -12.506376292234634,
-        "maxDrawdownPct": 13.577345203044366,
-        "tpRate": 0.36666666666666664
+        "selectivityCandlesPct": 0.22501551831160768,
+        "selectivityCandidatesPct": 4.461538461538462,
+        "profitFactor": 0.43102446615720835,
+        "expectancyR": -0.4924555313880549,
+        "avgWinR": 1.0818656914093434,
+        "avgLossR": -1.3210456486498436,
+        "sumR": -14.281210410253593,
+        "totalReturnPct": -13.505989954466802,
+        "maxDrawdownPct": 17.372210819951405,
+        "tpRate": 0.3448275862068966
       },
       "assetOnlyTau": {
-        "trades": 129,
-        "wins": 53,
-        "winRate": 0.4108527131782946,
+        "trades": 165,
+        "wins": 69,
+        "winRate": 0.41818181818181815,
         "winRateCI95": [
-          0.33,
-          0.497
+          0.346,
+          0.494
         ],
-        "selectivityCandlesPct": 1.000931098696462,
-        "selectivityCandidatesPct": 19.846153846153847,
-        "profitFactor": 0.5782836425598653,
-        "expectancyR": -0.33817801282571547,
-        "avgWinR": 1.1287029752007633,
-        "avgLossR": -1.3611344913178645,
-        "sumR": -43.624963654517295,
-        "totalReturnPct": -36.04252174571321,
-        "maxDrawdownPct": 43.39371069392245,
-        "tpRate": 0.4108527131782946
+        "selectivityCandlesPct": 1.2802607076350094,
+        "selectivityCandidatesPct": 25.384615384615383,
+        "profitFactor": 0.5948438887861168,
+        "expectancyR": -0.31989328638118936,
+        "avgWinR": 1.1231055909867664,
+        "avgLossR": -1.3570487294894076,
+        "sumR": -52.782392252896244,
+        "totalReturnPct": -41.79802192759391,
+        "maxDrawdownPct": 41.99323242335211,
+        "tpRate": 0.41818181818181815
       },
       "assetOnlyTop5": {
-        "trades": 31,
-        "wins": 12,
-        "winRate": 0.3870967741935484,
+        "trades": 29,
+        "wins": 10,
+        "winRate": 0.3448275862068966,
         "winRateCI95": [
-          0.237,
-          0.562
+          0.199,
+          0.527
         ],
-        "selectivityCandlesPct": 0.24053382991930478,
-        "selectivityCandidatesPct": 4.769230769230769,
-        "profitFactor": 0.501870247437391,
-        "expectancyR": -0.4179340927700382,
-        "avgWinR": 1.0877703465866198,
-        "avgLossR": -1.3689053176268748,
-        "sumR": -12.955956875871184,
-        "totalReturnPct": -12.373318442598269,
-        "maxDrawdownPct": 13.279922193163596,
-        "tpRate": 0.3870967741935484
+        "selectivityCandlesPct": 0.22501551831160768,
+        "selectivityCandidatesPct": 4.461538461538462,
+        "profitFactor": 0.42349316514855506,
+        "expectancyR": -0.5154733861336224,
+        "avgWinR": 1.0981108699422202,
+        "avgLossR": -1.3647282577524869,
+        "sumR": -14.948728197875049,
+        "totalReturnPct": -14.091296803429787,
+        "maxDrawdownPct": 14.091296803429787,
+        "tpRate": 0.3448275862068966
       },
       "candidates": {
         "candidates": 650,
@@ -1740,61 +2352,61 @@
         "tpRate": 0.34065934065934067
       },
       "pooledTau": {
-        "trades": 4,
-        "wins": 3,
-        "winRate": 0.75,
+        "trades": 5,
+        "wins": 4,
+        "winRate": 0.8,
         "winRateCI95": [
-          0.301,
-          0.954
+          0.376,
+          0.964
         ],
-        "selectivityCandlesPct": 0.12414649286157665,
-        "selectivityCandidatesPct": 1.6326530612244898,
-        "profitFactor": 7.656803824072673,
-        "expectancyR": 0.7003258625046243,
-        "avgWinR": 1.0740405123013401,
-        "avgLossR": -0.4208180868855232,
-        "sumR": 2.801303450018497,
-        "totalReturnPct": 2.820190595377081,
-        "maxDrawdownPct": 0.42081808688551975,
-        "tpRate": 0.5
+        "selectivityCandlesPct": 0.15518311607697083,
+        "selectivityCandidatesPct": 2.0408163265306123,
+        "profitFactor": 5.827160519585914,
+        "expectancyR": 0.7352773822734727,
+        "avgWinR": 1.1094978392431836,
+        "avgLossR": -0.7616044456053708,
+        "sumR": 3.6763869113673637,
+        "totalReturnPct": 3.7142428438475594,
+        "maxDrawdownPct": 0.7616044456053652,
+        "tpRate": 0.6
       },
       "pooledTop5": {
         "trades": 13,
-        "wins": 7,
-        "winRate": 0.5384615384615384,
+        "wins": 6,
+        "winRate": 0.46153846153846156,
         "winRateCI95": [
-          0.291,
-          0.768
+          0.232,
+          0.709
         ],
         "selectivityCandlesPct": 0.40347610180012417,
         "selectivityCandidatesPct": 5.3061224489795915,
-        "profitFactor": 1.2664138277994723,
-        "expectancyR": 0.13595619806540327,
-        "avgWinR": 1.2002264823187925,
-        "avgLossR": -1.1056924668968844,
-        "sumR": 1.7674305748502426,
-        "totalReturnPct": 1.691372505491584,
-        "maxDrawdownPct": 4.648656021349079,
-        "tpRate": 0.46153846153846156
+        "profitFactor": 0.9949034402589445,
+        "expectancyR": -0.0027967638063400944,
+        "avgWinR": 1.18291000729256,
+        "avgLossR": -1.019116853319683,
+        "sumR": -0.036357929482421225,
+        "totalReturnPct": -0.12065822067915954,
+        "maxDrawdownPct": 3.3063111422505536,
+        "tpRate": 0.38461538461538464
       },
       "assetOnlyTau": {
-        "trades": 81,
-        "wins": 36,
-        "winRate": 0.4444444444444444,
+        "trades": 39,
+        "wins": 17,
+        "winRate": 0.4358974358974359,
         "winRateCI95": [
-          0.341,
-          0.553
+          0.293,
+          0.59
         ],
-        "selectivityCandlesPct": 2.5139664804469275,
-        "selectivityCandidatesPct": 33.06122448979592,
-        "profitFactor": 0.8540368360633491,
-        "expectancyR": -0.08990432724407753,
-        "avgWinR": 1.1835768115292025,
-        "avgLossR": -1.1086892382627012,
-        "sumR": -7.28225050677028,
-        "totalReturnPct": -7.54556296858182,
-        "maxDrawdownPct": 11.389774876289405,
-        "tpRate": 0.3950617283950617
+        "selectivityCandlesPct": 1.2104283054003724,
+        "selectivityCandidatesPct": 15.918367346938775,
+        "profitFactor": 0.8009125280895039,
+        "expectancyR": -0.12676870180209138,
+        "avgWinR": 1.1699542618942895,
+        "avgLossR": -1.128781901022022,
+        "sumR": -4.943979370281564,
+        "totalReturnPct": -5.079991448894273,
+        "maxDrawdownPct": 9.258661604894725,
+        "tpRate": 0.38461538461538464
       },
       "assetOnlyTop5": {
         "trades": 12,
@@ -1806,13 +2418,13 @@
         ],
         "selectivityCandlesPct": 0.37243947858473,
         "selectivityCandidatesPct": 4.8979591836734695,
-        "profitFactor": 0.8474169870290377,
-        "expectancyR": -0.0969926285194746,
-        "avgWinR": 1.2928285961631938,
+        "profitFactor": 0.8320345314081253,
+        "expectancyR": -0.10677081270070048,
+        "avgWinR": 1.2693609541282516,
         "avgLossR": -1.0897220747213805,
-        "sumR": -1.1639115422336952,
-        "totalReturnPct": -1.2422207107688155,
-        "maxDrawdownPct": 4.953361992896867,
+        "sumR": -1.2812497524084057,
+        "totalReturnPct": -1.356545042757773,
+        "maxDrawdownPct": 3.940815566552707,
         "tpRate": 0.4166666666666667
       },
       "candidates": {
@@ -1847,80 +2459,80 @@
         "tpRate": 0.3921200750469043
       },
       "pooledTau": {
-        "trades": 5,
-        "wins": 1,
-        "winRate": 0.2,
+        "trades": 13,
+        "wins": 3,
+        "winRate": 0.23076923076923078,
         "winRateCI95": [
-          0.036,
-          0.624
+          0.082,
+          0.503
         ],
-        "selectivityCandlesPct": 0.03879577901924271,
-        "selectivityCandidatesPct": 0.7530120481927711,
-        "profitFactor": 0.2748404508596609,
-        "expectancyR": -0.6920023809731645,
-        "avgWinR": 1.3113682816980745,
-        "avgLossR": -1.1928450466409743,
-        "sumR": -3.4600119048658224,
-        "totalReturnPct": -3.4368026849867173,
-        "maxDrawdownPct": 4.686710926144448,
-        "tpRate": 0.2
+        "selectivityCandlesPct": 0.10086902545003104,
+        "selectivityCandidatesPct": 1.957831325301205,
+        "profitFactor": 0.3226055936651068,
+        "expectancyR": -0.6218380671346908,
+        "avgWinR": 1.2833044186967761,
+        "avgLossR": -1.193380812884131,
+        "sumR": -8.08389487275098,
+        "totalReturnPct": -7.854657812027055,
+        "maxDrawdownPct": 9.228911522670792,
+        "tpRate": 0.23076923076923078
       },
       "pooledTop5": {
-        "trades": 29,
-        "wins": 11,
-        "winRate": 0.3793103448275862,
+        "trades": 28,
+        "wins": 12,
+        "winRate": 0.42857142857142855,
         "winRateCI95": [
-          0.227,
-          0.56
+          0.265,
+          0.609
+        ],
+        "selectivityCandlesPct": 0.21725636250775915,
+        "selectivityCandidatesPct": 4.216867469879518,
+        "profitFactor": 0.7691769971123076,
+        "expectancyR": -0.16268825690764072,
+        "avgWinR": 1.2649699025328942,
+        "avgLossR": -1.2334318764880419,
+        "sumR": -4.55527119341394,
+        "totalReturnPct": -4.662007239439536,
+        "maxDrawdownPct": 11.916762216318363,
+        "tpRate": 0.42857142857142855
+      },
+      "assetOnlyTau": {
+        "trades": 19,
+        "wins": 5,
+        "winRate": 0.2631578947368421,
+        "winRateCI95": [
+          0.118,
+          0.488
+        ],
+        "selectivityCandlesPct": 0.14742396027312227,
+        "selectivityCandidatesPct": 2.86144578313253,
+        "profitFactor": 0.35359856099469605,
+        "expectancyR": -0.6201949591316309,
+        "avgWinR": 1.2891991277212738,
+        "avgLossR": -1.3021214187219539,
+        "sumR": -11.783704223500987,
+        "totalReturnPct": -11.263175835166239,
+        "maxDrawdownPct": 11.597536657835292,
+        "tpRate": 0.2631578947368421
+      },
+      "assetOnlyTop5": {
+        "trades": 29,
+        "wins": 12,
+        "winRate": 0.41379310344827586,
+        "winRateCI95": [
+          0.255,
+          0.593
         ],
         "selectivityCandlesPct": 0.22501551831160768,
         "selectivityCandidatesPct": 4.367469879518072,
-        "profitFactor": 0.6250982419567147,
-        "expectancyR": -0.2868122462455872,
-        "avgWinR": 1.2607640133947535,
-        "avgLossR": -1.2325532938035733,
-        "sumR": -8.317555141122028,
-        "totalReturnPct": -8.188441444607285,
-        "maxDrawdownPct": 11.848973144042736,
-        "tpRate": 0.3793103448275862
-      },
-      "assetOnlyTau": {
-        "trades": 31,
-        "wins": 10,
-        "winRate": 0.3225806451612903,
-        "winRateCI95": [
-          0.186,
-          0.499
-        ],
-        "selectivityCandlesPct": 0.24053382991930478,
-        "selectivityCandidatesPct": 4.66867469879518,
-        "profitFactor": 0.5031283541494481,
-        "expectancyR": -0.40459232378302296,
-        "avgWinR": 1.2700297997801386,
-        "avgLossR": -1.2020314302416715,
-        "sumR": -12.542362037273712,
-        "totalReturnPct": -11.993279876326069,
-        "maxDrawdownPct": 11.993279876326069,
-        "tpRate": 0.3225806451612903
-      },
-      "assetOnlyTop5": {
-        "trades": 30,
-        "wins": 10,
-        "winRate": 0.3333333333333333,
-        "winRateCI95": [
-          0.192,
-          0.512
-        ],
-        "selectivityCandlesPct": 0.23277467411545624,
-        "selectivityCandidatesPct": 4.518072289156627,
-        "profitFactor": 0.5256532771436908,
-        "expectancyR": -0.3869854024464934,
-        "avgWinR": 1.2865281988954949,
-        "avgLossR": -1.2237422031174876,
-        "sumR": -11.609562073394802,
-        "totalReturnPct": -11.169217822614286,
-        "maxDrawdownPct": 11.169217822614286,
-        "tpRate": 0.3333333333333333
+        "profitFactor": 0.7228681029442929,
+        "expectancyR": -0.20063636854120812,
+        "avgWinR": 1.2647333113601575,
+        "avgLossR": -1.2350149661186427,
+        "sumR": -5.818454687695035,
+        "totalReturnPct": -5.866284333990279,
+        "maxDrawdownPct": 9.208081850258177,
+        "tpRate": 0.41379310344827586
       },
       "candidates": {
         "candidates": 664,
@@ -1954,80 +2566,80 @@
         "tpRate": 0.3532608695652174
       },
       "pooledTau": {
-        "trades": 1,
-        "wins": 1,
-        "winRate": 1,
+        "trades": 0,
+        "wins": 0,
+        "winRate": 0,
         "winRateCI95": [
-          0.207,
-          1
+          0,
+          0
         ],
-        "selectivityCandlesPct": 0.031036623215394164,
-        "selectivityCandidatesPct": 0.4098360655737705,
-        "profitFactor": null,
-        "expectancyR": 1.3955977503183272,
-        "avgWinR": 1.3955977503183272,
+        "selectivityCandlesPct": 0,
+        "selectivityCandidatesPct": 0,
+        "profitFactor": 0,
+        "expectancyR": 0,
+        "avgWinR": 0,
         "avgLossR": 0,
-        "sumR": 1.3955977503183272,
-        "totalReturnPct": 1.3955977503183226,
+        "sumR": 0,
+        "totalReturnPct": 0,
         "maxDrawdownPct": 0,
-        "tpRate": 1
+        "tpRate": 0
       },
       "pooledTop5": {
-        "trades": 11,
-        "wins": 4,
-        "winRate": 0.36363636363636365,
+        "trades": 9,
+        "wins": 3,
+        "winRate": 0.3333333333333333,
         "winRateCI95": [
-          0.152,
+          0.121,
           0.646
         ],
-        "selectivityCandlesPct": 0.3414028553693358,
-        "selectivityCandidatesPct": 4.508196721311475,
-        "profitFactor": 0.8085997061439234,
-        "expectancyR": -0.1179318852646004,
-        "avgWinR": 1.370108352939972,
-        "avgLossR": -0.9682405928100704,
-        "sumR": -1.2972507379106044,
-        "totalReturnPct": -1.3627053238901343,
-        "maxDrawdownPct": 4.5562230101073915,
-        "tpRate": 0.36363636363636365
+        "selectivityCandlesPct": 0.27932960893854747,
+        "selectivityCandidatesPct": 3.6885245901639343,
+        "profitFactor": 0.7208171270770858,
+        "expectancyR": -0.1780781773190698,
+        "avgWinR": 1.379330316645514,
+        "avgLossR": -0.956782424301362,
+        "sumR": -1.6027035958716283,
+        "totalReturnPct": -1.649445127972049,
+        "maxDrawdownPct": 3.4938407842143375,
+        "tpRate": 0.3333333333333333
       },
       "assetOnlyTau": {
-        "trades": 22,
-        "wins": 8,
-        "winRate": 0.36363636363636365,
+        "trades": 30,
+        "wins": 12,
+        "winRate": 0.4,
         "winRateCI95": [
-          0.197,
-          0.57
+          0.246,
+          0.577
         ],
-        "selectivityCandlesPct": 0.6828057107386716,
-        "selectivityCandidatesPct": 9.01639344262295,
-        "profitFactor": 0.7167538961601474,
-        "expectancyR": -0.19771795666517536,
-        "avgWinR": 1.3758938361848112,
-        "avgLossR": -1.0969246954365963,
-        "sumR": -4.349795046633858,
-        "totalReturnPct": -4.4117691155675764,
-        "maxDrawdownPct": 7.001336963763774,
-        "tpRate": 0.36363636363636365
+        "selectivityCandlesPct": 0.931098696461825,
+        "selectivityCandidatesPct": 12.295081967213115,
+        "profitFactor": 0.8509452152957117,
+        "expectancyR": -0.0968156358118821,
+        "avgWinR": 1.381787277466092,
+        "avgLossR": -1.0825509113305314,
+        "sumR": -2.904469074356463,
+        "totalReturnPct": -3.0812843892353947,
+        "maxDrawdownPct": 8.282507930061495,
+        "tpRate": 0.4
       },
       "assetOnlyTop5": {
-        "trades": 11,
-        "wins": 4,
-        "winRate": 0.36363636363636365,
+        "trades": 12,
+        "wins": 5,
+        "winRate": 0.4166666666666667,
         "winRateCI95": [
-          0.152,
-          0.646
+          0.193,
+          0.68
         ],
-        "selectivityCandlesPct": 0.3414028553693358,
-        "selectivityCandidatesPct": 4.508196721311475,
-        "profitFactor": 0.6856026254639794,
-        "expectancyR": -0.23094523743390935,
-        "avgWinR": 1.3849537348430103,
-        "avgLossR": -1.1543160787350062,
-        "sumR": -2.540397611773003,
-        "totalReturnPct": -2.5915047362759847,
-        "maxDrawdownPct": 3.6722057373030936,
-        "tpRate": 0.36363636363636365
+        "selectivityCandlesPct": 0.37243947858473,
+        "selectivityCandidatesPct": 4.918032786885246,
+        "profitFactor": 0.8624400347865634,
+        "expectancyR": -0.09225701252408162,
+        "avgWinR": 1.3881854238701397,
+        "avgLossR": -1.1497158956628113,
+        "sumR": -1.1070841502889794,
+        "totalReturnPct": -1.1945152572505169,
+        "maxDrawdownPct": 3.6408154642525967,
+        "tpRate": 0.4166666666666667
       },
       "candidates": {
         "candidates": 244,
@@ -2138,13 +2750,14 @@
   ],
   "verdict": {
     "hit": [],
-    "closest": "Gold A unfiltered",
-    "bestExpectancy": "Gold A unfiltered",
-    "bestGoldA": "Gold A + pooledX3 top40%"
+    "closest": "Gold FVG + pooled meta @tau (1R)",
+    "bestExpectancy": "Gold FVG + pooled meta @tau (1.5R outcomes)",
+    "bestGoldA": "Gold A + pooledX3 meta @tau + news-full"
   },
   "eventCounts": {
     "goldA": 31,
     "goldC": 32,
+    "goldFvg": 37,
     "crypto": 3650,
     "gcTestCandles": 8367
   }

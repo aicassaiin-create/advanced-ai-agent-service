@@ -155,6 +155,28 @@ export function goldPortfolio(events, takeFn, { riskFrac = 0.01 } = {}) {
   return { trades, finalEquity: equity, maxDrawdown: maxDD };
 }
 
+// FVG-family portfolio: mirrors fvg-v5 fvgStrategyTrades busy rule — a
+// candidate is skipped when its entry candle is not after the previous
+// trade's exit (entryIdx <= busyUntil). One position at a time, 1% risk.
+export function fvgPortfolio(events, takeFn, { riskFrac = 0.01 } = {}) {
+  const sorted = [...events].sort((a, b) => a.entryIdx - b.entryIdx || a.signalIdx - b.signalIdx);
+  const trades = [];
+  let busyUntil = -Infinity;
+  for (const ev of sorted) {
+    if (ev.entryIdx <= busyUntil) continue;
+    if (!takeFn(ev)) continue;
+    trades.push(ev);
+    busyUntil = ev.exitIdx;
+  }
+  let equity = 1, peak = 1, maxDD = 0;
+  for (const tr of trades) {
+    equity *= 1 + riskFrac * tr.outcome.rNet;
+    peak = Math.max(peak, equity);
+    if (peak > 0) maxDD = Math.max(maxDD, (peak - equity) / peak);
+  }
+  return { trades, finalEquity: equity, maxDrawdown: maxDD };
+}
+
 // Precision-coverage rows for scored events (descriptive, test-ranked as v3).
 export function precisionCoverage(scored, fracs = [0.05, 0.1, 0.2, 0.4]) {
   const sorted = [...scored].sort((a, b) => (b.p - a.p) || (a.ev.decisionTime - b.ev.decisionTime));
