@@ -22,6 +22,53 @@ versioned): [PAPER-TRADING.md](PAPER-TRADING.md). Gate 2 needs
 >= 30 fresh trades and PF > 1.2 before it can pass — early numbers
 are not evidence.
 
+## v7 benchmark (SCALPING: MSS/displacement FVG on gold 5m/15m vs costs) — see BENCHMARK-V7-SCALP.md
+
+Siddarth asked for scalping (2026-12-20). v7 tests the proven
+MSS+displacement FVG family on 5m/15m (Dukascopy XAUUSD 2019→2026
+primary; GC=F ~60d and PAXG transfer), entries edge/q25, targets
+0.75–2R, time stops 8/12/24, spread costs 0.20/0.30/0.50 USD/oz
+charged per trade (netR = grossR − spread/stopDist), purged
+walk-forward folds (test 2022→2026), pooled GBDT meta + a cost-aware
+money-label variant, per-fold selection-clean filter stacks, and an
+EMA(9/21) pullback scalping baseline. Headline honest numbers
+(0.30 spread unless stated):
+
+- **80% at 1:2 (scalping): NOT hit.** Closest selection-clean 2R
+  config: XAU15 stack — 35.0% target-hit [28–42], 42.9% money-win,
+  177 trades, PF 1.15, +0.092R. Arithmetic is not the barrier
+  (oracle @30 trades = 100%); precision is — 80% needs money-ranking
+  AUC ≈ 0.85+, observed 0.50–0.64.
+- **5m scalping does not survive costs; 15m barely does, in 2R
+  form.** Unfiltered base gross PF 0.95 (5m) / 0.96 (15m) at 1R
+  (1.00 / 1.14 at 2R) —
+  the 1h reaction edge mostly evaporates at scalping TFs, and the
+  average 0.30-spread drag (0.19R/trade on 5m, 0.09R on 15m) exceeds
+  the gross expectancy. Best selection-clean PF with >= 100 trades:
+  XAU15 stack @2R, PF 1.15 — but regime-dependent (per-year PF 1.29 /
+  0.63 / 0.79 / 0.97 / 2.43). Paper gate (PF > 1.2, >= 100 trades):
+  **not cleared** — no scalping paper portfolio added.
+- **Meta ranking is cost-blind with target-hit labels.** Test AUCs
+  0.50–0.64 yet meta@tau trails the unfiltered base everywhere:
+  selected 5m trades average $1.73 stop distance (costR 0.287) vs
+  $3.91 (0.193) for the pool — it picks cheap-to-hit small-stop
+  trades that spread costs destroy. Cost-aware money labels fix the
+  stop selection ($3.41, costR 0.171) and lift XAU15 @2R to PF 1.01,
+  but the gross pool PF ≈ 0.94 caps net PF below the stacks.
+  Fold-4 calibrated probabilities collapse below tau (meta abstains
+  through 2026) — calibration drift as gold left the training range.
+- **Session is the strongest scalping lever** (opposite signs by TF):
+  stacks re-select NY 13:00–16:00 UTC for 5m in 4/5 folds
+  (descriptive PF 1.07 @1R, 1.16 @2R) and Asian session for 15m
+  (PF 1.02 @1R, 1.32 @2R). Min-stop filters (stopDist >= 3× spread)
+  help monotonically but cannot reach PF 1 alone.
+- **Frequency reality:** MSS+disp yields ~0.9 candidates/day on 5m;
+  headline configs trade 0.1–0.4/day. The EMA baseline fires
+  ~22/day and loses (PF 0.64 @1R/0.30, 34,846 trades) — frequency
+  without edge is just faster cost bleed. The honest scalping
+  frontier here is a slow 15m intraday strategy (PF ~1.1–1.2 at 2R,
+  ~2h holds), not an 80% scalper.
+
 ## v6 benchmark (the 80% hunt at 1:2; gold MSS/displacement FVG) — see BENCHMARK-V6.md
 
 v6 asks Siddarth's 2026-12-20 question directly: can a selection-clean
