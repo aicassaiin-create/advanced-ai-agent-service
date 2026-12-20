@@ -6,6 +6,24 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v13 — Ranking-skill upgrade: hunt 86% (2026-12-20)
+
+**86% NOT hit; 80% NOT hit selection-clean.** Loser-pattern features
+(35 new: CE depth/vol-expansion/touch-lag/HTF-slope, wick rejection,
+volume z, sweep depth, day-range position, interactions), small
+deterministic models (logistic, GBT ≤50 trees depth ≤3, RF depth 4,
+CDF-rank ensemble), wider + cross-asset training pools. Ranking AUC
+(htfStack money-win): v8 **0.625** → best v13 **0.653**
+(F-ens13-expw); binormal requirement at this pool (42 test candidates,
+71.4% base rate, 30-trade selection = 71% of pool): **0.724 for 80%,
+0.850 for 86%**. Closest selection-clean at ≥30 trades: F-rf13
+**70.0%, 30 trades, PF 2.49 (S1) / 2.87 (H1)**. Even test-peeked tau
+maxes at 80.0% — the pool is too small for 86% without near-oracle
+ranking. Features help the general pool (AUC 0.495 → 0.591 ens8→ens13)
+but not significantly the 42-candidate htf subset. S1/H1 baselines
+reproduced verified. No portfolio I spec. Full report:
+[BENCHMARK-V13.md](BENCHMARK-V13.md).
+
 ## v11 — Non-ICT edge hunt: nine 1h/4h families stacked with R6 (2026-12-20)
 
 **Frequency is solved; edge at frequency is not.** Nine non-ICT
