@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "startTs": 1797740846298,
+ "startIso": "2026-12-20T04:27:26.298Z",
+ "modelVersion": 1,
+ "lastProcessedOpenTime": 1797627600000,
+ "seen": {},
+ "portfolios": {
+  "CHAMPION-1R": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "closedTrades": []
+  },
+  "PARTIAL-12": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "closedTrades": []
+  },
+  "PURE-2R": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "closedTrades": []
+  }
+ },
+ "equityCurve": [
+  {
+   "ts": 1797740846298,
+   "iso": "2026-12-20T04:27:26.298Z",
+   "CHAMPION-1R": 10000,
+   "PARTIAL-12": 10000,
+   "PURE-2R": 10000
+  }
+ ]
+}

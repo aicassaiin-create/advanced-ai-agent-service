@@ -6,6 +6,22 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## Forward paper trading — LIVE since 2026-12-20 (Gate 2)
+
+The frozen v4.1 pooled meta model (tau 0.40, OOF AUC 0.538) is running
+forward on live GC=F 1h candles in three $10,000 paper portfolios
+(1% risk/trade): **CHAMPION-1R** (edge entry, 1R, meta-filtered),
+**PARTIAL-12** (q25 entry, 50%@1R + breakeven runner to 2R), and
+**PURE-2R** (edge entry, 2R, meta-filtered). Paper start:
+2026-12-20T04:27:26Z; no trades backfilled. Costs: 0.30 USD/oz
+round-trip spread equivalent (`costR = spread / stopDist`). Live
+stats: `node engine/paper-forward.mjs status`; signal/trade log:
+[paper-forward-log.csv](paper-forward-log.csv). Full description,
+weekly review checklist and retrain policy (monthly review only,
+versioned): [PAPER-TRADING.md](PAPER-TRADING.md). Gate 2 needs
+>= 30 fresh trades and PF > 1.2 before it can pass — early numbers
+are not evidence.
+
 ## v6 benchmark (the 80% hunt at 1:2; gold MSS/displacement FVG) — see BENCHMARK-V6.md
 
 v6 asks Siddarth's 2026-12-20 question directly: can a selection-clean

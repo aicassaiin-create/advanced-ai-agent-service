@@ -222,7 +222,7 @@ const GOLD_CTX_LEN = 22;
 const FVG_CTX_LEN = 21;
 const zeros = (n) => new Array(n).fill(0);
 
-function assembleX(ctx, i, side, { asset, tf, source, stopDist, costPerSideTotal, goldCtx = null, fvgCtx = null }) {
+export function assembleX(ctx, i, side, { asset, tf, source, stopDist, costPerSideTotal, goldCtx = null, fvgCtx = null }) {
   const bc = baseAndContext(ctx, i, side, { stopDist, costPerSideTotal });
   if (!bc) return null;
   const x = [...bc.row, ...bc.generic, ...oneHots(asset, tf, source), ...(goldCtx || zeros(GOLD_CTX_LEN)), ...htfBlock(ctx, i, side), ...(fvgCtx || zeros(FVG_CTX_LEN))];
@@ -495,7 +495,7 @@ export const FVG_TARGET_R = 1;
 export const FVG_MAX_AGE = 20;
 export const FVG_TIME_STOP = 24;
 
-function fvgGoldBlock(ctx4, fctx, f, touch, stop) {
+export function fvgGoldBlock(ctx4, fctx, f, touch, stop) {
   const candles = ctx4.candles;
   const side = f.side;
   const atrT = ctx4.aux.atr[touch] || candles[touch].close * 0.002;
@@ -548,7 +548,7 @@ function fvgGoldBlock(ctx4, fctx, f, touch, stop) {
 // Phase-1 FVG features at the touch candle (all causal: formation context
 // uses candles <= formation; CE depth uses the touch candle itself, the
 // decision point — entry fills next open).
-function fvgPhase1Block(ctx4, fctx, f, touch, stop) {
+export function fvgPhase1Block(ctx4, fctx, f, touch, stop) {
   const candles = ctx4.candles;
   const side = f.side;
   const atrT = ctx4.aux.atr[touch] || candles[touch].close * 0.002;

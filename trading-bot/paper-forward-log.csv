@@ -1,0 +1,1 @@
+trade_id,mode,signal_time_utc,signal_time_ist,instrument,timeframe,setup_type,direction,meta_prob,tau_threshold,decision,skip_reason,entry_planned,entry_simulated_or_actual,stop_loss,take_profit,target_R,spread_at_signal_usd,slippage_est_usd,position_size_lots,risk_pct,risk_usd,exit_time_utc,exit_price,exit_reason,result_R,result_usd,news_blackout_check,rules_followed,notes

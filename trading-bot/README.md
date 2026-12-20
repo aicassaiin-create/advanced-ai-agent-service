@@ -22,6 +22,14 @@ paper money, and is backtested walk-forward so overfitting is visible.
 - **No API keys in files, ever.** If you ever choose to go live (see roadmap
   below), keys live only in environment variables on *your own machine* —
   never in this repo, never in chat.
+- **Forward paper trading is live** (Gate 2, since 2026-12-20):
+  `engine/paper-forward.mjs` runs the frozen v4.1 pooled meta model on
+  live GC=F 1h candles across three paper portfolios (CHAMPION-1R,
+  PARTIAL-12, PURE-2R). The model in `model/paper-meta-model.json` is
+  frozen during the forward run — retrain **only at a monthly review**,
+  versioned (`train --force` archives the previous version); a retrain
+  restarts the forward-evidence clock. See
+  [PAPER-TRADING.md](PAPER-TRADING.md).
 
 ## v2: strategy-based pipeline + 93% benchmark
 
