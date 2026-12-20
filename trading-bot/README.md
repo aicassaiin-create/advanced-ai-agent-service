@@ -80,6 +80,34 @@ node data/fetch-v3.mjs     # ~3y BTC-USD + ETH-USD 1h (Coinbase public, no key)
 node benchmark-v3.mjs      # walk-forward v3 benchmark -> BENCHMARK-V3.md
 ```
 
+## v4: pooled meta-labeling, gold ICT-A primary
+
+v4 pools candidate events across assets and timeframes under **global time
+folds** (purged by label end time, >=72h embargo): gold ICT-A/C setups
+(GC=F 1h, the XAUUSD proxy from [BENCHMARK-ICT-XAU.md](BENCHMARK-ICT-XAU.md))
+plus the v3 crypto primaries (BTC/ETH 1h+4h). Features add ICT event
+context (pool kind, displacement size, sweep depth, premium/discount,
+distance to opposing liquidity, session flags) and higher-timeframe/daily
+context (4h trend, prior-day range position, daily EMA200 slope). Meta
+variants compared: gold-only, pooled, pooled with gold ×3, and per-asset
+models as the controlled pooling test. A news-exclusion test drops gold
+entries within ±30 min of CPI/NFP/FOMC releases (FOMC dates real from
+federalreserve.gov; CPI/NFP rule-based and labelled approximate).
+
+**Honest result: 93% was not hit.** Gold ICT-A unfiltered remains the
+best >=30-trade config (45.2% win, 31 trades, PF 1.59, +0.291R). Pooling
+*hurts* gold ranking (test AUC 0.483 pooled vs 0.571 gold-only — gold is
+~2% of pooled training events) while *helping* crypto ranking (pooled AUC
+beats per-asset models on all four BTC/ETH combos), though crypto stays
+negative-expectancy after costs. News exclusion is a near-no-op for gold
+A (0–2 of 31 trades affected). Full tables in
+[BENCHMARK-V4.md](BENCHMARK-V4.md).
+
+```bash
+node benchmark-v4.mjs      # pooled walk-forward v4 benchmark -> BENCHMARK-V4.md
+node test-v4.mjs           # v4 tests (folds, causality, news calendar, AUC)
+```
+
 ## How training works (v1)
 
 1. **Features** per candle: RSI, MACD histogram, EMA-cross distance,
@@ -133,6 +161,14 @@ Try other markets: `node data/fetch-klines.mjs ETHUSDT 4h 1000` then
 | `engine/primary-v3.mjs` | Sparse primary candidate generators (4, long+short) |
 | `engine/meta-v3.mjs` | Meta-labeler (events-only GBDT, Platt, tau) + R portfolio metrics |
 | `benchmark-v3.mjs` | v3 walk-forward benchmark -> `BENCHMARK-V3.md` |
+| `engine/ict.mjs` / `engine/ict-strategies.mjs` | ICT detectors + mechanical strategies (BTC comparison) |
+| `engine/ict-xau.mjs` | ICT adapted for gold: sessions, pools, setups A–D, execution |
+| `data/fetch-xau.mjs` | Gold data (Yahoo GC=F + Coinbase PAXG, no key) |
+| `engine/events-v4.mjs` | Pooled v4 event dataset (gold ICT + crypto primaries, HTF context) |
+| `engine/meta-v4.mjs` | Global time folds, pooled meta training, AUC, gold portfolio |
+| `engine/news-calendar.mjs` | CPI/NFP/FOMC release calendar (FOMC real; CPI/NFP rule-based) |
+| `benchmark-v4.mjs` | v4 pooled walk-forward benchmark -> `BENCHMARK-V4.md` |
+| `test-v4.mjs` | v4 tests (54): folds, causality, news DST, shuffled-label AUC |
 | `train.mjs` / `train-v2.mjs` | Training CLIs with human-feedback weighting |
 | `run-backtest.mjs` | v1 walk-forward run + `RESULTS.md` |
 | `paper-trade.mjs` | Paper trading loop with decision logging |

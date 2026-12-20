@@ -3,6 +3,40 @@
 > Paper trading only. Education/research tooling, not financial advice.
 > Past backtest performance does not predict future results.
 
+## v4 benchmark (pooled meta-labeling, gold ICT-A primary) — see BENCHMARK-V4.md
+
+Pipeline v4 pools candidate events across assets/timeframes (gold ICT-A/C
+on GC=F 1h + v3 crypto primaries on BTC/ETH 1h+4h) under global time
+folds purged by label end time, and asks whether pooling lifts the gold
+ICT-A meta filter. Gold ICT parameters are re-tuned per fold on train
+inner folds only; the ICT-XAU A-noKZ baseline reproduces exactly
+(24 trades, 54.2%, PF 2.05, +0.343R). Headline honest numbers (v4 folds):
+
+- **93% target: NOT hit.** Closest honest config (>= 30 trades): gold
+  ICT-A **unfiltered** — 45.2% win [29–62] over 31 trades, PF 1.59,
+  +0.291R/trade. No meta variant beats it on expectancy at >= 30 trades.
+- **Pooling hurts gold, helps crypto ranking.** Gold A test AUC: goldOnly
+  0.571 vs pooled 0.483 vs pooledX3 0.479 (n=31) — crypto-dominated
+  training (gold ≈ 2% of pooled train events) degrades gold ranking;
+  pooled @tau expectancy -0.049R vs unfiltered +0.291R. GoldOnly @tau:
+  46.2%, 13 trades, PF 1.76, +0.322R (marginal lift, tiny sample).
+  On crypto, pooled AUC beats per-asset models on all four asset/TF
+  combos (e.g. ETH-4h 0.592 vs 0.518), and pooled top-5% expectancy
+  beats assetOnly top-5% on 3 of 4 combos — but every crypto config
+  with >= 30 trades remains negative-expectancy after costs.
+- **News exclusion (CPI/NFP/FOMC ±30 min):** near-zero effect on gold A —
+  exact-calendar (NFP+FOMC) exclusion removes 0 of 31 trades; adding
+  approximate CPI removes 2 (which averaged +0.384R). Gold A entries
+  rarely land in release windows at 1h resolution.
+- At gold A's observed win/loss sizes (avg win 1.74R / avg loss -0.90R),
+  empirical break-even precision is 34.1%; a true 93% win rate would
+  imply PF ≈ 25.7. Observed pooled-meta money precision peaks at 57.1%
+  (top-20% coverage, 7 candidates) — the gap to 93% remains large.
+
+Full tables (variants, coverage curves, AUC comparison, per-fold
+stability, news diagnostics): [BENCHMARK-V4.md](BENCHMARK-V4.md).
+Run it yourself: `node benchmark-v4.mjs` (data already in `data/`).
+
 ## v3 benchmark (real data, meta-labeling) — see BENCHMARK-V3.md
 
 Pipeline v3 (rule-based primary signals + triple-barrier labels at fixed
