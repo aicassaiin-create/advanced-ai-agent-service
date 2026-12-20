@@ -1,0 +1,7787 @@
+{
+ "generated": "2026-12-20T05:34:43.711Z",
+ "pools": {
+  "spot1h": {
+   "candidates": 293,
+   "accounting": {
+    "mssDispFvgs": 388,
+    "candidates": 293,
+    "noEdgeTouch": 94,
+    "incompleteWindow": 1,
+    "droppedFeatures": 0
+   }
+  },
+  "spot15m": {
+   "candidates": 1207
+  },
+  "gc": {
+   "candidates": 57
+  },
+  "s6Spot": {
+   "chainFvgs": 143,
+   "noTouch": 70,
+   "invalid": 4,
+   "signals": 69
+  },
+  "s7Spot": {
+   "setups": 508,
+   "noTouch": 281,
+   "invalid": 20,
+   "signals": 207
+  },
+  "s6Gc": {
+   "chainFvgs": 29,
+   "noTouch": 8,
+   "invalid": 1,
+   "signals": 20
+  },
+  "s7Gc": {
+   "setups": 79,
+   "noTouch": 39,
+   "invalid": 3,
+   "signals": 37
+  }
+ },
+ "testYears": 5.965776865160849,
+ "folds": [
+  {
+   "fold": 0,
+   "testStartISO": "2021-01-01T00:00:00.000Z",
+   "testCandidates": 43,
+   "valCandidates": 19,
+   "valSignals": 82,
+   "testSignals": 182,
+   "valYears": 0.6966689482089893,
+   "entry": "edge",
+   "greedyPure2R": [],
+   "gate": {
+    "S1": {
+     "trades": 2,
+     "win": 0.5,
+     "pf": 0.4644463909711153,
+     "expR": -0.27501275777001577,
+     "eligible": true,
+     "reason": "insufficient val trades (<5)"
+    },
+    "S2": {
+     "trades": 2,
+     "win": 0.5,
+     "pf": 0.9512907226409489,
+     "expR": -0.02501275777001577,
+     "eligible": true,
+     "reason": "insufficient val trades (<5)"
+    },
+    "S3": {
+     "trades": 3,
+     "win": 0.3333333333333333,
+     "pf": 0.4915020675596569,
+     "expR": -0.3548242392716146,
+     "eligible": true,
+     "reason": "insufficient val trades (<5)"
+    },
+    "S4": {
+     "trades": 11,
+     "win": 0.36363636363636365,
+     "pf": 0.5344450361995533,
+     "expR": -0.30888888648980417,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S5": {
+     "trades": 18,
+     "win": 0.2777777777777778,
+     "pf": 0.6008042048614077,
+     "expR": -0.28165864471659957,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S6": {
+     "trades": 3,
+     "win": 0.6666666666666666,
+     "pf": 2.8114536632495906,
+     "expR": 0.6234083517967117,
+     "eligible": true,
+     "reason": "insufficient val trades (<5)"
+    },
+    "S7": {
+     "trades": 12,
+     "win": 0.4166666666666667,
+     "pf": 0.5912810023430775,
+     "expR": -0.2671030998961641,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 19,
+     "win": 0.47368421052631576,
+     "pf": 0.8334477988931348,
+     "expR": -0.0912833382741336,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S2",
+    "S3",
+    "S6"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.5555757630782495,
+     "exp": 0.5555757630782495
+    },
+    "S2": {
+     "win": 0.5674469753845511,
+     "exp": 0.5674469753845511
+    },
+    "S4": {
+     "win": 0.5674469753845511,
+     "exp": 0.5674469753845511
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.6753246753246753,
+     "n": 36
+    },
+    "m2R": {
+     "auc": 0.478125,
+     "n": 36
+    },
+    "t1R": {
+     "auc": 0.5333333333333333,
+     "n": 36
+    },
+    "m1R": {
+     "auc": 0.5819397993311036,
+     "n": 36
+    },
+    "mP": {
+     "auc": 0.6287625418060201,
+     "n": 36
+    }
+   },
+   "trainCounts": {
+    "spot": 63,
+    "pooled": 329
+   },
+   "picks": {
+    "quality": {
+     "rung": "max shrinkage expR (no config reached 30 val trades)",
+     "val": {
+      "streams": [
+       "S1",
+       "S6"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 5,
+      "freq": 7.177009988537743,
+      "win": 0.6,
+      "pf": 1.6410395313696353,
+      "expR": 0.26403990797002075
+     },
+     "test": {
+      "trades": 17,
+      "freq": 17.01164383561644,
+      "win": 0.6470588235294118,
+      "winCI": [
+       0.4129996672121182,
+       0.826905138560951
+      ],
+      "pf": 1.8768247442569181,
+      "expR": 0.33060273557998293,
+      "maxDD": 2.216439768756526,
+      "deduped": 4,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 11,
+        "moneyWins": 9,
+        "moneyRate": 0.8181818181818182,
+        "targetRate": 0.5454545454545454,
+        "pf": 4.659415950264895,
+        "expR": 0.7201131609151017,
+        "sumR": 7.921244770066119
+       },
+       "S6": {
+        "trades": 6,
+        "moneyWins": 2,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.16666666666666666,
+        "pf": 0.45797032585789393,
+        "expR": -0.38349971086773493,
+        "sumR": -2.3009982652064096
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max shrinkage expR (no config reached 30 val trades)",
+     "val": {
+      "streams": [
+       "S1",
+       "S6"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 5,
+      "freq": 7.177009988537743,
+      "win": 0.6,
+      "pf": 1.6410395313696353,
+      "expR": 0.26403990797002075
+     },
+     "test": {
+      "trades": 17,
+      "freq": 17.01164383561644,
+      "win": 0.6470588235294118,
+      "winCI": [
+       0.4129996672121182,
+       0.826905138560951
+      ],
+      "pf": 1.8768247442569181,
+      "expR": 0.33060273557998293,
+      "maxDD": 2.216439768756526,
+      "deduped": 4,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 11,
+        "moneyWins": 9,
+        "moneyRate": 0.8181818181818182,
+        "targetRate": 0.5454545454545454,
+        "pf": 4.659415950264895,
+        "expR": 0.7201131609151017,
+        "sumR": 7.921244770066119
+       },
+       "S6": {
+        "trades": 6,
+        "moneyWins": 2,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.16666666666666666,
+        "pf": 0.45797032585789393,
+        "expR": -0.38349971086773493,
+        "sumR": -2.3009982652064096
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq (no config reached 30 val trades)",
+     "val": {
+      "streams": [
+       "S3",
+       "S6"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 6,
+      "freq": 8.612411986245291,
+      "win": 0.5,
+      "pf": 1.257773835641765,
+      "expR": 0.1342920562625485
+     },
+     "test": {
+      "trades": 17,
+      "freq": 17.01164383561644,
+      "win": 0.5294117647058824,
+      "winCI": [
+       0.30962897311549487,
+       0.738351988039119
+      ],
+      "pf": 1.7903380666077455,
+      "expR": 0.3662332329672344,
+      "maxDD": 3.1234428194730226,
+      "deduped": 4,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S3": {
+        "trades": 11,
+        "moneyWins": 7,
+        "moneyRate": 0.6363636363636364,
+        "targetRate": 0.5454545454545454,
+        "pf": 3.3474442991359825,
+        "expR": 0.7751784750590359,
+        "sumR": 8.526963225649395
+       },
+       "S6": {
+        "trades": 6,
+        "moneyWins": 2,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.16666666666666666,
+        "pf": 0.45797032585789393,
+        "expR": -0.38349971086773493,
+        "sumR": -2.3009982652064096
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L5 max PF overall (band unreachable)",
+     "valFreq": null,
+     "valPf": null,
+     "valWin": null
+    },
+    "low": {
+     "rung": "L5 max PF overall (band unreachable)",
+     "valFreq": null,
+     "valPf": null,
+     "valWin": null
+    },
+    "high": {
+     "rung": "L5 max PF overall (band unreachable)",
+     "valFreq": null,
+     "valPf": null,
+     "valWin": null
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "testStartISO": "2022-01-01T00:00:00.000Z",
+   "testCandidates": 39,
+   "valCandidates": 30,
+   "valSignals": 148,
+   "testSignals": 154,
+   "valYears": 0.6841204654346338,
+   "entry": "edge",
+   "greedyPure2R": [],
+   "gate": {
+    "S1": {
+     "trades": 8,
+     "win": 0.75,
+     "pf": 3.4611897442938138,
+     "expR": 0.6659425525511966,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S2": {
+     "trades": 9,
+     "win": 0.7777777777777778,
+     "pf": 2.975540007588857,
+     "expR": 0.47514370130982375,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S3": {
+     "trades": 9,
+     "win": 0.5555555555555556,
+     "pf": 2.619298057863487,
+     "expR": 0.6535568630412988,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S4": {
+     "trades": 20,
+     "win": 0.75,
+     "pf": 2.555358943258197,
+     "expR": 0.4216895955432084,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S5": {
+     "trades": 29,
+     "win": 0.4482758620689655,
+     "pf": 1.524410462249061,
+     "expR": 0.27538619321340246,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S6": {
+     "trades": 8,
+     "win": 0.375,
+     "pf": 0.6791578327313841,
+     "expR": -0.20031587642115814,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S7": {
+     "trades": 23,
+     "win": 0.34782608695652173,
+     "pf": 0.6899425914682759,
+     "expR": -0.21221525231352747,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 29,
+     "win": 0.6551724137931034,
+     "pf": 1.6413111206102375,
+     "expR": 0.22718798266768941,
+     "eligible": true,
+     "reason": "val expR>0"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S8"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.5,
+     "exp": 0.5
+    },
+    "S2": {
+     "win": 0.5,
+     "exp": 0.5
+    },
+    "S4": {
+     "win": 0.5,
+     "exp": 0.5
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.5980392156862745,
+     "n": 35
+    },
+    "m2R": {
+     "auc": 0.4542483660130719,
+     "n": 35
+    },
+    "t1R": {
+     "auc": 0.43197278911564624,
+     "n": 35
+    },
+    "m1R": {
+     "auc": 0.46938775510204084,
+     "n": 35
+    },
+    "mP": {
+     "auc": 0.5204081632653061,
+     "n": 35
+    }
+   },
+   "trainCounts": {
+    "spot": 99,
+    "pooled": 524
+   },
+   "picks": {
+    "quality": {
+     "rung": "max Wilson-LB win s.t. PF>=1.2, trades>=30",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S8"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 30,
+      "freq": 43.85192596298149,
+      "win": 0.6666666666666666,
+      "pf": 1.9278266887122757,
+      "expR": 0.31773143799133385
+     },
+     "test": {
+      "trades": 34,
+      "freq": 34.02328767123288,
+      "win": 0.5882352941176471,
+      "winCI": [
+       0.42221304146519273,
+       0.7363426221431113
+      ],
+      "pf": 1.3088751328018797,
+      "expR": 0.12616430987880184,
+      "maxDD": 3.999044092446585,
+      "deduped": 21,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S1": {
+        "trades": 4,
+        "moneyWins": 3,
+        "moneyRate": 0.75,
+        "targetRate": 0.25,
+        "pf": 2.1154017161846537,
+        "expR": 0.28701977747080387,
+        "sumR": 1.1480791098832155
+       },
+       "S4": {
+        "trades": 14,
+        "moneyWins": 8,
+        "moneyRate": 0.5714285714285714,
+        "targetRate": 0.5714285714285714,
+        "pf": 1.1905586149682221,
+        "expR": 0.08614203685822487,
+        "sumR": 1.2059885160151482
+       },
+       "S8": {
+        "trades": 16,
+        "moneyWins": 9,
+        "moneyRate": 0.5625,
+        "targetRate": 0.5625,
+        "pf": 1.29641449270475,
+        "expR": 0.12096993187380617,
+        "sumR": 1.9355189099808987
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max shrinkage expR (no PF>=1.0 config at trades>=40)",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S5"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 30,
+      "freq": 43.85192596298149,
+      "win": 0.6333333333333333,
+      "pf": 1.92180894419334,
+      "expR": 0.35106477132466724
+     },
+     "test": {
+      "trades": 34,
+      "freq": 34.02328767123288,
+      "win": 0.5882352941176471,
+      "winCI": [
+       0.42221304146519273,
+       0.7363426221431113
+      ],
+      "pf": 1.8386618740533516,
+      "expR": 0.3425630143863747,
+      "maxDD": 3.9990440924466104,
+      "deduped": 21,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S1": {
+        "trades": 4,
+        "moneyWins": 3,
+        "moneyRate": 0.75,
+        "targetRate": 0.25,
+        "pf": 2.1154017161846537,
+        "expR": 0.28701977747080387,
+        "sumR": 1.1480791098832155
+       },
+       "S4": {
+        "trades": 14,
+        "moneyWins": 8,
+        "moneyRate": 0.5714285714285714,
+        "targetRate": 0.5714285714285714,
+        "pf": 1.1905586149682221,
+        "expR": 0.08614203685822487,
+        "sumR": 1.2059885160151482
+       },
+       "S5": {
+        "trades": 16,
+        "moneyWins": 9,
+        "moneyRate": 0.5625,
+        "targetRate": 0.5,
+        "pf": 2.4231853055268013,
+        "expR": 0.5808171789523986,
+        "sumR": 9.293074863238378
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq (no PF>=1.0 config)",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S5"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 30,
+      "freq": 43.85192596298149,
+      "win": 0.6333333333333333,
+      "pf": 1.92180894419334,
+      "expR": 0.35106477132466724
+     },
+     "test": {
+      "trades": 34,
+      "freq": 34.02328767123288,
+      "win": 0.5882352941176471,
+      "winCI": [
+       0.42221304146519273,
+       0.7363426221431113
+      ],
+      "pf": 1.8386618740533516,
+      "expR": 0.3425630143863747,
+      "maxDD": 3.9990440924466104,
+      "deduped": 21,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S1": {
+        "trades": 4,
+        "moneyWins": 3,
+        "moneyRate": 0.75,
+        "targetRate": 0.25,
+        "pf": 2.1154017161846537,
+        "expR": 0.28701977747080387,
+        "sumR": 1.1480791098832155
+       },
+       "S4": {
+        "trades": 14,
+        "moneyWins": 8,
+        "moneyRate": 0.5714285714285714,
+        "targetRate": 0.5714285714285714,
+        "pf": 1.1905586149682221,
+        "expR": 0.08614203685822487,
+        "sumR": 1.2059885160151482
+       },
+       "S5": {
+        "trades": 16,
+        "moneyWins": 9,
+        "moneyRate": 0.5625,
+        "targetRate": 0.5,
+        "pf": 2.4231853055268013,
+        "expR": 0.5808171789523986,
+        "sumR": 9.293074863238378
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 43.85192596298149,
+     "valPf": 1.9278266887122757,
+     "valWin": 0.6666666666666666
+    },
+    "low": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 43.85192596298149,
+     "valPf": 1.9278266887122757,
+     "valWin": 0.6666666666666666
+    },
+    "high": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 43.85192596298149,
+     "valPf": 1.9278266887122757,
+     "valWin": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "testStartISO": "2023-01-01T00:00:00.000Z",
+   "testCandidates": 33,
+   "valCandidates": 41,
+   "valSignals": 169,
+   "testSignals": 136,
+   "valYears": 1.0958247775496235,
+   "entry": "edge",
+   "greedyPure2R": [
+    "sweepSess",
+    "newsFree"
+   ],
+   "gate": {
+    "S1": {
+     "trades": 6,
+     "win": 0.6666666666666666,
+     "pf": 1.72936335807872,
+     "expR": 0.25280387171991187,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S2": {
+     "trades": 6,
+     "win": 0.6666666666666666,
+     "pf": 1.72936335807872,
+     "expR": 0.25280387171991187,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S3": {
+     "trades": 6,
+     "win": 0.3333333333333333,
+     "pf": 0.8895865454421975,
+     "expR": -0.08052946161342149,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S4": {
+     "trades": 35,
+     "win": 0.6571428571428571,
+     "pf": 1.7605029745696568,
+     "expR": 0.2563213855738482,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S5": {
+     "trades": 32,
+     "win": 0.59375,
+     "pf": 2.733459663290208,
+     "expR": 0.6974050300693232,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S6": {
+     "trades": 5,
+     "win": 0.6,
+     "pf": 1.8805013664463681,
+     "expR": 0.37167161714167796,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S7": {
+     "trades": 29,
+     "win": 0.20689655172413793,
+     "pf": 0.32470892215811664,
+     "expR": -0.5964575610467301,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 40,
+     "win": 0.625,
+     "pf": 1.5181025839958966,
+     "expR": 0.19361214180379785,
+     "eligible": true,
+     "reason": "val expR>0"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S2",
+    "S4",
+    "S5",
+    "S6",
+    "S8"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.05,
+     "exp": 0.05
+    },
+    "S2": {
+     "win": 0.5,
+     "exp": 0.5
+    },
+    "S4": {
+     "win": 0.5,
+     "exp": 0.5
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.7077922077922078,
+     "n": 29
+    },
+    "m2R": {
+     "auc": 0.5,
+     "n": 29
+    },
+    "t1R": {
+     "auc": 0.5808080808080808,
+     "n": 29
+    },
+    "m1R": {
+     "auc": 0.47058823529411764,
+     "n": 29
+    },
+    "mP": {
+     "auc": 0.49019607843137253,
+     "n": 29
+    }
+   },
+   "trainCounts": {
+    "spot": 134,
+    "pooled": 681
+   },
+   "picks": {
+    "quality": {
+     "rung": "max Wilson-LB win s.t. PF>=1.2, trades>=30",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S6"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 36,
+      "freq": 32.851967520299816,
+      "win": 0.6666666666666666,
+      "pf": 1.8729794065973877,
+      "expR": 0.2860575847520315
+     },
+     "test": {
+      "trades": 28,
+      "freq": 28.01917808219178,
+      "win": 0.42857142857142855,
+      "winCI": [
+       0.2650829618073122,
+       0.609295210143846
+      ],
+      "pf": 0.6732808253180629,
+      "expR": -0.19281140123762666,
+      "maxDD": 7.678843413584041,
+      "deduped": 11,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.4,
+        "pf": 2.9879563274349006,
+        "expR": 0.41933167143152195,
+        "sumR": 2.09665835715761
+       },
+       "S4": {
+        "trades": 21,
+        "moneyWins": 7,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.3333333333333333,
+        "pf": 0.45949141246328495,
+        "expR": -0.3707714963841194,
+        "sumR": -7.7862014240665065
+       },
+       "S6": {
+        "trades": 2,
+        "moneyWins": 1,
+        "moneyRate": 0.5,
+        "targetRate": 0.5,
+        "pf": 1.2733227027859564,
+        "expR": 0.14541191612767623,
+        "sumR": 0.29082383225535247
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max freq s.t. PF>=1.3, win>=45%, shrinkExp>0.03, trades>=40",
+     "val": {
+      "streams": [
+       "S1",
+       "S5",
+       "S6",
+       "S8"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 42,
+      "freq": 38.327295440349786,
+      "win": 0.5952380952380952,
+      "pf": 2.2916427663110364,
+      "expR": 0.5241994023648485
+     },
+     "test": {
+      "trades": 31,
+      "freq": 31.02123287671233,
+      "win": 0.3548387096774194,
+      "winCI": [
+       0.21116447741565816,
+       0.530523619571851
+      ],
+      "pf": 0.6201935263864746,
+      "expR": -0.24756852282205402,
+      "maxDD": 8.368328748815934,
+      "deduped": 36,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.4,
+        "pf": 2.9879563274349006,
+        "expR": 0.41933167143152195,
+        "sumR": 2.09665835715761
+       },
+       "S5": {
+        "trades": 20,
+        "moneyWins": 5,
+        "moneyRate": 0.25,
+        "targetRate": 0.15,
+        "pf": 0.5293983992253717,
+        "expR": -0.34921293295037154,
+        "sumR": -6.9842586590074305
+       },
+       "S6": {
+        "trades": 4,
+        "moneyWins": 2,
+        "moneyRate": 0.5,
+        "targetRate": 0.25,
+        "pf": 0.6818701739204467,
+        "expR": -0.17773849778577455,
+        "sumR": -0.7109539911430982
+       },
+       "S8": {
+        "trades": 2,
+        "moneyWins": 0,
+        "moneyRate": 0,
+        "targetRate": 0,
+        "pf": 0,
+        "expR": -1.0380349572453773,
+        "sumR": -2.0760699144907546
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq s.t. PF>=1.15, shrinkExp>0, trades>=40",
+     "val": {
+      "streams": [
+       "S1",
+       "S5",
+       "S6",
+       "S8"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 42,
+      "freq": 38.327295440349786,
+      "win": 0.5952380952380952,
+      "pf": 2.2916427663110364,
+      "expR": 0.5241994023648485
+     },
+     "test": {
+      "trades": 31,
+      "freq": 31.02123287671233,
+      "win": 0.3548387096774194,
+      "winCI": [
+       0.21116447741565816,
+       0.530523619571851
+      ],
+      "pf": 0.6201935263864746,
+      "expR": -0.24756852282205402,
+      "maxDD": 8.368328748815934,
+      "deduped": 36,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.4,
+        "pf": 2.9879563274349006,
+        "expR": 0.41933167143152195,
+        "sumR": 2.09665835715761
+       },
+       "S5": {
+        "trades": 20,
+        "moneyWins": 5,
+        "moneyRate": 0.25,
+        "targetRate": 0.15,
+        "pf": 0.5293983992253717,
+        "expR": -0.34921293295037154,
+        "sumR": -6.9842586590074305
+       },
+       "S6": {
+        "trades": 4,
+        "moneyWins": 2,
+        "moneyRate": 0.5,
+        "targetRate": 0.25,
+        "pf": 0.6818701739204467,
+        "expR": -0.17773849778577455,
+        "sumR": -0.7109539911430982
+       },
+       "S8": {
+        "trades": 2,
+        "moneyWins": 0,
+        "moneyRate": 0,
+        "targetRate": 0,
+        "pf": 0,
+        "expR": -1.0380349572453773,
+        "sumR": -2.0760699144907546
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 38.327295440349786,
+     "valPf": 1.6259170397327853,
+     "valWin": 0.6190476190476191
+    },
+    "low": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 38.327295440349786,
+     "valPf": 1.6259170397327853,
+     "valWin": 0.6190476190476191
+    },
+    "high": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 38.327295440349786,
+     "valPf": 1.6259170397327853,
+     "valWin": 0.6190476190476191
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "testStartISO": "2024-01-01T00:00:00.000Z",
+   "testCandidates": 40,
+   "valCandidates": 49,
+   "valSignals": 190,
+   "testSignals": 139,
+   "valYears": 1.5836185261236595,
+   "entry": "q25",
+   "greedyPure2R": [
+    "ob"
+   ],
+   "gate": {
+    "S1": {
+     "trades": 5,
+     "win": 0.8,
+     "pf": 3.434421992852506,
+     "expR": 0.5231165598855585,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S2": {
+     "trades": 5,
+     "win": 0.8,
+     "pf": 2.96905305225061,
+     "expR": 0.42311655988555846,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S3": {
+     "trades": 7,
+     "win": 0.5714285714285714,
+     "pf": 1.9180021917454007,
+     "expR": 0.4248897054863759,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S4": {
+     "trades": 38,
+     "win": 0.5526315789473685,
+     "pf": 1.1347342611402356,
+     "expR": 0.05963924041810733,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S5": {
+     "trades": 25,
+     "win": 0.6,
+     "pf": 2.619085435247536,
+     "expR": 0.7007641549788869,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S6": {
+     "trades": 11,
+     "win": 0.45454545454545453,
+     "pf": 0.8675756654873797,
+     "expR": -0.07806079986330947,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S7": {
+     "trades": 44,
+     "win": 0.20454545454545456,
+     "pf": 0.3375337802646127,
+     "expR": -0.5749149416348204,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 43,
+     "win": 0.5348837209302325,
+     "pf": 1.0415870894888728,
+     "expR": 0.019466073547620737,
+     "eligible": true,
+     "reason": "val expR>0"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S8"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.425,
+     "exp": 0.425
+    },
+    "S2": {
+     "win": 0.425,
+     "exp": 0.425
+    },
+    "S4": {
+     "win": 0.425,
+     "exp": 0.425
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.37916666666666665,
+     "n": 34
+    },
+    "m2R": {
+     "auc": 0.32196969696969696,
+     "n": 34
+    },
+    "t1R": {
+     "auc": 0.35,
+     "n": 34
+    },
+    "m1R": {
+     "auc": 0.35714285714285715,
+     "n": 34
+    },
+    "mP": {
+     "auc": 0.325,
+     "n": 34
+    }
+   },
+   "trainCounts": {
+    "spot": 163,
+    "pooled": 840
+   },
+   "picks": {
+    "quality": {
+     "rung": "max Wilson-LB win s.t. PF>=1.2, trades>=30",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S5"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 40,
+      "freq": 25.258608269701774,
+      "win": 0.575,
+      "pf": 1.3949963921851962,
+      "expR": 0.1661004437069932
+     },
+     "test": {
+      "trades": 28,
+      "freq": 27.942622950819672,
+      "win": 0.42857142857142855,
+      "winCI": [
+       0.2650829618073122,
+       0.609295210143846
+      ],
+      "pf": 0.6750494973017219,
+      "expR": -0.19694783501421156,
+      "maxDD": 10.177641322278053,
+      "deduped": 22,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S1": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.2,
+        "pf": 2.5772739949662418,
+        "expR": 0.3430316477772799,
+        "sumR": 1.7151582388863995
+       },
+       "S4": {
+        "trades": 20,
+        "moneyWins": 7,
+        "moneyRate": 0.35,
+        "targetRate": 0.35,
+        "pf": 0.4889032603048738,
+        "expR": -0.35076515771627415,
+        "sumR": -7.015303154325483
+       },
+       "S5": {
+        "trades": 3,
+        "moneyWins": 1,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.3333333333333333,
+        "pf": 0.90060523884589,
+        "expR": -0.07146482165294654,
+        "sumR": -0.21439446495883963
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max freq s.t. PF>=1.3, win>=45%, shrinkExp>0.03, trades>=40",
+     "val": {
+      "streams": [
+       "S5",
+       "S8"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 43,
+      "freq": 27.15300388992941,
+      "win": 0.5116279069767442,
+      "pf": 1.6314129819307013,
+      "expR": 0.3114775346928393
+     },
+     "test": {
+      "trades": 29,
+      "freq": 28.940573770491802,
+      "win": 0.41379310344827586,
+      "winCI": [
+       0.2551293527964552,
+       0.5926247152148476
+      ],
+      "pf": 0.9508463794983756,
+      "expR": -0.030524894327232134,
+      "maxDD": 9.783154064556502,
+      "deduped": 20,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S5": {
+        "trades": 20,
+        "moneyWins": 7,
+        "moneyRate": 0.35,
+        "targetRate": 0.3,
+        "pf": 0.9136564592962881,
+        "expR": -0.05903412421284526,
+        "sumR": -1.1806824842569053
+       },
+       "S8": {
+        "trades": 9,
+        "moneyWins": 5,
+        "moneyRate": 0.5555555555555556,
+        "targetRate": 0.5555555555555556,
+        "pf": 1.0681561957630523,
+        "expR": 0.03282894986301935,
+        "sumR": 0.2954605487671741
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq s.t. PF>=1.15, shrinkExp>0, trades>=40",
+     "val": {
+      "streams": [
+       "S1",
+       "S4",
+       "S5",
+       "S8"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 44,
+      "freq": 27.784469096671952,
+      "win": 0.5454545454545454,
+      "pf": 1.211635554378187,
+      "expR": 0.09681089658658108
+     },
+     "test": {
+      "trades": 29,
+      "freq": 28.940573770491802,
+      "win": 0.4482758620689655,
+      "winCI": [
+       0.2841291114874579,
+       0.6245233293193238
+      ],
+      "pf": 0.7236140912961407,
+      "expR": -0.16173720305926165,
+      "maxDD": 10.17764132227809,
+      "deduped": 51,
+      "skippedConcurrency": 1,
+      "perStream": {
+       "S1": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.2,
+        "pf": 2.5772739949662418,
+        "expR": 0.3430316477772799,
+        "sumR": 1.7151582388863995
+       },
+       "S4": {
+        "trades": 20,
+        "moneyWins": 7,
+        "moneyRate": 0.35,
+        "targetRate": 0.35,
+        "pf": 0.4889032603048738,
+        "expR": -0.35076515771627415,
+        "sumR": -7.015303154325483
+       },
+       "S5": {
+        "trades": 3,
+        "moneyWins": 1,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.3333333333333333,
+        "pf": 0.90060523884589,
+        "expR": -0.07146482165294654,
+        "sumR": -0.21439446495883963
+       },
+       "S8": {
+        "trades": 1,
+        "moneyWins": 1,
+        "moneyRate": 1,
+        "targetRate": 1,
+        "pf": null,
+        "expR": 0.8241604916793357,
+        "sumR": 0.8241604916793357
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 27.784469096671952,
+     "valPf": 1.211635554378187,
+     "valWin": 0.5454545454545454
+    },
+    "low": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 27.784469096671952,
+     "valPf": 1.211635554378187,
+     "valWin": 0.5454545454545454
+    },
+    "high": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 27.784469096671952,
+     "valPf": 1.211635554378187,
+     "valWin": 0.5454545454545454
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "testStartISO": "2025-01-01T00:00:00.000Z",
+   "testCandidates": 35,
+   "valCandidates": 60,
+   "valSignals": 232,
+   "testSignals": 101,
+   "valYears": 1.6712297513118868,
+   "entry": "q25",
+   "greedyPure2R": [
+    "ob",
+    "sessNoAsia",
+    "newsFree"
+   ],
+   "gate": {
+    "S1": {
+     "trades": 9,
+     "win": 0.7777777777777778,
+     "pf": 3.4126246248498187,
+     "expR": 0.5558786754854629,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S2": {
+     "trades": 8,
+     "win": 0.625,
+     "pf": 1.3355718470401858,
+     "expR": 0.13136215924292677,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S3": {
+     "trades": 11,
+     "win": 0.6363636363636364,
+     "pf": 2.8704125041543525,
+     "expR": 0.7141491813904326,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S4": {
+     "trades": 34,
+     "win": 0.5294117647058824,
+     "pf": 0.9576633395292407,
+     "expR": -0.021416804019159047,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S5": {
+     "trades": 25,
+     "win": 0.56,
+     "pf": 2.145377675099142,
+     "expR": 0.5428155893396084,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S6": {
+     "trades": 17,
+     "win": 0.35294117647058826,
+     "pf": 0.6338463117027264,
+     "expR": -0.25151794581906445,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S7": {
+     "trades": 47,
+     "win": 0.2553191489361702,
+     "pf": 0.47876833270436675,
+     "expR": -0.4395928464947131,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 53,
+     "win": 0.49056603773584906,
+     "pf": 0.8243297832601569,
+     "expR": -0.09650401747571793,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S2",
+    "S3",
+    "S5"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.425,
+     "exp": 0.425
+    },
+    "S2": {
+     "win": 0.425,
+     "exp": 0.425
+    },
+    "S4": {
+     "win": 0.425,
+     "exp": 0.425
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.5763888888888888,
+     "n": 26
+    },
+    "m2R": {
+     "auc": 0.5490196078431373,
+     "n": 26
+    },
+    "t1R": {
+     "auc": 0.4117647058823529,
+     "n": 26
+    },
+    "m1R": {
+     "auc": 0.6,
+     "n": 26
+    },
+    "mP": {
+     "auc": 0.5375,
+     "n": 26
+    }
+   },
+   "trainCounts": {
+    "spot": 197,
+    "pooled": 1009
+   },
+   "picks": {
+    "quality": {
+     "rung": "max Wilson-LB win s.t. PF>=1.2, trades>=30",
+     "val": {
+      "streams": [
+       "S1",
+       "S3",
+       "S5"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 30,
+      "freq": 17.950853242320818,
+      "win": 0.6,
+      "pf": 2.071443842951505,
+      "expR": 0.4625482285048195
+     },
+     "test": {
+      "trades": 12,
+      "freq": 12.008219178082191,
+      "win": 0.3333333333333333,
+      "winCI": [
+       0.13811783989736134,
+       0.609382412602386
+      ],
+      "pf": 0.5706836116416212,
+      "expR": -0.2970016510778146,
+      "maxDD": 6.075832118490918,
+      "deduped": 3,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 2,
+        "moneyWins": 1,
+        "moneyRate": 0.5,
+        "targetRate": 0,
+        "pf": 0.4717928800959842,
+        "expR": -0.2673115963271057,
+        "sumR": -0.5346231926542114
+       },
+       "S3": {
+        "trades": 1,
+        "moneyWins": 0,
+        "moneyRate": 0,
+        "targetRate": 0,
+        "pf": 0,
+        "expR": -1.0261940213794492,
+        "sumR": -1.0261940213794492
+       },
+       "S5": {
+        "trades": 9,
+        "moneyWins": 3,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.2222222222222222,
+        "pf": 0.6801669159830845,
+        "expR": -0.22257806654445714,
+        "sumR": -2.0032025989001143
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max shrinkage expR (no PF>=1.0 config at trades>=40)",
+     "val": {
+      "streams": [
+       "S3",
+       "S5"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 30,
+      "freq": 17.950853242320818,
+      "win": 0.5666666666666667,
+      "pf": 2.134837622835195,
+      "expR": 0.5292148951714869
+     },
+     "test": {
+      "trades": 12,
+      "freq": 12.008219178082191,
+      "win": 0.3333333333333333,
+      "winCI": [
+       0.13811783989736134,
+       0.609382412602386
+      ],
+      "pf": 0.5217083889604378,
+      "expR": -0.33088277556466456,
+      "maxDD": 6.075832118490918,
+      "deduped": 1,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S3": {
+        "trades": 3,
+        "moneyWins": 1,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0,
+        "pf": 0.0348078190555946,
+        "expR": -0.6557969026252868,
+        "sumR": -1.9673907078758603
+       },
+       "S5": {
+        "trades": 9,
+        "moneyWins": 3,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.2222222222222222,
+        "pf": 0.6801669159830845,
+        "expR": -0.22257806654445714,
+        "sumR": -2.0032025989001143
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq (no PF>=1.0 config)",
+     "val": {
+      "streams": [
+       "S2",
+       "S3",
+       "S5"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 31,
+      "freq": 18.549215017064846,
+      "win": 0.5483870967741935,
+      "pf": 1.7189236068754288,
+      "expR": 0.34898138688428787
+     },
+     "test": {
+      "trades": 12,
+      "freq": 12.008219178082191,
+      "win": 0.3333333333333333,
+      "winCI": [
+       0.13811783989736134,
+       0.609382412602386
+      ],
+      "pf": 0.6309128486958592,
+      "expR": -0.25533498441114794,
+      "maxDD": 6.075832118490918,
+      "deduped": 3,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S2": {
+        "trades": 2,
+        "moneyWins": 1,
+        "moneyRate": 0.5,
+        "targetRate": 0.5,
+        "pf": 0.9657923241545723,
+        "expR": -0.017311596327105716,
+        "sumR": -0.03462319265421143
+       },
+       "S3": {
+        "trades": 1,
+        "moneyWins": 0,
+        "moneyRate": 0,
+        "targetRate": 0,
+        "pf": 0,
+        "expR": -1.0261940213794492,
+        "sumR": -1.0261940213794492
+       },
+       "S5": {
+        "trades": 9,
+        "moneyWins": 3,
+        "moneyRate": 0.3333333333333333,
+        "targetRate": 0.2222222222222222,
+        "pf": 0.6801669159830845,
+        "expR": -0.22257806654445714,
+        "sumR": -2.0032025989001143
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 18.549215017064846,
+     "valPf": 1.7189236068754288,
+     "valWin": 0.5483870967741935
+    },
+    "low": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 18.549215017064846,
+     "valPf": 1.7189236068754288,
+     "valWin": 0.5483870967741935
+    },
+    "high": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 18.549215017064846,
+     "valPf": 1.7189236068754288,
+     "valWin": 0.5483870967741935
+    }
+   }
+  },
+  {
+   "fold": 5,
+   "testStartISO": "2026-01-01T00:00:00.000Z",
+   "testCandidates": 32,
+   "valCandidates": 67,
+   "valSignals": 272,
+   "testSignals": 115,
+   "valYears": 2.3198722336299338,
+   "entry": "q25",
+   "greedyPure2R": [
+    "sweepSess",
+    "sessNoAsia",
+    "newsFree"
+   ],
+   "gate": {
+    "S1": {
+     "trades": 6,
+     "win": 0.6666666666666666,
+     "pf": 1.8407427808292067,
+     "expR": 0.29056591229586487,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S2": {
+     "trades": 13,
+     "win": 0.5384615384615384,
+     "pf": 0.9830202517600667,
+     "expR": -0.008173033673965099,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S3": {
+     "trades": 12,
+     "win": 0.5,
+     "pf": 1.3278462978931516,
+     "expR": 0.17043341084399502,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S4": {
+     "trades": 55,
+     "win": 0.45454545454545453,
+     "pf": 0.7209913387204293,
+     "expR": -0.15988896733077948,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S5": {
+     "trades": 34,
+     "win": 0.5,
+     "pf": 1.6887325130290112,
+     "expR": 0.362111622826717,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S6": {
+     "trades": 19,
+     "win": 0.47368421052631576,
+     "pf": 1.2451742722345305,
+     "expR": 0.12337769068148272,
+     "eligible": true,
+     "reason": "val expR>0"
+    },
+    "S7": {
+     "trades": 61,
+     "win": 0.3114754098360656,
+     "pf": 0.6684432670751949,
+     "expR": -0.23781676307586425,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    },
+    "S8": {
+     "trades": 59,
+     "win": 0.423728813559322,
+     "pf": 0.6353570568342212,
+     "expR": -0.22105049559465748,
+     "eligible": false,
+     "reason": "val expR<=0 -> excluded"
+    }
+   },
+   "eligibleStreams": [
+    "S1",
+    "S3",
+    "S5",
+    "S6"
+   ],
+   "taus": {
+    "S1": {
+     "win": 0.45,
+     "exp": 0.45
+    },
+    "S2": {
+     "win": 0.425,
+     "exp": 0.425
+    },
+    "S4": {
+     "win": 0.425,
+     "exp": 0.425
+    }
+   },
+   "testAuc": {
+    "t2R": {
+     "auc": 0.5210084033613446,
+     "n": 31
+    },
+    "m2R": {
+     "auc": 0.4957983193277311,
+     "n": 31
+    },
+    "t1R": {
+     "auc": 0.7,
+     "n": 31
+    },
+    "m1R": {
+     "auc": 0.37727272727272726,
+     "n": 31
+    },
+    "mP": {
+     "auc": 0.39090909090909093,
+     "n": 31
+    }
+   },
+   "trainCounts": {
+    "spot": 223,
+    "pooled": 1178
+   },
+   "picks": {
+    "quality": {
+     "rung": "max Wilson-LB win s.t. PF>=1.2, trades>=30",
+     "val": {
+      "streams": [
+       "S1",
+       "S5"
+      ],
+      "concurrency": "a",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 36,
+      "freq": 15.518095987411487,
+      "win": 0.5277777777777778,
+      "pf": 1.6916776138225749,
+      "expR": 0.3434567181253843
+     },
+     "test": {
+      "trades": 14,
+      "freq": 14.485835694050992,
+      "win": 0.5714285714285714,
+      "winCI": [
+       0.3259026690286936,
+       0.7861949006959948
+      ],
+      "pf": 2.448353129496909,
+      "expR": 0.6277914093405889,
+      "maxDD": 2.0882125837686063,
+      "deduped": 1,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S1": {
+        "trades": 3,
+        "moneyWins": 2,
+        "moneyRate": 0.6666666666666666,
+        "targetRate": 0.6666666666666666,
+        "pf": 2.9538235899024885,
+        "expR": 0.655721428428891,
+        "sumR": 1.967164285286673
+       },
+       "S5": {
+        "trades": 11,
+        "moneyWins": 6,
+        "moneyRate": 0.5454545454545454,
+        "targetRate": 0.5454545454545454,
+        "pf": 2.34780547444315,
+        "expR": 0.6201741314074156,
+        "sumR": 6.821915445481572
+       }
+      }
+     }
+    },
+    "balanced": {
+     "rung": "max freq s.t. PF>=1.3, win>=45%, shrinkExp>0.03, trades>=40",
+     "val": {
+      "streams": [
+       "S3",
+       "S5",
+       "S6"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 51,
+      "freq": 21.983969315499607,
+      "win": 0.47058823529411764,
+      "pf": 1.3935365533137793,
+      "expR": 0.21161862272468873
+     },
+     "test": {
+      "trades": 19,
+      "freq": 19.659348441926348,
+      "win": 0.5789473684210527,
+      "winCI": [
+       0.36275551465160105,
+       0.7685837960796962
+      ],
+      "pf": 2.5139184781633985,
+      "expR": 0.6445303296255809,
+      "maxDD": 4.056688900198183,
+      "deduped": 10,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S3": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.8,
+        "pf": 7.8993380961407755,
+        "expR": 1.389289346795454,
+        "sumR": 6.946446733977269
+       },
+       "S5": {
+        "trades": 9,
+        "moneyWins": 4,
+        "moneyRate": 0.4444444444444444,
+        "targetRate": 0.4444444444444444,
+        "pf": 1.561618851116844,
+        "expR": 0.31584811075455277,
+        "sumR": 2.8426329967909747
+       },
+       "S6": {
+        "trades": 5,
+        "moneyWins": 3,
+        "moneyRate": 0.6,
+        "targetRate": 0.6,
+        "pf": 2.21593362581367,
+        "expR": 0.49139930642355856,
+        "sumR": 2.4569965321177927
+       }
+      }
+     }
+    },
+    "maxfreq": {
+     "rung": "max freq s.t. PF>=1.15, shrinkExp>0, trades>=40",
+     "val": {
+      "streams": [
+       "S3",
+       "S5",
+       "S6"
+      ],
+      "concurrency": "b",
+      "priority": "fixed",
+      "tauMode": {
+       "S1": "win",
+       "S2": "win",
+       "S4": "win"
+      },
+      "trades": 51,
+      "freq": 21.983969315499607,
+      "win": 0.47058823529411764,
+      "pf": 1.3935365533137793,
+      "expR": 0.21161862272468873
+     },
+     "test": {
+      "trades": 19,
+      "freq": 19.659348441926348,
+      "win": 0.5789473684210527,
+      "winCI": [
+       0.36275551465160105,
+       0.7685837960796962
+      ],
+      "pf": 2.5139184781633985,
+      "expR": 0.6445303296255809,
+      "maxDD": 4.056688900198183,
+      "deduped": 10,
+      "skippedConcurrency": 0,
+      "perStream": {
+       "S3": {
+        "trades": 5,
+        "moneyWins": 4,
+        "moneyRate": 0.8,
+        "targetRate": 0.8,
+        "pf": 7.8993380961407755,
+        "expR": 1.389289346795454,
+        "sumR": 6.946446733977269
+       },
+       "S5": {
+        "trades": 9,
+        "moneyWins": 4,
+        "moneyRate": 0.4444444444444444,
+        "targetRate": 0.4444444444444444,
+        "pf": 1.561618851116844,
+        "expR": 0.31584811075455277,
+        "sumR": 2.8426329967909747
+       },
+       "S6": {
+        "trades": 5,
+        "moneyWins": 3,
+        "moneyRate": 0.6,
+        "targetRate": 0.6,
+        "pf": 2.21593362581367,
+        "expR": 0.49139930642355856,
+        "sumR": 2.4569965321177927
+       }
+      }
+     }
+    }
+   },
+   "bandPicksVal": {
+    "headline": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 21.983969315499607,
+     "valPf": 1.3935365533137793,
+     "valWin": 0.47058823529411764
+    },
+    "low": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 21.983969315499607,
+     "valPf": 1.3935365533137793,
+     "valWin": 0.47058823529411764
+    },
+    "high": {
+     "rung": "L4 nearest freq with PF>=1.0 (band unreachable on validation)",
+     "valFreq": 21.983969315499607,
+     "valPf": 1.3935365533137793,
+     "valWin": 0.47058823529411764
+    }
+   }
+  }
+ ],
+ "bands": {
+  "headline": {
+   "band": {
+    "lo": 150,
+    "hi": 200,
+    "label": "150-200/yr (Siddarth's band)"
+   },
+   "stats": {
+    "trades": 142,
+    "targetWins": 54,
+    "targetRate": 0.38028169014084506,
+    "targetCI": [
+     0.30458316031697674,
+     0.46228719766044524
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.2267302168017773,
+    "expR": 0.11959877328966977,
+    "avgWin": 1.3316976656164197,
+    "avgLoss": -1.0260837413753405,
+    "maxDD": 14.920768784737112,
+    "retPct": 17.180693654306033,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 16.983025807133107,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 20,
+      "moneyWins": 16,
+      "moneyRate": 0.8,
+      "targetRate": 0.45,
+      "pf": 3.6281576848326456,
+      "expR": 0.5582991118553471,
+      "sumR": 11.165982237106942
+     },
+     "S3": {
+      "trades": 8,
+      "moneyWins": 5,
+      "moneyRate": 0.625,
+      "targetRate": 0.5,
+      "pf": 2.63506727682887,
+      "expR": 0.6223820032626762,
+      "sumR": 4.97905602610141
+     },
+     "S4": {
+      "trades": 14,
+      "moneyWins": 8,
+      "moneyRate": 0.5714285714285714,
+      "targetRate": 0.5714285714285714,
+      "pf": 1.1905586149682221,
+      "expR": 0.08614203685822487,
+      "sumR": 1.2059885160151482
+     },
+     "S5": {
+      "trades": 74,
+      "moneyWins": 28,
+      "moneyRate": 0.3783783783783784,
+      "targetRate": 0.3108108108108108,
+      "pf": 1.0424319108153122,
+      "expR": 0.0265887042954716,
+      "sumR": 1.9675641178648984
+     },
+     "S6": {
+      "trades": 15,
+      "moneyWins": 7,
+      "moneyRate": 0.4666666666666667,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.9347157801437181,
+      "expR": -0.03699704828211436,
+      "sumR": -0.5549557242317154
+     },
+     "S8": {
+      "trades": 11,
+      "moneyWins": 5,
+      "moneyRate": 0.45454545454545453,
+      "targetRate": 0.45454545454545453,
+      "pf": 0.7222623726042218,
+      "expR": -0.16187357870214367,
+      "sumR": -1.7806093657235804
+     }
+    }
+   },
+   "note": "Headline product = balanced pick (max freq at PF>=1.2 quality); the 150-200/yr band itself is infeasible — see ceiling."
+  }
+ },
+ "references": {
+  "R1-ALL8": {
+   "def": {
+    "id": "R1-ALL8",
+    "streams": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6",
+     "S7",
+     "S8"
+    ],
+    "concurrency": "b",
+    "priority": "fixed"
+   },
+   "stats": {
+    "trades": 326,
+    "targetWins": 111,
+    "targetRate": 0.34049079754601225,
+    "targetCI": [
+     0.29117416008318575,
+     0.39352297939224734
+    ],
+    "moneyWins": 136,
+    "moneyRate": 0.4171779141104294,
+    "moneyCI": [
+     0.36491903642487356,
+     0.4713660167642937
+    ],
+    "pf": 0.8362041699987731,
+    "expR": -0.10004273261542301,
+    "avgWin": 1.2242601838920368,
+    "avgLoss": -1.0479648202207623,
+    "maxDD": 44.31344706865814,
+    "retPct": -29.47443209437489,
+    "tradesPerMonth": null,
+    "winRate": 0.4171779141104294,
+    "winCI": [
+     0.36491903642487356,
+     0.4713660167642937
+    ],
+    "sumR": -32.6139308326279,
+    "tradesPerYear": 54.64502065167508,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S2": {
+      "trades": 3,
+      "moneyWins": 2,
+      "moneyRate": 0.6666666666666666,
+      "targetRate": 0.6666666666666666,
+      "pf": 1.8843898368281213,
+      "expR": 0.30964174673832867,
+      "sumR": 0.928925240214986
+     },
+     "S3": {
+      "trades": 2,
+      "moneyWins": 0,
+      "moneyRate": 0,
+      "targetRate": 0,
+      "pf": 0,
+      "expR": -1.0225754462400118,
+      "sumR": -2.0451508924800237
+     },
+     "S4": {
+      "trades": 99,
+      "moneyWins": 48,
+      "moneyRate": 0.48484848484848486,
+      "targetRate": 0.47474747474747475,
+      "pf": 0.856010195670247,
+      "expR": -0.0769310967061599,
+      "sumR": -7.6161785739098296
+     },
+     "S5": {
+      "trades": 37,
+      "moneyWins": 17,
+      "moneyRate": 0.4594594594594595,
+      "targetRate": 0.40540540540540543,
+      "pf": 1.4685682407981038,
+      "expR": 0.2555044947049552,
+      "sumR": 9.453666304083342
+     },
+     "S6": {
+      "trades": 11,
+      "moneyWins": 4,
+      "moneyRate": 0.36363636363636365,
+      "targetRate": 0.36363636363636365,
+      "pf": 0.7686391153583935,
+      "expR": -0.15406992528751712,
+      "sumR": -1.6947691781626884
+     },
+     "S7": {
+      "trades": 136,
+      "moneyWins": 38,
+      "moneyRate": 0.27941176470588236,
+      "targetRate": 0.19852941176470587,
+      "pf": 0.5629053272288278,
+      "expR": -0.3343866633676516,
+      "sumR": -45.47658621800062
+     },
+     "S8": {
+      "trades": 8,
+      "moneyWins": 4,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 0.8869831992115739,
+      "expR": -0.0596898853748639,
+      "sumR": -0.4775190829989112
+     }
+    }
+   }
+  },
+  "R2-S1S5S8": {
+   "def": {
+    "id": "R2-S1S5S8",
+    "streams": [
+     "S1",
+     "S5",
+     "S8"
+    ],
+    "concurrency": "b",
+    "priority": "fixed"
+   },
+   "stats": {
+    "trades": 179,
+    "targetWins": 69,
+    "targetRate": 0.3854748603351955,
+    "targetCI": [
+     0.3172917926594492,
+     0.4584703971266826
+    ],
+    "moneyWins": 86,
+    "moneyRate": 0.48044692737430167,
+    "moneyCI": [
+     0.4084369639880951,
+     0.5532785318290494
+    ],
+    "pf": 1.2627416902312125,
+    "expR": 0.1389398609939266,
+    "avgWin": 1.3898469218509943,
+    "avgLoss": -1.0178129049599212,
+    "maxDD": 18.894910989992848,
+    "retPct": 26.363827491181468,
+    "tradesPerMonth": null,
+    "winRate": 0.48044692737430167,
+    "winCI": [
+     0.4084369639880951,
+     0.5532785318290494
+    ],
+    "sumR": 24.870235117912863,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     },
+     "S8": {
+      "trades": 37,
+      "moneyWins": 17,
+      "moneyRate": 0.4594594594594595,
+      "targetRate": 0.4594594594594595,
+      "pf": 0.7817256046107622,
+      "expR": -0.12360530951857887,
+      "sumR": -4.573396452187418
+     }
+    }
+   }
+  },
+  "R3-S1S3S5": {
+   "def": {
+    "id": "R3-S1S3S5",
+    "streams": [
+     "S1",
+     "S3",
+     "S5"
+    ],
+    "concurrency": "b",
+    "priority": "fixed"
+   },
+   "stats": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   }
+  },
+  "R4-S4S5S8-a": {
+   "def": {
+    "id": "R4-S4S5S8-a",
+    "streams": [
+     "S4",
+     "S5",
+     "S8"
+    ],
+    "concurrency": "a",
+    "priority": "fixed"
+   },
+   "stats": {
+    "trades": 179,
+    "targetWins": 88,
+    "targetRate": 0.49162011173184356,
+    "targetCI": [
+     0.4193310856640395,
+     0.5642612696861654
+    ],
+    "moneyWins": 93,
+    "moneyRate": 0.5195530726256983,
+    "moneyCI": [
+     0.4467214681709506,
+     0.5915630360119049
+    ],
+    "pf": 1.135696207268017,
+    "expR": 0.0673599137627676,
+    "avgWin": 1.0850907745474647,
+    "avgLoss": -1.0332095054578936,
+    "maxDD": 19.74088013824588,
+    "retPct": 11.58871207808081,
+    "tradesPerMonth": null,
+    "winRate": 0.5195530726256983,
+    "winCI": [
+     0.4467214681709506,
+     0.5915630360119049
+    ],
+    "sumR": 12.0574245635354,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S4": {
+      "trades": 129,
+      "moneyWins": 71,
+      "moneyRate": 0.5503875968992248,
+      "targetRate": 0.5271317829457365,
+      "pf": 1.0896088033508142,
+      "expR": 0.04180058405250427,
+      "sumR": 5.3922753427730505
+     },
+     "S5": {
+      "trades": 41,
+      "moneyWins": 18,
+      "moneyRate": 0.43902439024390244,
+      "targetRate": 0.3902439024390244,
+      "pf": 1.3486662569409333,
+      "expR": 0.19924054451562673,
+      "sumR": 8.168862325140696
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   }
+  },
+  "R5-S1S2S3S5-prob": {
+   "def": {
+    "id": "R5-S1S2S3S5-prob",
+    "streams": [
+     "S1",
+     "S2",
+     "S3",
+     "S5"
+    ],
+    "concurrency": "b",
+    "priority": "prob"
+   },
+   "stats": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3535037747780316,
+    "expR": 0.1847373255155303,
+    "avgWin": 1.4659090105962573,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 28.608099082719196,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 26.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S2": {
+      "trades": 3,
+      "moneyWins": 2,
+      "moneyRate": 0.6666666666666666,
+      "targetRate": 0.6666666666666666,
+      "pf": 1.8843898368281213,
+      "expR": 0.30964174673832867,
+      "sumR": 0.928925240214986
+     },
+     "S3": {
+      "trades": 2,
+      "moneyWins": 0,
+      "moneyRate": 0,
+      "targetRate": 0,
+      "pf": 0,
+      "expR": -1.0225754462400118,
+      "sumR": -2.0451508924800237
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   }
+  },
+  "R6-S1S5": {
+   "def": {
+    "id": "R6-S1S5",
+    "streams": [
+     "S1",
+     "S5"
+    ],
+    "concurrency": "b",
+    "priority": "fixed"
+   },
+   "stats": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   }
+  }
+ },
+ "standalone": {
+  "S1": {
+   "name": "htfStack+metaMoney PARTIAL",
+   "stats": {
+    "trades": 30,
+    "targetWins": 12,
+    "targetRate": 0.4,
+    "targetCI": [
+     0.24590394326083403,
+     0.5767994750172616
+    ],
+    "moneyWins": 23,
+    "moneyRate": 0.7666666666666667,
+    "moneyCI": [
+     0.5907132766967574,
+     0.8820776078949878
+    ],
+    "pf": 2.9461181671270804,
+    "expR": 0.47712271895419345,
+    "avgWin": 0.9421161978421198,
+    "avgLoss": -1.0507129973918503,
+    "maxDD": 1.637084977098838,
+    "retPct": 15.192229592658425,
+    "tradesPerMonth": null,
+    "winRate": 0.7666666666666667,
+    "winCI": [
+     0.5907132766967574,
+     0.8820776078949878
+    ],
+    "sumR": 14.313681568625803,
+    "tradesPerYear": 5.028682882055989,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     }
+    }
+   }
+  },
+  "S2": {
+   "name": "htfStack+metaMoney 1R",
+   "stats": {
+    "trades": 31,
+    "targetWins": 21,
+    "targetRate": 0.6774193548387096,
+    "targetCI": [
+     0.5014068555995079,
+     0.8143076925268695
+    ],
+    "moneyWins": 23,
+    "moneyRate": 0.7419354838709677,
+    "moneyCI": [
+     0.5675352757228489,
+     0.8629845626313024
+    ],
+    "pf": 2.432925573408454,
+    "expR": 0.38549774370810297,
+    "avgWin": 0.882187476339696,
+    "avgLoss": -1.0424852376077263,
+    "maxDD": 2.0688424427277345,
+    "retPct": 12.53985495865766,
+    "tradesPerMonth": null,
+    "winRate": 0.7419354838709677,
+    "winCI": [
+     0.5675352757228489,
+     0.8629845626313024
+    ],
+    "sumR": 11.950430054951193,
+    "tradesPerYear": 5.196305644791189,
+    "perStream": {
+     "S2": {
+      "trades": 31,
+      "moneyWins": 23,
+      "moneyRate": 0.7419354838709677,
+      "targetRate": 0.6774193548387096,
+      "pf": 2.432925573408454,
+      "expR": 0.38549774370810297,
+      "sumR": 11.950430054951193
+     }
+    }
+   }
+  },
+  "S3": {
+   "name": "htfStack pure 2R",
+   "stats": {
+    "trades": 35,
+    "targetWins": 17,
+    "targetRate": 0.4857142857142857,
+    "targetCI": [
+     0.32993980391252736,
+     0.6443146037328837
+    ],
+    "moneyWins": 20,
+    "moneyRate": 0.5714285714285714,
+    "moneyCI": [
+     0.4085712925897337,
+     0.7201566691832108
+    ],
+    "pf": 2.2060471502439225,
+    "expR": 0.5256171679457676,
+    "avgWin": 1.6825117049985732,
+    "avgLoss": -1.0169088814579736,
+    "maxDD": 4.100079511023715,
+    "retPct": 19.723193001001803,
+    "tradesPerMonth": null,
+    "winRate": 0.5714285714285714,
+    "winCI": [
+     0.4085712925897337,
+     0.7201566691832108
+    ],
+    "sumR": 18.396600878101868,
+    "tradesPerYear": 5.8667966957319875,
+    "perStream": {
+     "S3": {
+      "trades": 35,
+      "moneyWins": 20,
+      "moneyRate": 0.5714285714285714,
+      "targetRate": 0.4857142857142857,
+      "pf": 2.2060471502439225,
+      "expR": 0.5256171679457676,
+      "sumR": 18.396600878101868
+     }
+    }
+   }
+  },
+  "S4": {
+   "name": "Champion-1R (pooled meta @tau)",
+   "stats": {
+    "trades": 130,
+    "targetWins": 68,
+    "targetRate": 0.5230769230769231,
+    "targetCI": [
+     0.4377930468307173,
+     0.6070360645965222
+    ],
+    "moneyWins": 71,
+    "moneyRate": 0.5461538461538461,
+    "moneyCI": [
+     0.4604711849762164,
+     0.6291870378782622
+    ],
+    "pf": 1.0707820615300647,
+    "expR": 0.03334039600801053,
+    "avgWin": 0.9234930623436738,
+    "avgLoss": -1.0378602702603295,
+    "maxDD": 17.96226663196902,
+    "retPct": 3.7738506282582573,
+    "tradesPerMonth": null,
+    "winRate": 0.5461538461538461,
+    "winCI": [
+     0.4604711849762164,
+     0.6291870378782622
+    ],
+    "sumR": 4.334251481041369,
+    "tradesPerYear": 21.79095915557595,
+    "perStream": {
+     "S4": {
+      "trades": 130,
+      "moneyWins": 71,
+      "moneyRate": 0.5461538461538461,
+      "targetRate": 0.5230769230769231,
+      "pf": 1.0707820615300647,
+      "expR": 0.03334039600801053,
+      "sumR": 4.334251481041369
+     }
+    }
+   }
+  },
+  "S5": {
+   "name": "Greedy pure2R filtersOnly",
+   "stats": {
+    "trades": 136,
+    "targetWins": 52,
+    "targetRate": 0.38235294117647056,
+    "targetCI": [
+     0.3049747038923803,
+     0.46619496235857777
+    ],
+    "moneyWins": 60,
+    "moneyRate": 0.4411764705882353,
+    "moneyCI": [
+     0.3604800479449154,
+     0.5251047851805636
+    ],
+    "pf": 1.3768874474442891,
+    "expR": 0.2117580282524256,
+    "avgWin": 1.7535344802270487,
+    "avgLoss": -1.0054339075170136,
+    "maxDD": 9.79436731896733,
+    "retPct": 31.541923697548224,
+    "tradesPerMonth": null,
+    "winRate": 0.4411764705882353,
+    "winCI": [
+     0.3604800479449154,
+     0.5251047851805636
+    ],
+    "sumR": 28.79909184232988,
+    "tradesPerYear": 22.79669573198715,
+    "perStream": {
+     "S5": {
+      "trades": 136,
+      "moneyWins": 60,
+      "moneyRate": 0.4411764705882353,
+      "targetRate": 0.38235294117647056,
+      "pf": 1.3768874474442891,
+      "expR": 0.2117580282524256,
+      "sumR": 28.79909184232988
+     }
+    }
+   }
+  },
+  "S6": {
+   "name": "ICT-2022 A-chain CE+OB 1.5R",
+   "stats": {
+    "trades": 54,
+    "targetWins": 22,
+    "targetRate": 0.4074074074074074,
+    "targetCI": [
+     0.2867801518924045,
+     0.5403338975114846
+    ],
+    "moneyWins": 26,
+    "moneyRate": 0.48148148148148145,
+    "moneyCI": [
+     0.3539375603654322,
+     0.6114852495153457
+    ],
+    "pf": 1.252386679634692,
+    "expR": 0.12754464493179032,
+    "avgWin": 1.3144820218135924,
+    "avgLoss": -0.974611490744169,
+    "maxDD": 9.981732788729401,
+    "retPct": 6.718383023735752,
+    "tradesPerMonth": null,
+    "winRate": 0.48148148148148145,
+    "winCI": [
+     0.3539375603654322,
+     0.6114852495153457
+    ],
+    "sumR": 6.887410826316677,
+    "tradesPerYear": 9.05162918770078,
+    "perStream": {
+     "S6": {
+      "trades": 54,
+      "moneyWins": 26,
+      "moneyRate": 0.48148148148148145,
+      "targetRate": 0.4074074074074074,
+      "pf": 1.252386679634692,
+      "expR": 0.12754464493179032,
+      "sumR": 6.887410826316677
+     }
+    }
+   }
+  },
+  "S7": {
+   "name": "OB-retest killzone 2R",
+   "stats": {
+    "trades": 160,
+    "targetWins": 34,
+    "targetRate": 0.2125,
+    "targetCI": [
+     0.15623978153334162,
+     0.2822422645404271
+    ],
+    "moneyWins": 47,
+    "moneyRate": 0.29375,
+    "moneyCI": [
+     0.22867364459504114,
+     0.3684982580230973
+    ],
+    "pf": 0.6062981944084739,
+    "expR": -0.29461745031823744,
+    "avgWin": 1.5445410660988124,
+    "avgLoss": -1.059577187235063,
+    "maxDD": 43.047428057919305,
+    "retPct": -38.40512762506315,
+    "tradesPerMonth": null,
+    "winRate": 0.29375,
+    "winCI": [
+     0.22867364459504114,
+     0.3684982580230973
+    ],
+    "sumR": -47.13879205091799,
+    "tradesPerYear": 26.81964203763194,
+    "perStream": {
+     "S7": {
+      "trades": 160,
+      "moneyWins": 47,
+      "moneyRate": 0.29375,
+      "targetRate": 0.2125,
+      "pf": 0.6062981944084739,
+      "expR": -0.29461745031823744,
+      "sumR": -47.13879205091799
+     }
+    }
+   }
+  },
+  "S8": {
+   "name": "Unfiltered MSS+disp 1R base",
+   "stats": {
+    "trades": 180,
+    "targetWins": 91,
+    "targetRate": 0.5055555555555555,
+    "targetCI": [
+     0.43316615772522116,
+     0.5777127728323893
+    ],
+    "moneyWins": 95,
+    "moneyRate": 0.5277777777777778,
+    "moneyCI": [
+     0.45502894184771125,
+     0.5993657109403411
+    ],
+    "pf": 0.9959138652393849,
+    "expR": -0.0019897513969653778,
+    "avgWin": 0.9188757944862828,
+    "avgLoss": -1.0311924203253018,
+    "maxDD": 23.660195332465783,
+    "retPct": -1.2213871956058386,
+    "tradesPerMonth": null,
+    "winRate": 0.5277777777777778,
+    "winCI": [
+     0.45502894184771125,
+     0.5993657109403411
+    ],
+    "sumR": -0.35815525145376803,
+    "tradesPerYear": 30.172097292335934,
+    "perStream": {
+     "S8": {
+      "trades": 180,
+      "moneyWins": 95,
+      "moneyRate": 0.5277777777777778,
+      "targetRate": 0.5055555555555555,
+      "pf": 0.9959138652393849,
+      "expR": -0.0019897513969653778,
+      "sumR": -0.35815525145376803
+     }
+    }
+   }
+  }
+ },
+ "frontier": {
+  "points": [
+   {
+    "id": "standalone-S1",
+    "freq": 5.028682882055989,
+    "win": 0.7666666666666667,
+    "pf": 2.9461181671270804,
+    "expR": 0.47712271895419345,
+    "trades": 30,
+    "maxDD": 1.637084977098838
+   },
+   {
+    "id": "standalone-S2",
+    "freq": 5.196305644791189,
+    "win": 0.7419354838709677,
+    "pf": 2.432925573408454,
+    "expR": 0.38549774370810297,
+    "trades": 31,
+    "maxDD": 2.0688424427277345
+   },
+   {
+    "id": "standalone-S3",
+    "freq": 5.8667966957319875,
+    "win": 0.5714285714285714,
+    "pf": 2.2060471502439225,
+    "expR": 0.5256171679457676,
+    "trades": 35,
+    "maxDD": 4.100079511023715
+   },
+   {
+    "id": "standalone-S6",
+    "freq": 9.05162918770078,
+    "win": 0.48148148148148145,
+    "pf": 1.252386679634692,
+    "expR": 0.12754464493179032,
+    "trades": 54,
+    "maxDD": 9.981732788729401
+   },
+   {
+    "id": "standalone-S4",
+    "freq": 21.79095915557595,
+    "win": 0.5461538461538461,
+    "pf": 1.0707820615300647,
+    "expR": 0.03334039600801053,
+    "trades": 130,
+    "maxDD": 17.96226663196902
+   },
+   {
+    "id": "pick-quality",
+    "freq": 22.293827443781552,
+    "win": 0.5037593984962406,
+    "pf": 1.0619353816256756,
+    "expR": 0.03174161160542831,
+    "trades": 133,
+    "maxDD": 16.76612276543957
+   },
+   {
+    "id": "standalone-S5",
+    "freq": 22.79669573198715,
+    "win": 0.4411764705882353,
+    "pf": 1.3768874474442891,
+    "expR": 0.2117580282524256,
+    "trades": 136,
+    "maxDD": 9.79436731896733
+   },
+   {
+    "id": "pick-balanced",
+    "freq": 23.80243230839835,
+    "win": 0.4859154929577465,
+    "pf": 1.2267302168017773,
+    "expR": 0.11959877328966977,
+    "trades": 142,
+    "maxDD": 14.920768784737112
+   },
+   {
+    "id": "pick-maxfreq",
+    "freq": 23.80243230839835,
+    "win": 0.4788732394366197,
+    "pf": 1.1950028835315538,
+    "expR": 0.10345183664316711,
+    "trades": 142,
+    "maxDD": 18.014218846361498
+   },
+   {
+    "id": "R6-S1S5",
+    "freq": 23.80243230839835,
+    "win": 0.4859154929577465,
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "trades": 142,
+    "maxDD": 11.077896055116701
+   },
+   {
+    "id": "R3-S1S3S5",
+    "freq": 23.970055071133547,
+    "win": 0.4825174825174825,
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "trades": 143,
+    "maxDD": 11.99040936948391
+   },
+   {
+    "id": "R5-S1S2S3S5-prob",
+    "freq": 23.970055071133547,
+    "win": 0.4825174825174825,
+    "pf": 1.3535037747780316,
+    "expR": 0.1847373255155303,
+    "trades": 143,
+    "maxDD": 11.99040936948391
+   },
+   {
+    "id": "standalone-S7",
+    "freq": 26.81964203763194,
+    "win": 0.29375,
+    "pf": 0.6062981944084739,
+    "expR": -0.29461745031823744,
+    "trades": 160,
+    "maxDD": 43.047428057919305
+   },
+   {
+    "id": "R2-S1S5S8",
+    "freq": 30.004474529600735,
+    "win": 0.48044692737430167,
+    "pf": 1.2627416902312125,
+    "expR": 0.1389398609939266,
+    "trades": 179,
+    "maxDD": 18.894910989992848
+   },
+   {
+    "id": "R4-S4S5S8-a",
+    "freq": 30.004474529600735,
+    "win": 0.5195530726256983,
+    "pf": 1.135696207268017,
+    "expR": 0.0673599137627676,
+    "trades": 179,
+    "maxDD": 19.74088013824588
+   },
+   {
+    "id": "standalone-S8",
+    "freq": 30.172097292335934,
+    "win": 0.5277777777777778,
+    "pf": 0.9959138652393849,
+    "expR": -0.0019897513969653778,
+    "trades": 180,
+    "maxDD": 23.660195332465783
+   },
+   {
+    "id": "R1-ALL8",
+    "freq": 54.64502065167508,
+    "win": 0.4171779141104294,
+    "pf": 0.8362041699987731,
+    "expR": -0.10004273261542301,
+    "trades": 326,
+    "maxDD": 44.31344706865814
+   }
+  ],
+  "closestTo80InBand": null,
+  "closestTo80Any": {
+   "id": "standalone-S1",
+   "freq": 5.028682882055989,
+   "win": 0.7666666666666667,
+   "pf": 2.9461181671270804,
+   "expR": 0.47712271895419345,
+   "trades": 30,
+   "maxDD": 1.637084977098838
+  }
+ },
+ "transfer": {
+  "cutoff": "2025-07-01",
+  "entry": "q25",
+  "greedyPure2R": [
+   "sessNoAsia",
+   "sweepSess",
+   "newsFree"
+  ],
+  "pick": {
+   "rung": "max shrinkage expR (no PF>=1.0 config at trades>=40)",
+   "val": {
+    "streams": [
+     "S5"
+    ],
+    "concurrency": "a",
+    "priority": "fixed",
+    "tauMode": {
+     "S1": "win",
+     "S2": "win",
+     "S4": "win"
+    },
+    "freq": 16.233333333333334,
+    "win": 0.48484848484848486,
+    "pf": 1.5490350227138148
+   }
+  },
+  "gcCandidates": 43,
+  "gcSignals": 144,
+  "stats": {
+   "trades": 16,
+   "targetWins": 7,
+   "targetRate": 0.4375,
+   "targetCI": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "moneyWins": 7,
+   "moneyRate": 0.4375,
+   "moneyCI": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "pf": 1.5898938982958146,
+   "expR": 0.3214888240885114,
+   "avgWin": 1.980532901217926,
+   "avgLoss": -0.9688787914565888,
+   "maxDD": 5.6177184202205686,
+   "retPct": 5.090392498855301,
+   "tradesPerMonth": null,
+   "winRate": 0.4375,
+   "winCI": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "sumR": 5.143821185416183,
+   "tradesPerYear": 10.882681564245809,
+   "perStream": {
+    "S5": {
+     "trades": 16,
+     "moneyWins": 7,
+     "moneyRate": 0.4375,
+     "targetRate": 0.4375,
+     "pf": 1.5898938982958146,
+     "expR": 0.3214888240885114,
+     "sumR": 5.143821185416183
+    }
+   }
+  },
+  "deduped": 0,
+  "skippedConcurrency": 0,
+  "standalone": {
+   "S1": {
+    "trades": 5,
+    "targetWins": 3,
+    "targetRate": 0.6,
+    "targetCI": [
+     0.23071993220883708,
+     0.8823817688407467
+    ],
+    "moneyWins": 5,
+    "moneyRate": 1,
+    "moneyCI": [
+     0.5655085052479191,
+     1
+    ],
+    "pf": null,
+    "expR": 1.086917391339584,
+    "avgWin": 1.086917391339584,
+    "avgLoss": 0,
+    "maxDD": 0,
+    "retPct": 5.547821387260665,
+    "tradesPerMonth": null,
+    "winRate": 1,
+    "winCI": [
+     0.5655085052479191,
+     1
+    ],
+    "sumR": 5.43458695669792,
+    "tradesPerYear": 3.4008379888268156,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     }
+    }
+   },
+   "S2": {
+    "trades": 7,
+    "targetWins": 6,
+    "targetRate": 0.8571428571428571,
+    "targetCI": [
+     0.48686549668097007,
+     0.9743210440510253
+    ],
+    "moneyWins": 6,
+    "moneyRate": 0.8571428571428571,
+    "moneyCI": [
+     0.48686549668097007,
+     0.9743210440510253
+    ],
+    "pf": 5.819458339872328,
+    "expR": 0.7012201882824688,
+    "avgWin": 0.9878375568054508,
+    "avgLoss": -1.0184840228554222,
+    "maxDD": 1.0184840228554297,
+    "retPct": 4.994979513791065,
+    "tradesPerMonth": null,
+    "winRate": 0.8571428571428571,
+    "winCI": [
+     0.48686549668097007,
+     0.9743210440510253
+    ],
+    "sumR": 4.908541317977281,
+    "tradesPerYear": 4.761173184357542,
+    "perStream": {
+     "S2": {
+      "trades": 7,
+      "moneyWins": 6,
+      "moneyRate": 0.8571428571428571,
+      "targetRate": 0.8571428571428571,
+      "pf": 5.819458339872328,
+      "expR": 0.7012201882824688,
+      "sumR": 4.908541317977281
+     }
+    }
+   },
+   "S3": {
+    "trades": 7,
+    "targetWins": 4,
+    "targetRate": 0.5714285714285714,
+    "targetCI": [
+     0.2504542304090258,
+     0.8417830777373732
+    ],
+    "moneyWins": 5,
+    "moneyRate": 0.7142857142857143,
+    "moneyCI": [
+     0.35892909014821267,
+     0.9177828342909844
+    ],
+    "pf": 5.019828615149823,
+    "expR": 0.9361086351412032,
+    "avgWin": 1.6365739708914735,
+    "avgLoss": -0.8150547042344731,
+    "maxDD": 1.6238801016367335,
+    "retPct": 6.68109867426212,
+    "tradesPerMonth": null,
+    "winRate": 0.7142857142857143,
+    "winCI": [
+     0.35892909014821267,
+     0.9177828342909844
+    ],
+    "sumR": 6.552760445988422,
+    "tradesPerYear": 4.761173184357542,
+    "perStream": {
+     "S3": {
+      "trades": 7,
+      "moneyWins": 5,
+      "moneyRate": 0.7142857142857143,
+      "targetRate": 0.5714285714285714,
+      "pf": 5.019828615149823,
+      "expR": 0.9361086351412032,
+      "sumR": 6.552760445988422
+     }
+    }
+   },
+   "S4": {
+    "trades": 33,
+    "targetWins": 21,
+    "targetRate": 0.6363636363636364,
+    "targetCI": [
+     0.46615872621534094,
+     0.7781303383204013
+    ],
+    "moneyWins": 21,
+    "moneyRate": 0.6363636363636364,
+    "moneyCI": [
+     0.46615872621534094,
+     0.7781303383204013
+    ],
+    "pf": 1.6889004536607768,
+    "expR": 0.2550830535737083,
+    "avgWin": 0.9827065120818157,
+    "avgLoss": -1.0182579988154792,
+    "maxDD": 3.007494502655105,
+    "retPct": 8.604583916989373,
+    "tradesPerMonth": null,
+    "winRate": 0.6363636363636364,
+    "winCI": [
+     0.46615872621534094,
+     0.7781303383204013
+    ],
+    "sumR": 8.417740767932374,
+    "tradesPerYear": 22.445530726256983,
+    "perStream": {
+     "S4": {
+      "trades": 33,
+      "moneyWins": 21,
+      "moneyRate": 0.6363636363636364,
+      "targetRate": 0.6363636363636364,
+      "pf": 1.6889004536607768,
+      "expR": 0.2550830535737083,
+      "sumR": 8.417740767932374
+     }
+    }
+   },
+   "S5": {
+    "trades": 16,
+    "targetWins": 7,
+    "targetRate": 0.4375,
+    "targetCI": [
+     0.2309836333518552,
+     0.6682180439322347
+    ],
+    "moneyWins": 7,
+    "moneyRate": 0.4375,
+    "moneyCI": [
+     0.2309836333518552,
+     0.6682180439322347
+    ],
+    "pf": 1.5898938982958146,
+    "expR": 0.3214888240885114,
+    "avgWin": 1.980532901217926,
+    "avgLoss": -0.9688787914565888,
+    "maxDD": 5.6177184202205686,
+    "retPct": 5.090392498855301,
+    "tradesPerMonth": null,
+    "winRate": 0.4375,
+    "winCI": [
+     0.2309836333518552,
+     0.6682180439322347
+    ],
+    "sumR": 5.143821185416183,
+    "tradesPerYear": 10.882681564245809,
+    "perStream": {
+     "S5": {
+      "trades": 16,
+      "moneyWins": 7,
+      "moneyRate": 0.4375,
+      "targetRate": 0.4375,
+      "pf": 1.5898938982958146,
+      "expR": 0.3214888240885114,
+      "sumR": 5.143821185416183
+     }
+    }
+   },
+   "S6": {
+    "trades": 14,
+    "targetWins": 10,
+    "targetRate": 0.7142857142857143,
+    "targetCI": [
+     0.4535045882751561,
+     0.882788120898909
+    ],
+    "moneyWins": 11,
+    "moneyRate": 0.7857142857142857,
+    "moneyCI": [
+     0.5241027622679172,
+     0.9242875166308363
+    ],
+    "pf": 4.9853786040503945,
+    "expR": 0.8637249529106423,
+    "avgWin": 1.3751161339211453,
+    "avgLoss": -1.0113760441278676,
+    "maxDD": 1.0178122722884344,
+    "retPct": 12.712017218527972,
+    "tradesPerMonth": null,
+    "winRate": 0.7857142857142857,
+    "winCI": [
+     0.5241027622679172,
+     0.9242875166308363
+    ],
+    "sumR": 12.092149340748993,
+    "tradesPerYear": 9.522346368715084,
+    "perStream": {
+     "S6": {
+      "trades": 14,
+      "moneyWins": 11,
+      "moneyRate": 0.7857142857142857,
+      "targetRate": 0.7142857142857143,
+      "pf": 4.9853786040503945,
+      "expR": 0.8637249529106423,
+      "sumR": 12.092149340748993
+     }
+    }
+   },
+   "S7": {
+    "trades": 25,
+    "targetWins": 7,
+    "targetRate": 0.28,
+    "targetCI": [
+     0.1428367383738157,
+     0.47576971896558296
+    ],
+    "moneyWins": 8,
+    "moneyRate": 0.32,
+    "moneyCI": [
+     0.17204987516891143,
+     0.5159008626542329
+    ],
+    "pf": 0.8707972614291536,
+    "expR": -0.08475974647439781,
+    "avgWin": 1.7851923052714345,
+    "avgLoss": -0.9647371825900836,
+    "maxDD": 7.052036965384836,
+    "retPct": -2.3117642533016958,
+    "tradesPerMonth": null,
+    "winRate": 0.32,
+    "winCI": [
+     0.17204987516891143,
+     0.5159008626542329
+    ],
+    "sumR": -2.118993661859945,
+    "tradesPerYear": 17.00418994413408,
+    "perStream": {
+     "S7": {
+      "trades": 25,
+      "moneyWins": 8,
+      "moneyRate": 0.32,
+      "targetRate": 0.28,
+      "pf": 0.8707972614291536,
+      "expR": -0.08475974647439781,
+      "sumR": -2.118993661859945
+     }
+    }
+   },
+   "S8": {
+    "trades": 34,
+    "targetWins": 22,
+    "targetRate": 0.6470588235294118,
+    "targetCI": [
+     0.4791365883001342,
+     0.7851228510470394
+    ],
+    "moneyWins": 22,
+    "moneyRate": 0.6470588235294118,
+    "moneyCI": [
+     0.4791365883001342,
+     0.7851228510470394
+    ],
+    "pf": 1.7694399258957876,
+    "expR": 0.27652530322989705,
+    "avgWin": 0.9827707407091932,
+    "avgLoss": -1.0182579988154792,
+    "maxDD": 3.0074945026551174,
+    "retPct": 9.67338285069841,
+    "tradesPerMonth": null,
+    "winRate": 0.6470588235294118,
+    "winCI": [
+     0.4791365883001342,
+     0.7851228510470394
+    ],
+    "sumR": 9.401860309816499,
+    "tradesPerYear": 23.125698324022345,
+    "perStream": {
+     "S8": {
+      "trades": 34,
+      "moneyWins": 22,
+      "moneyRate": 0.6470588235294118,
+      "targetRate": 0.6470588235294118,
+      "pf": 1.7694399258957876,
+      "expR": 0.27652530322989705,
+      "sumR": 9.401860309816499
+     }
+    }
+   }
+  },
+  "fixedStacks": {
+   "R1-ALL8": {
+    "trades": 60,
+    "targetWins": 26,
+    "targetRate": 0.43333333333333335,
+    "targetCI": [
+     0.31572200394400635,
+     0.5589678534530513
+    ],
+    "moneyWins": 28,
+    "moneyRate": 0.4666666666666667,
+    "moneyCI": [
+     0.34627701540988,
+     0.5910679132886489
+    ],
+    "pf": 1.0870217530435267,
+    "expR": 0.04592684017570496,
+    "avgWin": 1.229334847901454,
+    "avgLoss": -0.9895551665843254,
+    "maxDD": 6.8505939857590885,
+    "retPct": 2.3835222426307423,
+    "tradesPerMonth": null,
+    "winRate": 0.4666666666666667,
+    "winCI": [
+     0.34627701540988,
+     0.5910679132886489
+    ],
+    "sumR": 2.755610410542298,
+    "tradesPerYear": 40.81005586592179,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     },
+     "S2": {
+      "trades": 2,
+      "moneyWins": 1,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 0.9744270522304453,
+      "expR": -0.013022819360303806,
+      "sumR": -0.02604563872060761
+     },
+     "S4": {
+      "trades": 26,
+      "moneyWins": 15,
+      "moneyRate": 0.5769230769230769,
+      "targetRate": 0.5769230769230769,
+      "pf": 1.3133042606572911,
+      "expR": 0.13496920961365733,
+      "sumR": 3.5091994499550907
+     },
+     "S5": {
+      "trades": 1,
+      "moneyWins": 0,
+      "moneyRate": 0,
+      "targetRate": 0,
+      "pf": 0,
+      "expR": -1.0158804581158778,
+      "sumR": -1.0158804581158778
+     },
+     "S6": {
+      "trades": 3,
+      "moneyWins": 1,
+      "moneyRate": 0.3333333333333333,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.735381281144197,
+      "expR": -0.17908131626789156,
+      "sumR": -0.5372439488036747
+     },
+     "S7": {
+      "trades": 23,
+      "moneyWins": 6,
+      "moneyRate": 0.2608695652173913,
+      "targetRate": 0.2608695652173913,
+      "pf": 0.7189721698518788,
+      "expR": -0.20039156306393704,
+      "sumR": -4.609005950470552
+     }
+    }
+   },
+   "R2-S1S5S8": {
+    "trades": 34,
+    "targetWins": 16,
+    "targetRate": 0.47058823529411764,
+    "targetCI": [
+     0.31451251633111366,
+     0.6326355957994516
+    ],
+    "moneyWins": 18,
+    "moneyRate": 0.5294117647058824,
+    "moneyCI": [
+     0.3673644042005483,
+     0.6854874836688863
+    ],
+    "pf": 1.4241383763824893,
+    "expR": 0.20299589146519192,
+    "avgWin": 1.2874734445912237,
+    "avgLoss": -1.0170413558015934,
+    "maxDD": 4.959691660649561,
+    "retPct": 6.8744423750213945,
+    "tradesPerMonth": null,
+    "winRate": 0.5294117647058824,
+    "winCI": [
+     0.3673644042005483,
+     0.6854874836688863
+    ],
+    "sumR": 6.901860309816525,
+    "tradesPerYear": 23.125698324022345,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     },
+     "S5": {
+      "trades": 13,
+      "moneyWins": 5,
+      "moneyRate": 0.38461538461538464,
+      "targetRate": 0.38461538461538464,
+      "pf": 1.2207190799126013,
+      "expR": 0.1376656097084905,
+      "sumR": 1.7896529262103766
+     },
+     "S8": {
+      "trades": 16,
+      "moneyWins": 8,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 0.9605138842351951,
+      "expR": -0.020148723318235695,
+      "sumR": -0.3223795730917711
+     }
+    }
+   },
+   "R3-S1S3S5": {
+    "trades": 19,
+    "targetWins": 8,
+    "targetRate": 0.42105263157894735,
+    "targetCI": [
+     0.2314162039203038,
+     0.6372444853483988
+    ],
+    "moneyWins": 10,
+    "moneyRate": 0.5263157894736842,
+    "moneyCI": [
+     0.31707482511825114,
+     0.7267049451255145
+    ],
+    "pf": 1.6799511089799088,
+    "expR": 0.3266187294764671,
+    "avgWin": 1.533252362040407,
+    "avgLoss": -1.0140853067056885,
+    "maxDD": 4.9596916606495425,
+    "retPct": 6.212617810021159,
+    "tradesPerMonth": null,
+    "winRate": 0.5263157894736842,
+    "winCI": [
+     0.31707482511825114,
+     0.7267049451255145
+    ],
+    "sumR": 6.205755860052874,
+    "tradesPerYear": 12.9231843575419,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     },
+     "S3": {
+      "trades": 2,
+      "moneyWins": 1,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 1.9562784878537551,
+      "expR": 0.4869771806396962,
+      "sumR": 0.9739543612793924
+     },
+     "S5": {
+      "trades": 12,
+      "moneyWins": 4,
+      "moneyRate": 0.3333333333333333,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.9749903352559454,
+      "expR": -0.016898788160369826,
+      "sumR": -0.20278545792443792
+     }
+    }
+   },
+   "R4-S4S5S8-a": {
+    "trades": 34,
+    "targetWins": 21,
+    "targetRate": 0.6176470588235294,
+    "targetCI": [
+     0.4504071999938267,
+     0.7610003514839122
+    ],
+    "moneyWins": 21,
+    "moneyRate": 0.6176470588235294,
+    "moneyCI": [
+     0.4504071999938267,
+     0.7610003514839122
+    ],
+    "pf": 1.559265091342653,
+    "expR": 0.2177017738181323,
+    "avgWin": 0.9827065120818157,
+    "avgLoss": -1.0180751110693558,
+    "maxDD": 3.0074945026550965,
+    "retPct": 7.501291172358648,
+    "tradesPerMonth": null,
+    "winRate": 0.6176470588235294,
+    "winCI": [
+     0.4504071999938267,
+     0.7610003514839122
+    ],
+    "sumR": 7.401860309816498,
+    "tradesPerYear": 23.125698324022345,
+    "perStream": {
+     "S4": {
+      "trades": 33,
+      "moneyWins": 21,
+      "moneyRate": 0.6363636363636364,
+      "targetRate": 0.6363636363636364,
+      "pf": 1.6889004536607768,
+      "expR": 0.2550830535737083,
+      "sumR": 8.417740767932374
+     },
+     "S5": {
+      "trades": 1,
+      "moneyWins": 0,
+      "moneyRate": 0,
+      "targetRate": 0,
+      "pf": 0,
+      "expR": -1.0158804581158778,
+      "sumR": -1.0158804581158778
+     }
+    }
+   },
+   "R5-S1S2S3S5-prob": {
+    "trades": 19,
+    "targetWins": 8,
+    "targetRate": 0.42105263157894735,
+    "targetCI": [
+     0.2314162039203038,
+     0.6372444853483988
+    ],
+    "moneyWins": 10,
+    "moneyRate": 0.5263157894736842,
+    "moneyCI": [
+     0.31707482511825114,
+     0.7267049451255145
+    ],
+    "pf": 1.5703832941458082,
+    "expR": 0.27398715052909867,
+    "avgWin": 1.4332523620404072,
+    "avgLoss": -1.0140853067056885,
+    "maxDD": 4.9596916606495425,
+    "retPct": 5.171240434475011,
+    "tradesPerMonth": null,
+    "winRate": 0.5263157894736842,
+    "winCI": [
+     0.31707482511825114,
+     0.7267049451255145
+    ],
+    "sumR": 5.205755860052874,
+    "tradesPerYear": 12.9231843575419,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     },
+     "S2": {
+      "trades": 2,
+      "moneyWins": 1,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 0.9744270522304453,
+      "expR": -0.013022819360303806,
+      "sumR": -0.02604563872060761
+     },
+     "S5": {
+      "trades": 12,
+      "moneyWins": 4,
+      "moneyRate": 0.3333333333333333,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.9749903352559454,
+      "expR": -0.016898788160369826,
+      "sumR": -0.20278545792443792
+     }
+    }
+   },
+   "R6-S1S5": {
+    "trades": 18,
+    "targetWins": 8,
+    "targetRate": 0.4444444444444444,
+    "targetCI": [
+     0.24559231101389126,
+     0.6628393057174837
+    ],
+    "moneyWins": 10,
+    "moneyRate": 0.5555555555555556,
+    "moneyCI": [
+     0.3371606942825164,
+     0.7544076889861088
+    ],
+    "pf": 1.8909702862889066,
+    "expR": 0.40134666016157206,
+    "avgWin": 1.533252362040407,
+    "avgLoss": -1.0135354671869719,
+    "maxDD": 4.959691660649557,
+    "retPct": 7.3055072570784585,
+    "tradesPerMonth": null,
+    "winRate": 0.5555555555555556,
+    "winCI": [
+     0.3371606942825164,
+     0.7544076889861088
+    ],
+    "sumR": 7.2242398829082966,
+    "tradesPerYear": 12.243016759776536,
+    "perStream": {
+     "S1": {
+      "trades": 5,
+      "moneyWins": 5,
+      "moneyRate": 1,
+      "targetRate": 0.6,
+      "pf": null,
+      "expR": 1.086917391339584,
+      "sumR": 5.43458695669792
+     },
+     "S5": {
+      "trades": 13,
+      "moneyWins": 5,
+      "moneyRate": 0.38461538461538464,
+      "targetRate": 0.38461538461538464,
+      "pf": 1.2207190799126013,
+      "expR": 0.1376656097084905,
+      "sumR": 1.7896529262103766
+     }
+    }
+   }
+  }
+ },
+ "ceiling": {
+  "byFold": [
+   {
+    "fold": 0,
+    "year": 2021,
+    "testTrades": 60,
+    "testFreq": 60.04109589041096,
+    "testDeduped": 121,
+    "testSignals": 182,
+    "valFreq": 44.49746192893401,
+    "valMaxConfigFreq": 8.612411986245291
+   },
+   {
+    "fold": 1,
+    "year": 2022,
+    "testTrades": 59,
+    "testFreq": 59.04041095890411,
+    "testDeduped": 92,
+    "testSignals": 154,
+    "valFreq": 68.70135067533766,
+    "valMaxConfigFreq": 43.85192596298149
+   },
+   {
+    "fold": 2,
+    "year": 2023,
+    "testTrades": 59,
+    "testFreq": 59.04041095890411,
+    "testDeduped": 77,
+    "testSignals": 136,
+    "valFreq": 61.14116177389132,
+    "valMaxConfigFreq": 38.327295440349786
+   },
+   {
+    "fold": 3,
+    "year": 2024,
+    "testTrades": 53,
+    "testFreq": 52.89139344262295,
+    "testDeduped": 85,
+    "testSignals": 139,
+    "valFreq": 54.30600777985882,
+    "valMaxConfigFreq": 27.784469096671952
+   },
+   {
+    "fold": 4,
+    "year": 2025,
+    "testTrades": 49,
+    "testFreq": 49.03356164383562,
+    "testDeduped": 52,
+    "testSignals": 101,
+    "valFreq": 57.44273037542662,
+    "valMaxConfigFreq": 18.549215017064846
+   },
+   {
+    "fold": 5,
+    "year": 2026,
+    "testTrades": 46,
+    "testFreq": 47.596317280453256,
+    "testDeduped": 69,
+    "testSignals": 115,
+    "valFreq": 49.57169551534225,
+    "valMaxConfigFreq": 21.983969315499607
+   }
+  ],
+  "totalTestTrades": 326,
+  "meanFreq": 54.64502065167508,
+  "note": "All 8 streams, meta taus=0, concurrency (c): the maximum trades the 1h families can produce after dedupe + busy rules. Any quality filter only lowers this."
+ },
+ "picks": {
+  "quality": {
+   "def": "max win s.t. val PF>=1.2, val trades>=30",
+   "stats": {
+    "trades": 133,
+    "targetWins": 54,
+    "targetRate": 0.40601503759398494,
+    "targetCI": [
+     0.32632903795153656,
+     0.49097797979745195
+    ],
+    "moneyWins": 67,
+    "moneyRate": 0.5037593984962406,
+    "moneyCI": [
+     0.4198806659491524,
+     0.5874270533408882
+    ],
+    "pf": 1.0619353816256756,
+    "expR": 0.03174161160542831,
+    "avgWin": 1.0803515130210852,
+    "avgLoss": -1.0327563186195565,
+    "maxDD": 16.76612276543957,
+    "retPct": 3.4538767999430675,
+    "tradesPerMonth": null,
+    "winRate": 0.5037593984962406,
+    "winCI": [
+     0.4198806659491524,
+     0.5874270533408882
+    ],
+    "sumR": 4.2216343435219645,
+    "tradesPerYear": 22.293827443781552,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 1,
+      "moneyWins": 0,
+      "moneyRate": 0,
+      "targetRate": 0,
+      "pf": 0,
+      "expR": -1.0261940213794492,
+      "sumR": -1.0261940213794492
+     },
+     "S4": {
+      "trades": 55,
+      "moneyWins": 22,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 0.6054696939754909,
+      "expR": -0.2471912011341245,
+      "sumR": -13.595516062376847
+     },
+     "S5": {
+      "trades": 23,
+      "moneyWins": 10,
+      "moneyRate": 0.43478260869565216,
+      "targetRate": 0.391304347826087,
+      "pf": 1.3415217177701673,
+      "expR": 0.2001877557227225,
+      "sumR": 4.604318381622617
+     },
+     "S6": {
+      "trades": 8,
+      "moneyWins": 3,
+      "moneyRate": 0.375,
+      "targetRate": 0.25,
+      "pf": 0.6213778106699854,
+      "expR": -0.25127180411888217,
+      "sumR": -2.0101744329510574
+     },
+     "S8": {
+      "trades": 16,
+      "moneyWins": 9,
+      "moneyRate": 0.5625,
+      "targetRate": 0.5625,
+      "pf": 1.29641449270475,
+      "expR": 0.12096993187380617,
+      "sumR": 1.9355189099808987
+     }
+    }
+   }
+  },
+  "balanced": {
+   "def": "max freq s.t. val PF>=1.2, val win>=45%, val trades>=40 (headline: closest to band at quality)",
+   "stats": {
+    "trades": 142,
+    "targetWins": 54,
+    "targetRate": 0.38028169014084506,
+    "targetCI": [
+     0.30458316031697674,
+     0.46228719766044524
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.2267302168017773,
+    "expR": 0.11959877328966977,
+    "avgWin": 1.3316976656164197,
+    "avgLoss": -1.0260837413753405,
+    "maxDD": 14.920768784737112,
+    "retPct": 17.180693654306033,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 16.983025807133107,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 20,
+      "moneyWins": 16,
+      "moneyRate": 0.8,
+      "targetRate": 0.45,
+      "pf": 3.6281576848326456,
+      "expR": 0.5582991118553471,
+      "sumR": 11.165982237106942
+     },
+     "S3": {
+      "trades": 8,
+      "moneyWins": 5,
+      "moneyRate": 0.625,
+      "targetRate": 0.5,
+      "pf": 2.63506727682887,
+      "expR": 0.6223820032626762,
+      "sumR": 4.97905602610141
+     },
+     "S4": {
+      "trades": 14,
+      "moneyWins": 8,
+      "moneyRate": 0.5714285714285714,
+      "targetRate": 0.5714285714285714,
+      "pf": 1.1905586149682221,
+      "expR": 0.08614203685822487,
+      "sumR": 1.2059885160151482
+     },
+     "S5": {
+      "trades": 74,
+      "moneyWins": 28,
+      "moneyRate": 0.3783783783783784,
+      "targetRate": 0.3108108108108108,
+      "pf": 1.0424319108153122,
+      "expR": 0.0265887042954716,
+      "sumR": 1.9675641178648984
+     },
+     "S6": {
+      "trades": 15,
+      "moneyWins": 7,
+      "moneyRate": 0.4666666666666667,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.9347157801437181,
+      "expR": -0.03699704828211436,
+      "sumR": -0.5549557242317154
+     },
+     "S8": {
+      "trades": 11,
+      "moneyWins": 5,
+      "moneyRate": 0.45454545454545453,
+      "targetRate": 0.45454545454545453,
+      "pf": 0.7222623726042218,
+      "expR": -0.16187357870214367,
+      "sumR": -1.7806093657235804
+     }
+    }
+   }
+  },
+  "maxfreq": {
+   "def": "max freq s.t. val PF>=1.0, val trades>=40",
+   "stats": {
+    "trades": 142,
+    "targetWins": 54,
+    "targetRate": 0.38028169014084506,
+    "targetCI": [
+     0.30458316031697674,
+     0.46228719766044524
+    ],
+    "moneyWins": 68,
+    "moneyRate": 0.4788732394366197,
+    "moneyCI": [
+     0.3983508906520301,
+     0.5605085842851618
+    ],
+    "pf": 1.1950028835315538,
+    "expR": 0.10345183664316711,
+    "avgWin": 1.3238706587307423,
+    "avgLoss": -1.0180141079778477,
+    "maxDD": 18.014218846361498,
+    "retPct": 14.543974487301847,
+    "tradesPerMonth": null,
+    "winRate": 0.4788732394366197,
+    "winCI": [
+     0.3983508906520301,
+     0.5605085842851618
+    ],
+    "sumR": 14.690160803329729,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 14,
+      "moneyWins": 11,
+      "moneyRate": 0.7857142857142857,
+      "targetRate": 0.2857142857142857,
+      "pf": 2.5639470665260045,
+      "expR": 0.35427826470908746,
+      "sumR": 4.959895705927225
+     },
+     "S2": {
+      "trades": 2,
+      "moneyWins": 1,
+      "moneyRate": 0.5,
+      "targetRate": 0.5,
+      "pf": 0.9657923241545723,
+      "expR": -0.017311596327105716,
+      "sumR": -0.03462319265421143
+     },
+     "S3": {
+      "trades": 17,
+      "moneyWins": 11,
+      "moneyRate": 0.6470588235294118,
+      "targetRate": 0.5882352941176471,
+      "pf": 3.550048372315732,
+      "expR": 0.8498362316616008,
+      "sumR": 14.447215938247215
+     },
+     "S4": {
+      "trades": 34,
+      "moneyWins": 15,
+      "moneyRate": 0.4411764705882353,
+      "targetRate": 0.4411764705882353,
+      "pf": 0.7103262386704347,
+      "expR": -0.17086219524442162,
+      "sumR": -5.809314638310335
+     },
+     "S5": {
+      "trades": 57,
+      "moneyWins": 22,
+      "moneyRate": 0.38596491228070173,
+      "targetRate": 0.3157894736842105,
+      "pf": 1.0841786838001752,
+      "expR": 0.051471090125666044,
+      "sumR": 2.9338521371629644
+     },
+     "S6": {
+      "trades": 15,
+      "moneyWins": 7,
+      "moneyRate": 0.4666666666666667,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.9347157801437181,
+      "expR": -0.03699704828211436,
+      "sumR": -0.5549557242317154
+     },
+     "S8": {
+      "trades": 3,
+      "moneyWins": 1,
+      "moneyRate": 0.3333333333333333,
+      "targetRate": 0.3333333333333333,
+      "pf": 0.3969810871622291,
+      "expR": -0.41730314093713966,
+      "sumR": -1.251909422811419
+     }
+    }
+   }
+  }
+ },
+ "bandVerdicts": {
+  "headline": {
+   "band": {
+    "lo": 150,
+    "hi": 200,
+    "label": "150-200/yr (Siddarth's band)"
+   },
+   "feasible": false,
+   "ceilingFreq": 54.64502065167508,
+   "verdict": "INFEASIBLE: ceiling 54.6/yr < band low 150/yr"
+  },
+  "low": {
+   "band": {
+    "lo": 80,
+    "hi": 120,
+    "label": "~100/yr"
+   },
+   "feasible": false,
+   "ceilingFreq": 54.64502065167508,
+   "verdict": "INFEASIBLE: ceiling 54.6/yr < band low 80/yr"
+  },
+  "high": {
+   "band": {
+    "lo": 250,
+    "hi": 350,
+    "label": "~300/yr"
+   },
+   "feasible": false,
+   "ceilingFreq": 54.64502065167508,
+   "verdict": "INFEASIBLE: ceiling 54.6/yr < band low 250/yr"
+  }
+ },
+ "headlinePerYear": [
+  {
+   "year": 2021,
+   "trades": 17,
+   "win": 0.6470588235294118,
+   "winCI": [
+    0.4129996672121182,
+    0.826905138560951
+   ],
+   "pf": 1.8768247442569181,
+   "expR": 0.33060273557998293,
+   "sumR": 5.6202465048597094,
+   "maxDD": 2.216439768756526,
+   "retPct": 5.664899565855985,
+   "perStream": {
+    "S1": {
+     "trades": 11,
+     "moneyWins": 9,
+     "moneyRate": 0.8181818181818182,
+     "targetRate": 0.5454545454545454,
+     "pf": 4.659415950264895,
+     "expR": 0.7201131609151017,
+     "sumR": 7.921244770066119
+    },
+    "S6": {
+     "trades": 6,
+     "moneyWins": 2,
+     "moneyRate": 0.3333333333333333,
+     "targetRate": 0.16666666666666666,
+     "pf": 0.45797032585789393,
+     "expR": -0.38349971086773493,
+     "sumR": -2.3009982652064096
+    }
+   }
+  },
+  {
+   "year": 2022,
+   "trades": 34,
+   "win": 0.5882352941176471,
+   "winCI": [
+    0.42221304146519273,
+    0.7363426221431113
+   ],
+   "pf": 1.8386618740533516,
+   "expR": 0.3425630143863747,
+   "sumR": 11.64714248913674,
+   "maxDD": 3.9990440924466104,
+   "retPct": 12.049685066534455,
+   "perStream": {
+    "S1": {
+     "trades": 4,
+     "moneyWins": 3,
+     "moneyRate": 0.75,
+     "targetRate": 0.25,
+     "pf": 2.1154017161846537,
+     "expR": 0.28701977747080387,
+     "sumR": 1.1480791098832155
+    },
+    "S4": {
+     "trades": 14,
+     "moneyWins": 8,
+     "moneyRate": 0.5714285714285714,
+     "targetRate": 0.5714285714285714,
+     "pf": 1.1905586149682221,
+     "expR": 0.08614203685822487,
+     "sumR": 1.2059885160151482
+    },
+    "S5": {
+     "trades": 16,
+     "moneyWins": 9,
+     "moneyRate": 0.5625,
+     "targetRate": 0.5,
+     "pf": 2.4231853055268013,
+     "expR": 0.5808171789523986,
+     "sumR": 9.293074863238378
+    }
+   }
+  },
+  {
+   "year": 2023,
+   "trades": 31,
+   "win": 0.3548387096774194,
+   "winCI": [
+    0.21116447741565816,
+    0.530523619571851
+   ],
+   "pf": 0.6201935263864746,
+   "expR": -0.24756852282205402,
+   "sumR": -7.674624207483674,
+   "maxDD": 8.368328748815934,
+   "retPct": -7.5756619657404105,
+   "perStream": {
+    "S1": {
+     "trades": 5,
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "targetRate": 0.4,
+     "pf": 2.9879563274349006,
+     "expR": 0.41933167143152195,
+     "sumR": 2.09665835715761
+    },
+    "S5": {
+     "trades": 20,
+     "moneyWins": 5,
+     "moneyRate": 0.25,
+     "targetRate": 0.15,
+     "pf": 0.5293983992253717,
+     "expR": -0.34921293295037154,
+     "sumR": -6.9842586590074305
+    },
+    "S6": {
+     "trades": 4,
+     "moneyWins": 2,
+     "moneyRate": 0.5,
+     "targetRate": 0.25,
+     "pf": 0.6818701739204467,
+     "expR": -0.17773849778577455,
+     "sumR": -0.7109539911430982
+    },
+    "S8": {
+     "trades": 2,
+     "moneyWins": 0,
+     "moneyRate": 0,
+     "targetRate": 0,
+     "pf": 0,
+     "expR": -1.0380349572453773,
+     "sumR": -2.0760699144907546
+    }
+   }
+  },
+  {
+   "year": 2024,
+   "trades": 29,
+   "win": 0.41379310344827586,
+   "winCI": [
+    0.2551293527964552,
+    0.5926247152148476
+   ],
+   "pf": 0.9508463794983756,
+   "expR": -0.030524894327232134,
+   "sumR": -0.8852219354897319,
+   "maxDD": 9.783154064556502,
+   "retPct": -1.1123578208810825,
+   "perStream": {
+    "S5": {
+     "trades": 20,
+     "moneyWins": 7,
+     "moneyRate": 0.35,
+     "targetRate": 0.3,
+     "pf": 0.9136564592962881,
+     "expR": -0.05903412421284526,
+     "sumR": -1.1806824842569053
+    },
+    "S8": {
+     "trades": 9,
+     "moneyWins": 5,
+     "moneyRate": 0.5555555555555556,
+     "targetRate": 0.5555555555555556,
+     "pf": 1.0681561957630523,
+     "expR": 0.03282894986301935,
+     "sumR": 0.2954605487671741
+    }
+   }
+  },
+  {
+   "year": 2025,
+   "trades": 12,
+   "win": 0.3333333333333333,
+   "winCI": [
+    0.13811783989736134,
+    0.609382412602386
+   ],
+   "pf": 0.5217083889604378,
+   "expR": -0.33088277556466456,
+   "sumR": -3.9705933067759744,
+   "maxDD": 6.075832118490918,
+   "retPct": -3.971874413052423,
+   "perStream": {
+    "S3": {
+     "trades": 3,
+     "moneyWins": 1,
+     "moneyRate": 0.3333333333333333,
+     "targetRate": 0,
+     "pf": 0.0348078190555946,
+     "expR": -0.6557969026252868,
+     "sumR": -1.9673907078758603
+    },
+    "S5": {
+     "trades": 9,
+     "moneyWins": 3,
+     "moneyRate": 0.3333333333333333,
+     "targetRate": 0.2222222222222222,
+     "pf": 0.6801669159830845,
+     "expR": -0.22257806654445714,
+     "sumR": -2.0032025989001143
+    }
+   }
+  },
+  {
+   "year": 2026,
+   "trades": 19,
+   "win": 0.5789473684210527,
+   "winCI": [
+    0.36275551465160105,
+    0.7685837960796962
+   ],
+   "pf": 2.5139184781633985,
+   "expR": 0.6445303296255809,
+   "sumR": 12.246076262886037,
+   "maxDD": 4.056688900198183,
+   "retPct": 12.768513914145396,
+   "perStream": {
+    "S3": {
+     "trades": 5,
+     "moneyWins": 4,
+     "moneyRate": 0.8,
+     "targetRate": 0.8,
+     "pf": 7.8993380961407755,
+     "expR": 1.389289346795454,
+     "sumR": 6.946446733977269
+    },
+    "S5": {
+     "trades": 9,
+     "moneyWins": 4,
+     "moneyRate": 0.4444444444444444,
+     "targetRate": 0.4444444444444444,
+     "pf": 1.561618851116844,
+     "expR": 0.31584811075455277,
+     "sumR": 2.8426329967909747
+    },
+    "S6": {
+     "trades": 5,
+     "moneyWins": 3,
+     "moneyRate": 0.6,
+     "targetRate": 0.6,
+     "pf": 2.21593362581367,
+     "expR": 0.49139930642355856,
+     "sumR": 2.4569965321177927
+    }
+   }
+  }
+ ],
+ "headlineTrades": [
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1613667600000,
+   "exitTime": 1613696400000,
+   "r": 1.4491562841399168,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1614956400000,
+   "exitTime": 1615219200000,
+   "r": 0.6957951741377878,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1615993200000,
+   "exitTime": 1616004000000,
+   "r": -1.0534747712617882,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": 1,
+   "entryTime": 1616054400000,
+   "exitTime": 1616072400000,
+   "r": -1.022148202942773,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1619722800000,
+   "exitTime": 1619812800000,
+   "r": 0.4863177348503511,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1620752400000,
+   "exitTime": 1620820800000,
+   "r": 1.4578358338318536,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1621450800000,
+   "exitTime": 1621476000000,
+   "r": 1.4465738173718743,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1624028400000,
+   "exitTime": 1624255200000,
+   "r": 0.47770321143732025,
+   "targetHit": false,
+   "reason": "be-stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1624359600000,
+   "exitTime": 1624363200000,
+   "r": 1.4073688047087327,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1625756400000,
+   "exitTime": 1625756400000,
+   "r": -1.1234901510884376,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S1",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": 1,
+   "entryTime": 1627304400000,
+   "exitTime": 1627304400000,
+   "r": -1.1053683218978625,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1632499200000,
+   "exitTime": 1632506400000,
+   "r": 1.3023781983815446,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1632819600000,
+   "exitTime": 1632823200000,
+   "r": 1.439035009263351,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1633402800000,
+   "exitTime": 1633428000000,
+   "r": -1.0411297985766776,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S1",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1635984000000,
+   "exitTime": 1636012800000,
+   "r": 0.4487528913788404,
+   "targetHit": false,
+   "reason": "be-stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": 1,
+   "entryTime": 1637071200000,
+   "exitTime": 1637071200000,
+   "r": -1.06416053778619,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 0,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1638338400000,
+   "exitTime": 1638345600000,
+   "r": 1.4191013289118657,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 0,
+   "clusterStreams": [
+    "S1"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1642071600000,
+   "exitTime": 1642071600000,
+   "r": -1.2514740089787377,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1642485600000,
+   "exitTime": 1642496400000,
+   "r": 0.9422332607446899,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1642698000000,
+   "exitTime": 1642701600000,
+   "r": 0.3143812100896188,
+   "targetHit": false,
+   "reason": "be-stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S1",
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1643990400000,
+   "exitTime": 1644188400000,
+   "r": -1.0454118705284023,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1644814800000,
+   "exitTime": 1644890400000,
+   "r": 1.4737897603077288,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S1",
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1645538400000,
+   "exitTime": 1645542000000,
+   "r": 0.9466335463334515,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1645743600000,
+   "exitTime": 1645750800000,
+   "r": -1.021851666613801,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1646074800000,
+   "exitTime": 1646074800000,
+   "r": -1.0402409197099858,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1646830800000,
+   "exitTime": 1646920800000,
+   "r": 0.3487729526861822,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1647946800000,
+   "exitTime": 1647957600000,
+   "r": 1.9445660122735304,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1649066400000,
+   "exitTime": 1649077200000,
+   "r": 1.943681139708002,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1649440800000,
+   "exitTime": 1649664000000,
+   "r": 1.9230023475153752,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1650625200000,
+   "exitTime": 1650884400000,
+   "r": 1.9799881357338047,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1651446000000,
+   "exitTime": 1651482000000,
+   "r": 1.970141207429014,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": 1,
+   "entryTime": 1653901200000,
+   "exitTime": 1653955200000,
+   "r": -1.0413659271172002,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": 1,
+   "entryTime": 1654095600000,
+   "exitTime": 1654160400000,
+   "r": 0.9738353585265308,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1655110800000,
+   "exitTime": 1655121600000,
+   "r": -1.0292965244937389,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S1",
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1655434800000,
+   "exitTime": 1655697600000,
+   "r": -0.0707877618318475,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1657731600000,
+   "exitTime": 1657756800000,
+   "r": -1.0310960807461957,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1659358800000,
+   "exitTime": 1659362400000,
+   "r": 0.38920466397960685,
+   "targetHit": false,
+   "reason": "be-stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1659546000000,
+   "exitTime": 1659553200000,
+   "r": -1.0527841382708054,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": 1,
+   "entryTime": 1660316400000,
+   "exitTime": 1660316400000,
+   "r": 0.9237928776487923,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1661947200000,
+   "exitTime": 1661954400000,
+   "r": -1.0497844529974751,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1662688800000,
+   "exitTime": 1662706800000,
+   "r": -1.0503572084756105,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1665061200000,
+   "exitTime": 1665144000000,
+   "r": 1.9372408433196775,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1665676800000,
+   "exitTime": 1665738000000,
+   "r": 0.9644011827954643,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": 1,
+   "entryTime": 1666076400000,
+   "exitTime": 1666076400000,
+   "r": -1.1199299734870836,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1666249200000,
+   "exitTime": 1666260000000,
+   "r": 1.9066643856036354,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": 1,
+   "entryTime": 1666717200000,
+   "exitTime": 1666764000000,
+   "r": 0.9654266715501839,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1666861200000,
+   "exitTime": 1666861200000,
+   "r": 0.8596652815888701,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S4",
+   "side": -1,
+   "entryTime": 1667440800000,
+   "exitTime": 1667458800000,
+   "r": 0.958701436046738,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S4",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1669374000000,
+   "exitTime": 1669381200000,
+   "r": 1.8687893502049917,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1669996800000,
+   "exitTime": 1670000400000,
+   "r": -1.0250966887389446,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1672225200000,
+   "exitTime": 1672236000000,
+   "r": -1.0582919129593193,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 1,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1675792800000,
+   "exitTime": 1675792800000,
+   "r": -1.0329759709787798,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1680015600000,
+   "exitTime": 1680105600000,
+   "r": -0.39518039508617264,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1680220800000,
+   "exitTime": 1680249600000,
+   "r": -1.0812294005913259,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1682953200000,
+   "exitTime": 1682953200000,
+   "r": -1.0845654107901779,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1683903600000,
+   "exitTime": 1684166400000,
+   "r": 1.504296557304612,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1684735200000,
+   "exitTime": 1684803600000,
+   "r": -1.0258756590772944,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1684857600000,
+   "exitTime": 1684900800000,
+   "r": 1.94274603054479,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1684918800000,
+   "exitTime": 1684926000000,
+   "r": -1.0640310127589419,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1685088000000,
+   "exitTime": 1685102400000,
+   "r": 1.4297239276947724,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S1",
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1685433600000,
+   "exitTime": 1685433600000,
+   "r": -1.1079887308098952,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1685458800000,
+   "exitTime": 1685548800000,
+   "r": 0.5475430730702199,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1685624400000,
+   "exitTime": 1685714400000,
+   "r": -0.4502031092354197,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1686128400000,
+   "exitTime": 1686128400000,
+   "r": -1.2123687971562815,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1686204000000,
+   "exitTime": 1686225600000,
+   "r": -1.027352614349657,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1687179600000,
+   "exitTime": 1687222800000,
+   "r": 1.9097629130157396,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1688713200000,
+   "exitTime": 1688731200000,
+   "r": -1.026393234908038,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1689606000000,
+   "exitTime": 1689642000000,
+   "r": -1.0973554127307579,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S6",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1689944400000,
+   "exitTime": 1690207200000,
+   "r": 0.16898316654314377,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S8",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1690387200000,
+   "exitTime": 1690390800000,
+   "r": 1.3548548450142943,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1690408800000,
+   "exitTime": 1690412400000,
+   "r": 0.3417215456843347,
+   "targetHit": false,
+   "reason": "be-stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S1",
+    "S5",
+    "S8",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1691164800000,
+   "exitTime": 1691416800000,
+   "r": -1.0309598196991743,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1692316800000,
+   "exitTime": 1692320400000,
+   "r": -1.1052679388821085,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1692982800000,
+   "exitTime": 1692986400000,
+   "r": -1.0807686323987442,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1693317600000,
+   "exitTime": 1693317600000,
+   "r": -1.1707609899415945,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S6",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": -1,
+   "entryTime": 1694019600000,
+   "exitTime": 1694023200000,
+   "r": 1.2959475798228908,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S1",
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1698649200000,
+   "exitTime": 1698739200000,
+   "r": 0.08394559457495795,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 2,
+   "clusterStreams": [
+    "S1",
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1699930800000,
+   "exitTime": 1699966800000,
+   "r": -1.0423993016721298,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1701439200000,
+   "exitTime": 1701442800000,
+   "r": -1.0496766795827168,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S1",
+   "side": 1,
+   "entryTime": 1701698400000,
+   "exitTime": 1701698400000,
+   "r": -1.0546802906193464,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S1",
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1702656000000,
+   "exitTime": 1702663200000,
+   "r": 1.952520904979123,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1703635200000,
+   "exitTime": 1703671200000,
+   "r": -1.0666369444639978,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 2,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1704204000000,
+   "exitTime": 1704279600000,
+   "r": 1.9606554547335242,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1706119200000,
+   "exitTime": 1706119200000,
+   "r": 0.9328815153337702,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1707091200000,
+   "exitTime": 1707181200000,
+   "r": 0.7852001567675905,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": 1,
+   "entryTime": 1709136000000,
+   "exitTime": 1709136000000,
+   "r": 0.8241604916793357,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1709283600000,
+   "exitTime": 1709305200000,
+   "r": 1.9684383792667648,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1711036800000,
+   "exitTime": 1711126800000,
+   "r": -1.0189568711005745,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1712152800000,
+   "exitTime": 1712152800000,
+   "r": -1.0461085791594835,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": 1,
+   "entryTime": 1712530800000,
+   "exitTime": 1712530800000,
+   "r": 0.9401522510317103,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1715162400000,
+   "exitTime": 1715162400000,
+   "r": -1.090104668749439,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1716894000000,
+   "exitTime": 1716897600000,
+   "r": -1.0700700085704011,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1718301600000,
+   "exitTime": 1718326800000,
+   "r": -1.058761834340478,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1718647200000,
+   "exitTime": 1718647200000,
+   "r": -1.1380427782715337,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1718877600000,
+   "exitTime": 1718888400000,
+   "r": 1.9426051844132683,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1721275200000,
+   "exitTime": 1721282400000,
+   "r": -1.0775622450070264,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1722283200000,
+   "exitTime": 1722319200000,
+   "r": -1.0398658055863745,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1722808800000,
+   "exitTime": 1722816000000,
+   "r": 0.9759211725850695,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1723734000000,
+   "exitTime": 1723734000000,
+   "r": -1.0466506068243475,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": 1,
+   "entryTime": 1724169600000,
+   "exitTime": 1724169600000,
+   "r": -1.0874193351061423,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1724374800000,
+   "exitTime": 1724400000000,
+   "r": -1.0518132196881458,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1725480000000,
+   "exitTime": 1725512400000,
+   "r": 1.9228323255978228,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1726070400000,
+   "exitTime": 1726120800000,
+   "r": -1.0456235331431776,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": -1,
+   "entryTime": 1727085600000,
+   "exitTime": 1727089200000,
+   "r": -1.0874564618457072,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1729562400000,
+   "exitTime": 1729569600000,
+   "r": -1.0481579065959243,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1729875600000,
+   "exitTime": 1730066400000,
+   "r": -1.0388945716396796,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1732536000000,
+   "exitTime": 1732543200000,
+   "r": 1.9546271536231328,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S8",
+   "side": 1,
+   "entryTime": 1732892400000,
+   "exitTime": 1732896000000,
+   "r": 0.9573955924089778,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1733464800000,
+   "exitTime": 1733493600000,
+   "r": -1.0227673894758111,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1733979600000,
+   "exitTime": 1733986800000,
+   "r": -1.0410368159539358,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1735304400000,
+   "exitTime": 1735545600000,
+   "r": 1.9592010181274833,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 3,
+   "clusterStreams": [
+    "S5",
+    "S8"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1742461200000,
+   "exitTime": 1742464800000,
+   "r": -1.0360722137776068,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1742583600000,
+   "exitTime": 1742846400000,
+   "r": 0.3159057955151077,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1745568000000,
+   "exitTime": 1745586000000,
+   "r": 1.9720781403918295,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1746018000000,
+   "exitTime": 1746018000000,
+   "r": -1.0518125694116252,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1746208800000,
+   "exitTime": 1746396000000,
+   "r": -1.0244163271372906,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": 1,
+   "entryTime": 1746676800000,
+   "exitTime": 1746676800000,
+   "r": -1.0261940213794492,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S3"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": -1,
+   "entryTime": 1747404000000,
+   "exitTime": 1747605600000,
+   "r": -1.0121468880452833,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1750640400000,
+   "exitTime": 1750654800000,
+   "r": -1.0188845490404974,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1755525600000,
+   "exitTime": 1755525600000,
+   "r": -1.1021337835019196,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": 1,
+   "entryTime": 1756195200000,
+   "exitTime": 1756285200000,
+   "r": 0.07095020154887224,
+   "targetHit": false,
+   "reason": "time",
+   "fold": 4,
+   "clusterStreams": [
+    "S3"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1758153600000,
+   "exitTime": 1758175200000,
+   "r": 1.9720885890202493,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1763481600000,
+   "exitTime": 1763481600000,
+   "r": -1.0299556809583614,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 4,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1772064000000,
+   "exitTime": 1772067600000,
+   "r": -1.0097901895384451,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1772503200000,
+   "exitTime": 1772535600000,
+   "r": 1.4962715826615713,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1776830400000,
+   "exitTime": 1776902400000,
+   "r": 1.4921853459779395,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1778518800000,
+   "exitTime": 1778536800000,
+   "r": 1.9827829480217982,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": -1,
+   "entryTime": 1781744400000,
+   "exitTime": 1781809200000,
+   "r": 1.993948050516612,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S3",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": 1,
+   "entryTime": 1782100800000,
+   "exitTime": 1782183600000,
+   "r": -1.008025817344146,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1782925200000,
+   "exitTime": 1782936000000,
+   "r": -1.0075477875847727,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1783515600000,
+   "exitTime": 1783584000000,
+   "r": -1.0067325419825779,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1784217600000,
+   "exitTime": 1784228400000,
+   "r": 1.981419619599048,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1786039200000,
+   "exitTime": 1786071600000,
+   "r": -1.020181554496143,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": -1,
+   "entryTime": 1786060800000,
+   "exitTime": 1786078800000,
+   "r": -1.0126408374443807,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1786449600000,
+   "exitTime": 1786500000000,
+   "r": -1.0172464696504304,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S5"
+   ]
+  },
+  {
+   "stream": "S6",
+   "side": 1,
+   "entryTime": 1786935600000,
+   "exitTime": 1787011200000,
+   "r": 1.4892062582668084,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S6"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": 1,
+   "entryTime": 1787245200000,
+   "exitTime": 1787288400000,
+   "r": 1.9868846144897025,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": 1,
+   "entryTime": 1787918400000,
+   "exitTime": 1787922000000,
+   "r": 1.9652171133174965,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": -1,
+   "entryTime": 1788264000000,
+   "exitTime": 1788310800000,
+   "r": 1.9923978342008941,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": -1,
+   "entryTime": 1789610400000,
+   "exitTime": 1789642800000,
+   "r": -1.006827993813326,
+   "targetHit": false,
+   "reason": "stop",
+   "fold": 5,
+   "clusterStreams": [
+    "S3",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S3",
+   "side": 1,
+   "entryTime": 1794211200000,
+   "exitTime": 1794225600000,
+   "r": 1.980044228583387,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S3",
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "stream": "S5",
+   "side": -1,
+   "entryTime": 1796155200000,
+   "exitTime": 1796169600000,
+   "r": 1.974711859105001,
+   "targetHit": true,
+   "reason": "target",
+   "fold": 5,
+   "clusterStreams": [
+    "S5"
+   ]
+  }
+ ],
+ "correlations": {
+  "days": 2180,
+  "matrix": {
+   "S1": {
+    "S1": 1,
+    "S2": 0.5424079922557549,
+    "S3": 0.7832425329139633,
+    "S4": 0.25544549537337224,
+    "S5": 0.34750262841526636,
+    "S6": 0.19832137002640088,
+    "S7": -0.026938832209088107,
+    "S8": 0.25807564010396256
+   },
+   "S2": {
+    "S1": 0.5424079922557549,
+    "S2": 1,
+    "S3": 0.4243155653584832,
+    "S4": 0.4702469474597629,
+    "S5": 0.17839731676500337,
+    "S6": 0.16047132161595395,
+    "S7": 0.02415866252669098,
+    "S8": 0.38703773016651694
+   },
+   "S3": {
+    "S1": 0.7832425329139633,
+    "S2": 0.4243155653584832,
+    "S3": 1,
+    "S4": 0.19987627798480073,
+    "S5": 0.43533267286070304,
+    "S6": 0.1271456280521319,
+    "S7": -0.025343103205318594,
+    "S8": 0.2075555624573198
+   },
+   "S4": {
+    "S1": 0.25544549537337224,
+    "S2": 0.4702469474597629,
+    "S3": 0.19987627798480073,
+    "S4": 1,
+    "S5": 0.45216068789992914,
+    "S6": 0.18915338088145375,
+    "S7": 0.004822598938613606,
+    "S8": 0.8469547526897314
+   },
+   "S5": {
+    "S1": 0.34750262841526636,
+    "S2": 0.17839731676500337,
+    "S3": 0.43533267286070304,
+    "S4": 0.45216068789992914,
+    "S5": 1,
+    "S6": 0.18782305119211484,
+    "S7": 0.0076378164216062,
+    "S8": 0.5991755034369418
+   },
+   "S6": {
+    "S1": 0.19832137002640088,
+    "S2": 0.16047132161595395,
+    "S3": 0.1271456280521319,
+    "S4": 0.18915338088145375,
+    "S5": 0.18782305119211484,
+    "S6": 1,
+    "S7": 0.1438542732895329,
+    "S8": 0.2037620707189214
+   },
+   "S7": {
+    "S1": -0.026938832209088107,
+    "S2": 0.02415866252669098,
+    "S3": -0.025343103205318594,
+    "S4": 0.004822598938613606,
+    "S5": 0.0076378164216062,
+    "S6": 0.1438542732895329,
+    "S7": 1,
+    "S8": -0.011260778678641439
+   },
+   "S8": {
+    "S1": 0.25807564010396256,
+    "S2": 0.38703773016651694,
+    "S3": 0.2075555624573198,
+    "S4": 0.8469547526897314,
+    "S5": 0.5991755034369418,
+    "S6": 0.2037620707189214,
+    "S7": -0.011260778678641439,
+    "S8": 1
+   }
+  },
+  "overlap": {
+   "activeDays": 486,
+   "multiStreamDays": 257,
+   "multiShareOfActive": 0.5288065843621399
+  }
+ },
+ "ablation": {
+  "S1S5": {
+   "a-fixed": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   },
+   "a-prob": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   },
+   "b-fixed": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   },
+   "b-prob": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   },
+   "c-fixed": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   },
+   "c-prob": {
+    "trades": 142,
+    "targetWins": 52,
+    "targetRate": 0.36619718309859156,
+    "targetCI": [
+     0.2914525045236429,
+     0.44799083674524054
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4859154929577465,
+    "moneyCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "pf": 1.3994843638360734,
+    "expR": 0.20734951809929772,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0096450706991986,
+    "maxDD": 11.077896055116701,
+    "retPct": 32.527656209562636,
+    "tradesPerMonth": null,
+    "winRate": 0.4859154929577465,
+    "winCI": [
+     0.4051684355909101,
+     0.5674045477005513
+    ],
+    "sumR": 29.443631570100276,
+    "tradesPerYear": 23.80243230839835,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S5": {
+      "trades": 112,
+      "moneyWins": 46,
+      "moneyRate": 0.4107142857142857,
+      "targetRate": 0.35714285714285715,
+      "pf": 1.2280354999332852,
+      "expR": 0.13508883929887927,
+      "sumR": 15.129950001474478
+     }
+    }
+   }
+  },
+  "S1S3S5": {
+   "a-fixed": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   },
+   "a-prob": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   },
+   "b-fixed": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   },
+   "b-prob": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   },
+   "c-fixed": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   },
+   "c-prob": {
+    "trades": 143,
+    "targetWins": 52,
+    "targetRate": 0.36363636363636365,
+    "targetCI": [
+     0.28931524914790097,
+     0.4450924391366179
+    ],
+    "moneyWins": 69,
+    "moneyRate": 0.4825174825174825,
+    "moneyCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "pf": 1.3802666865196473,
+    "expR": 0.19872333950154428,
+    "avgWin": 1.4948945178426343,
+    "avgLoss": -1.0098687051678503,
+    "maxDD": 11.99040936948391,
+    "retPct": 31.16766532486588,
+    "tradesPerMonth": null,
+    "winRate": 0.4825174825174825,
+    "winCI": [
+     0.4021503867827656,
+     0.5637993168434547
+    ],
+    "sumR": 28.41743754872083,
+    "tradesPerYear": 23.970055071133547,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S3": {
+      "trades": 5,
+      "moneyWins": 2,
+      "moneyRate": 0.4,
+      "targetRate": 0.4,
+      "pf": 1.2855021918573324,
+      "expR": 0.1767548695469925,
+      "sumR": 0.8837743477349624
+     },
+     "S5": {
+      "trades": 108,
+      "moneyWins": 44,
+      "moneyRate": 0.4074074074074074,
+      "targetRate": 0.35185185185185186,
+      "pf": 1.205663127402353,
+      "expR": 0.12240723733666735,
+      "sumR": 13.219981632360074
+     }
+    }
+   }
+  },
+  "S1S4S5S8": {
+   "a-fixed": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   },
+   "a-prob": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   },
+   "b-fixed": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   },
+   "b-prob": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   },
+   "c-fixed": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   },
+   "c-prob": {
+    "trades": 179,
+    "targetWins": 80,
+    "targetRate": 0.44692737430167595,
+    "targetCI": [
+     0.3759682126203037,
+     0.5201167045976597
+    ],
+    "moneyWins": 94,
+    "moneyRate": 0.5251396648044693,
+    "moneyCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "pf": 1.165905609554563,
+    "expR": 0.08132639420969479,
+    "avgWin": 1.0883260286903595,
+    "avgLoss": -1.0322967309806874,
+    "maxDD": 21.31883603405797,
+    "retPct": 14.387294212400015,
+    "tradesPerMonth": null,
+    "winRate": 0.5251396648044693,
+    "winCI": [
+     0.4522261490542462,
+     0.5969967848951395
+    ],
+    "sumR": 14.557424563535367,
+    "tradesPerYear": 30.004474529600735,
+    "perStream": {
+     "S1": {
+      "trades": 30,
+      "moneyWins": 23,
+      "moneyRate": 0.7666666666666667,
+      "targetRate": 0.4,
+      "pf": 2.9461181671270804,
+      "expR": 0.47712271895419345,
+      "sumR": 14.313681568625803
+     },
+     "S4": {
+      "trades": 102,
+      "moneyWins": 50,
+      "moneyRate": 0.49019607843137253,
+      "targetRate": 0.4803921568627451,
+      "pf": 0.8760339487954748,
+      "expR": -0.06556130719308668,
+      "sumR": -6.6872533336948425
+     },
+     "S5": {
+      "trades": 38,
+      "moneyWins": 17,
+      "moneyRate": 0.4473684210526316,
+      "targetRate": 0.39473684210526316,
+      "pf": 1.3979649930492377,
+      "expR": 0.22196603771007278,
+      "sumR": 8.434709432982766
+     },
+     "S8": {
+      "trades": 9,
+      "moneyWins": 4,
+      "moneyRate": 0.4444444444444444,
+      "targetRate": 0.4444444444444444,
+      "pf": 0.7136547284805796,
+      "expR": -0.1670792338198178,
+      "sumR": -1.50371310437836
+     }
+    }
+   }
+  }
+ },
+ "spreadSensitivity": {
+  "0.2": {
+   "trades": 142,
+   "targetWins": 54,
+   "targetRate": 0.38028169014084506,
+   "targetCI": [
+    0.30458316031697674,
+    0.46228719766044524
+   ],
+   "moneyWins": 69,
+   "moneyRate": 0.4859154929577465,
+   "moneyCI": [
+    0.4051684355909101,
+    0.5674045477005513
+   ],
+   "pf": 1.266994638693429,
+   "expR": 0.13828137642171293,
+   "avgWin": 1.3504396597464894,
+   "avgLoss": -1.0074572749400619,
+   "maxDD": 13.629853166268099,
+   "retPct": 20.329032066054697,
+   "tradesPerMonth": null,
+   "winRate": 0.4859154929577465,
+   "winCI": [
+    0.4051684355909101,
+    0.5674045477005513
+   ],
+   "sumR": 19.635955451883234,
+   "tradesPerYear": 23.80243230839835,
+   "perStream": {
+    "S1": {
+     "trades": 20,
+     "moneyWins": 16,
+     "moneyRate": 0.8,
+     "targetRate": 0.45,
+     "pf": 3.8126887417946036,
+     "expR": 0.5858452590768609,
+     "sumR": 11.716905181537218
+    },
+    "S3": {
+     "trades": 8,
+     "moneyWins": 5,
+     "moneyRate": 0.625,
+     "targetRate": 0.5,
+     "pf": 2.6557732923453776,
+     "expR": 0.6271474399316924,
+     "sumR": 5.017179519453539
+    },
+    "S4": {
+     "trades": 14,
+     "moneyWins": 8,
+     "moneyRate": 0.5714285714285714,
+     "targetRate": 0.5714285714285714,
+     "pf": 1.2364732766708215,
+     "expR": 0.10504707219119751,
+     "sumR": 1.4706590106767652
+    },
+    "S5": {
+     "trades": 74,
+     "moneyWins": 28,
+     "moneyRate": 0.3783783783783784,
+     "targetRate": 0.3108108108108108,
+     "pf": 1.0712908801548922,
+     "expR": 0.04385504989703902,
+     "sumR": 3.2452736923808874
+    },
+    "S6": {
+     "trades": 15,
+     "moneyWins": 7,
+     "moneyRate": 0.4666666666666667,
+     "targetRate": 0.3333333333333333,
+     "pf": 0.9647630359470838,
+     "expR": -0.019577047223296902,
+     "sumR": -0.29365570834945354
+    },
+    "S8": {
+     "trades": 11,
+     "moneyWins": 5,
+     "moneyRate": 0.45454545454545453,
+     "targetRate": 0.45454545454545453,
+     "pf": 0.7576686652051765,
+     "expR": -0.1382187494377928,
+     "sumR": -1.5204062438157209
+    }
+   }
+  },
+  "0.5": {
+   "trades": 142,
+   "targetWins": 54,
+   "targetRate": 0.38028169014084506,
+   "targetCI": [
+    0.30458316031697674,
+    0.46228719766044524
+   ],
+   "moneyWins": 69,
+   "moneyRate": 0.4859154929577465,
+   "moneyCI": [
+    0.4051684355909101,
+    0.5674045477005513
+   ],
+   "pf": 1.1504332438138607,
+   "expR": 0.08223356702558347,
+   "avgWin": 1.2942136773562813,
+   "avgLoss": -1.0633366742458978,
+   "maxDD": 17.45208940000725,
+   "retPct": 11.126218708116408,
+   "tradesPerMonth": null,
+   "winRate": 0.4859154929577465,
+   "winCI": [
+    0.4051684355909101,
+    0.5674045477005513
+   ],
+   "sumR": 11.677166517632854,
+   "tradesPerYear": 23.80243230839835,
+   "perStream": {
+    "S1": {
+     "trades": 20,
+     "moneyWins": 16,
+     "moneyRate": 0.8,
+     "targetRate": 0.45,
+     "pf": 3.279879628809224,
+     "expR": 0.5032068174123199,
+     "sumR": 10.064136348246397
+    },
+    "S3": {
+     "trades": 8,
+     "moneyWins": 5,
+     "moneyRate": 0.625,
+     "targetRate": 0.5,
+     "pf": 2.5942634945104333,
+     "expR": 0.6128511299246436,
+     "sumR": 4.902809039397149
+    },
+    "S4": {
+     "trades": 14,
+     "moneyWins": 8,
+     "moneyRate": 0.5714285714285714,
+     "targetRate": 0.5714285714285714,
+     "pf": 1.1033391204273078,
+     "expR": 0.04833196619227955,
+     "sumR": 0.6766475266919137
+    },
+    "S5": {
+     "trades": 74,
+     "moneyWins": 28,
+     "moneyRate": 0.3783783783783784,
+     "targetRate": 0.3108108108108108,
+     "pf": 0.9877699845253661,
+     "expR": -0.007943986907663106,
+     "sumR": -0.5878550311670698
+    },
+    "S6": {
+     "trades": 15,
+     "moneyWins": 7,
+     "moneyRate": 0.4666666666666667,
+     "targetRate": 0.3333333333333333,
+     "pf": 0.8780266056807159,
+     "expR": -0.07183705039974927,
+     "sumR": -1.0775557559962392
+    },
+    "S8": {
+     "trades": 11,
+     "moneyWins": 5,
+     "moneyRate": 0.45454545454545453,
+     "targetRate": 0.45454545454545453,
+     "pf": 0.6558045553577758,
+     "expR": -0.20918323723084564,
+     "sumR": -2.301015609539302
+    }
+   }
+  }
+ },
+ "paperGate": {
+  "pfGt12": true,
+  "tradesGe100": true,
+  "inBand": false,
+  "cleared": false,
+  "candidateGate": true,
+  "note": "cleared = brief's in-band gate; candidateGate = PF>1.2 & >=100 trades at achievable frequency (parent decision)."
+ }
+}

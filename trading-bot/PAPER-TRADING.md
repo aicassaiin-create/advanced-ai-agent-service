@@ -89,6 +89,74 @@ independent confirmation. Forward results on GC are therefore the
 evidence that matters for D/E; the v8 spot numbers are the
 reference, not a promise.
 
+### Portfolio F — frequency-stacked {S1,S5} (SPEC ONLY, not wired)
+
+v10 ([BENCHMARK-V10.md](BENCHMARK-V10.md)) tested stacking eight 1h
+streams into one account against Siddarth's 150–200 trades/year
+target. **The band is infeasible at 1h**: the all-streams ceiling is
+54.6 trades/year (candidate supply binds, not concurrency). The
+brief's paper gate (PF > 1.2 in-band, >= 100 trades) is therefore
+**not cleared as stated**. The quality-only candidate gate
+(PF > 1.2, >= 100 trades at achievable frequency) is cleared by the
+fixed stack {S1,S5} (142 test trades, PF 1.40, +0.207R, DD 11.1%,
+23.8/yr on spot) and by the per-fold selection-clean balanced pick
+(PF 1.23). This spec is written for the parent's decision; **the
+live paper engine and state are unchanged** — F is not trading.
+
+**Frequency expectation (read before wiring):** ~24 trades/year on
+spot, ~12/year on the GC live feed (v10 GC transfer: 18 trades,
+PF 1.89, 1.47y window — small-n). Gate 2's 30-trade minimum would
+take ~2.5 years on GC alone. F is a quality portfolio, not a
+frequency solution.
+
+**Streams (exact rules):**
+
+- **S1 — HTF-PARTIAL** (same as portfolio D): MSS+displacement FVG
+  candidate (dispK 1.5, size >= 0.1 ATR) whose FVG edge touch lands
+  on the current closed candle (touch window <= 20 candles); enter
+  next candle open; stop = FVG zone far edge + 0.1 ATR; exits: 50%
+  at +1R, stop to breakeven (from the candle after the trigger),
+  runner to 2R; time stop 24 candles; SL-first intrabar. Filter:
+  htfStack (4h EMA50-slope aligned AND 4h BOS aligned AND ATR
+  percentile trailing-500 >= 0.5, causal at touch) AND metaMoney mP
+  p >= tau (model v2 recipe, tau 0.55 as frozen for D/E).
+- **S5 — Greedy pure2R filtersOnly**: same candidate/touch/entry/
+  stop as S1; exit: pure 2R target, time stop 24, SL-first. Filter:
+  the fold-greedy filter subset over {htfEma, htfBos, atrPct50,
+  sweepSess, roundSweep, ob, bpr, newsFree, sessNoAsia, room,
+  q25depth} selected on trailing validation data by the v8 greedy
+  rule (PF >= 1.3, >= 50 trades, max expR) — latest fold subset:
+  {sweepSess, sessNoAsia, newsFree}. No meta filter.
+
+**Portfolio mechanics:** one $10,000 paper account, 1% risk/trade;
+dedupe (same-direction entries within 2 candles across S1/S5, or the
+same candidate in both, collapse to one trade attributed to S1);
+concurrency (b) — max 2 open, per-stream busy (a trade occupies
+[entryTime, exitTime]); fixed priority S1 > S5 (v10 ablation:
+concurrency/priority variants are trade-identical at 1h — caps
+almost never bind after dedupe; (b) is chosen for symmetry with the
+spec and headroom if supply grows).
+
+**Feed:** live GC=F 1h via the existing paper-forward fetch
+(`data/paper-gc-1h.json`), closed candles only, entry next open —
+identical plumbing to A–E. Costs: `costR = 0.30 / stopDist` as for
+A–E.
+
+**Retrain protocol:** monthly review only (existing policy);
+retraining refits metas/taus/greedy on data with labelEnd <=
+retrain date, versioned, and restarts F's evidence clock. Stream
+set {S1,S5} is fixed by this spec; changing it creates a new
+portfolio version, not a retrain.
+
+**Backtest references (spot, test 2021→2026):** {S1,S5} 48.6% win
+[41–57], PF 1.40, +0.207R, DD 11.1%, 142 trades. Semi-clean
+disclosure: the {S1,S5} subset was chosen from v8 standalone
+evidence before v10 test scoring; the fully selection-clean
+per-fold estimate is PF 1.23. GC transfer PF 1.89 (18 trades).
+Gate 2 pass conditions are the same pre-stated ones below (win
+within CI, PF > 1.2, DD within 1.5x of 11.1%, >= 90% compliance)
+with the 30-trade minimum understood to take ~2.5 years on GC.
+
 ## Costs (stated assumption)
 
 Round-trip spread equivalent of **0.30 USD/oz**. At entry,

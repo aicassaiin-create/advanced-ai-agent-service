@@ -6,6 +6,26 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v10 — Frequency-stacked 1h portfolio vs 150–200 trades/year (2026-12-20)
+
+**150–200 trades/year: INFEASIBLE at 1h.** The all-streams frequency
+ceiling (8 streams, filters off) is **54.6/yr** — candidate supply,
+not concurrency, is the constraint (spot MSS+disp ~32 candidates/yr;
+dedupe removes 52–121 signals/yr). Best selection-clean stack
+(per-fold validation-selected subsets): **142 trades, 23.8/yr,
+48.6% win [41–57], PF 1.23, +0.120R, DD 14.9%**. Best fixed stack
+{S1,S5}: **PF 1.40, +0.207R, DD 11.1%** (semi-clean subset). S1/S3
+carry profit; S5 supplies frequency at ~breakeven; S7 OB-retest
+fails on spot (PF 0.61/160tr — excluded by the validation stream
+gate in every fold); S6 A-chain: 48.1%/PF 1.25/54tr (GC 76.9%/13tr
+was small-sample optimism). ">50% win at PF>1.2" exists only at
+~5/yr (S1 standalone 76.7%/PF 2.95); at ~24/yr win caps at 48.6%.
+80% in-band NOT hit (band unreachable). GC transfer of {S1,S5}:
+18tr, PF 1.89 (small-n, directional). Paper gate as stated NOT
+cleared (band infeasible); quality candidate gate cleared — spec
+for paper portfolio F written in PAPER-TRADING.md (parent decision;
+live engine untouched). Full report: BENCHMARK-V10.md.
+
 ## v9 — Dedicated 15m scalping (2026-12-20)
 
 Paper gate (PF>1.2, >=100 trades) **NOT cleared** on 15m. Closest >=100-trade config: ICT2022|selected-noMeta (PF 0.97). 80%@1:2 NOT hit (closest F1|q25-10|2R|16|money@tauExp: 28.7% target-hit, 446 trades). Frequency band 150-200/yr: no in-band config clears PF>1.0; band-targeted combined FRONTIER175|combined win 38.6%, PF 0.82, 193/yr; highest win in band SWEEP|mkt|P075|8 53.3% win, PF 0.91. Full report: BENCHMARK-V9-SCALP15.md.
