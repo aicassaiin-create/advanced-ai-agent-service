@@ -1,0 +1,97 @@
+{
+ "kind": "paper-stack-f",
+ "version": 1,
+ "trainedAt": "2026-12-20T05:40:02.589Z",
+ "fStartTs": 1797745199701,
+ "fStartIso": "2026-12-20T05:39:59.701Z",
+ "streams": {
+  "S1": {
+   "selection": "htfStack + metaMoney mP @tau (frozen model v2)",
+   "exit": "partialBE (50%@1R -> BE -> 2R runner)",
+   "entry": "edge"
+  },
+  "S5": {
+   "selection": "greedy pure2R filtersOnly (no meta)",
+   "exit": "pure2R",
+   "entry": "edge",
+   "filters": [
+    "htfCombo"
+   ]
+  }
+ },
+ "mechanics": {
+  "concurrency": "b (max 2 open, per-stream busy)",
+  "priority": "fixed S1>S5",
+  "dedupe": "same-direction entries within 2 candles across streams collapse to one trade attributed to S1 (v10 semantics; forward rule: applied at decision time against pending/open/recent entries — filled trades are never retro-cancelled, a pending S5 entry in the window is cancelled in favour of S1)",
+  "riskFrac": 0.01,
+  "spreadUsd": 0.3
+ },
+ "s5Greedy": {
+  "filters": [
+   "htfCombo"
+  ],
+  "trace": [
+   {
+    "filters": [],
+    "win": 0.3506,
+    "trades": 77,
+    "pf": 1.0985,
+    "expR": 0.0634
+   },
+   {
+    "filters": [
+     "htfCombo"
+    ],
+    "win": 0.4615,
+    "trades": 26,
+    "pf": 1.8407,
+    "expR": 0.4336
+   }
+  ],
+  "valStats": {
+   "trades": 26,
+   "targetRate": 0.4615,
+   "moneyRate": 0.5,
+   "pf": 1.8407,
+   "expR": 0.4336,
+   "maxDD": 7.92
+  },
+  "gcValStats": {
+   "trades": 16,
+   "targetRate": 0.4375,
+   "moneyRate": 0.5,
+   "pf": 1.8164,
+   "expR": 0.396,
+   "maxDD": 5.99
+  },
+  "gcValBaseStats": {
+   "trades": 48,
+   "targetRate": 0.3333,
+   "moneyRate": 0.3958,
+   "pf": 1.1111,
+   "expR": 0.0674,
+   "maxDD": 8.55
+  }
+ },
+ "provenance": {
+  "recipe": "v8/v10 greedyFilters (stack-v10.mjs) on spot XAUUSD 1h validation candidates, entry=edge (F spec), exit=pure2R, minTrades=25, maxFilters=4; pool restricted to labelEnd <= F start; 70/30 time split with label-end purge (splitTrainVal)",
+  "poolCandidates": 293,
+  "fitCandidates": 177,
+  "valCandidates": 77,
+  "valStartIso": "2024-06-17T17:00:00.000Z",
+  "gcValCandidates": 57,
+  "entryNote": "entry fixed to edge per PAPER-TRADING.md F spec (S5 shares S1 touch/entry/stop); v10 per-fold entry choice picked q25 in folds 3-5 and is not replicated live (disclosed)",
+  "v10LatestFoldFilters": [
+   "sweepSess",
+   "sessNoAsia",
+   "newsFree"
+  ],
+  "backtestRef": "v10 R6 {S1,S5}: 48.6% win, PF 1.40, +0.207R, 142 trades, 23.8/yr spot (semi-clean subset; selection-clean PF 1.23); GC transfer 18 trades PF 1.89; GC frequency expectation ~12/yr",
+  "dataRange": {
+   "spotFirst": "2019-01-01T23:00:00.000Z",
+   "spotLast": "2026-12-18T21:00:00.000Z",
+   "gcFirst": "2025-01-19T23:00:00.000Z",
+   "gcLast": "2026-12-18T21:59:56.000Z"
+  }
+ }
+}

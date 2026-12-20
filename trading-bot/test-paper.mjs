@@ -4,10 +4,12 @@
 // no-backfill (signals at/before paper start ignored).
 import { readFileSync } from "node:fs";
 import {
-  PAPER_CONFIG, PORTFOLIOS, HTF_PORTFOLIOS, createState, ensureHtfPortfolios, portfolioStart,
+  PAPER_CONFIG, PORTFOLIOS, HTF_PORTFOLIOS, STACK_F_NAME, STACK_F_MAX_CONCURRENT,
+  createState, ensureHtfPortfolios, ensureStackF, portfolioStart,
   processNewCandles, stepTrade, candidateFeatures, depthTouchIdx, predictPaperProb,
-  predictPaperProbV2, portfolioStats, statusReport,
+  predictPaperProbV2, portfolioStats, statusReport, trainStackF, s5PassesFilters,
 } from "./engine/paper-forward.mjs";
+import { filterByIdV10, DEDUPE_CANDLES } from "./engine/stack-v10.mjs";
 import { buildGoldSeriesContext, buildGoldFvgEvents, FEATURE_NAMES_V4 } from "./engine/events-v4.mjs";
 import { buildFvgContext } from "./engine/fvg-v5.mjs";
 import { predictMetaV4 } from "./engine/meta-v4.mjs";
@@ -326,6 +328,206 @@ check("HTF rows carry meta_prob + tau", htfRows.filter((r) => r.decision !== "sk
   check("status shows 5 portfolios", Object.keys(rep.portfolios).length === 5);
   check("status gate2 present per portfolio", Object.values(rep.portfolios).every((p) => p.gate2 && p.gate2.tradesNeeded === 30 && p.gate2.pfCriterion === ">1.2" && p.gate2.backtestRef));
   check("status modelV2 taus surfaced", rep.modelV2?.labels?.mP?.tau === modelV2.models.mP.tau && rep.modelV2?.labels?.m1R?.tau === modelV2.models.m1R.tau);
+}
+
+// ---------- STACK-F (v10 R6 {S1,S5} combined account) ----------
+const SPOT = load("XAUUSD-1h-long.json").candles;
+const stackF = trainStackF({ spotCandles: SPOT, gcCandles: GC, nowTs: startTs });
+check("stackF: kind/version + S1/S5 streams", stackF.kind === "paper-stack-f" && stackF.version === 1 && stackF.streams.S1 && stackF.streams.S5);
+check("stackF: S5 filters are valid v10 filter ids", stackF.s5Greedy.filters.every((id) => filterByIdV10[id]));
+check("stackF: greedy trace starts at empty set", stackF.s5Greedy.trace[0].filters.length === 0);
+check("stackF: provenance pool restricted to labelEnd<=start", stackF.provenance.poolCandidates > 0 && stackF.provenance.valCandidates > 0 && Date.parse(stackF.provenance.valStartIso) <= startTs);
+{
+  const stackF2 = trainStackF({ spotCandles: SPOT, gcCandles: GC, nowTs: startTs });
+  check("stackF: greedy recompute deterministic", JSON.stringify(stackF2.s5Greedy.filters) === JSON.stringify(stackF.s5Greedy.filters));
+  const stackFRt = JSON.parse(JSON.stringify(stackF));
+  check("stackF: JSON round-trip keeps filters", JSON.stringify(stackFRt.s5Greedy.filters) === JSON.stringify(stackF.s5Greedy.filters));
+  console.log(`  [info] S5 greedy filters @test-start: [${stackF.s5Greedy.filters.join(",")}] val=${JSON.stringify(stackF.s5Greedy.valStats)} gcVal=${JSON.stringify(stackF.s5Greedy.gcValStats)}`);
+}
+// S5 filter evaluation correctness on real live candidates
+{
+  const live = buildLiveCandidatesV8(GC, { asset: "GC", tf: "1h" }).filter((l) => l.feat);
+  let ok = true, checked = 0;
+  for (const lc of live) {
+    const { pass, failed } = s5PassesFilters(stackF, lc, GC, lc.edgeTouchIdx);
+    const riskApprox = Math.abs(GC[lc.edgeTouchIdx].close - lc.stop);
+    const pseudo = { feat: lc.feat, entries: { edge: { outcomes: { pure1R: { risk: riskApprox } } } } };
+    const expectFailed = stackF.s5Greedy.filters.filter((id) => !filterByIdV10[id].fn(pseudo));
+    if (pass !== (expectFailed.length === 0) || JSON.stringify(failed) !== JSON.stringify(expectFailed)) { ok = false; break; }
+    checked++;
+  }
+  check(`S5 filter evaluation matches FILTERS_V10 on live candidates (${checked})`, ok && checked > 30);
+  check("S5 filter: dropped features never pass", s5PassesFilters(stackF, { feat: null, stop: null }, GC, 10).pass === false);
+}
+
+// F historical run (long window so S1/S5 both trade)
+const fLongStart = GC[6000].openTime + H;
+const stackFLong = trainStackF({ spotCandles: SPOT, gcCandles: GC, nowTs: fLongStart });
+const fState = createState(fLongStart, modelObj.version);
+ensureHtfPortfolios(fState, fLongStart);
+check("ensureStackF adds F once", ensureStackF(fState, fLongStart) === true && ensureStackF(fState, fLongStart + 999 * H) === false && portfolioStart(fState, STACK_F_NAME) === fLongStart);
+const fr = processNewCandles(fState, GC, modelObj, modelV2, stackFLong);
+const fRows = fr.rows.filter((r) => r.setup_type.includes("STACK-F"));
+const fPf = fState.portfolios[STACK_F_NAME];
+const fStats = portfolioStats(fPf);
+console.log(`  [info] STACK-F long: trades=${fStats.trades} winRate=${fStats.winRate} PF=${fStats.profitFactor} expR=${fStats.expectancyR} equity=${fStats.equity} perStream=${JSON.stringify(fStats.perStream)} skips=${JSON.stringify(fr.summary.skips)}`);
+check("F historical run produced stream signals", fRows.length > 0);
+check("F produced closed trades", fPf.closedTrades.length > 0);
+check("F accounting rNet=rGross-costR", fPf.closedTrades.every((t) => Math.abs(t.rNet - (t.rGross - t.costR)) < 0.001));
+check("F equity consistent", Math.abs(fPf.equity - fPf.closedTrades[fPf.closedTrades.length - 1].equityAfter) < 0.01);
+check("F trades entered after F start", fPf.closedTrades.every((t) => Date.parse(t.entryTime) + H > fLongStart));
+check("F S1 target exits gross +1.5R, be-stop +0.5R, stop -1R", fPf.closedTrades.filter((t) => t.stream === "S1").every((t) => t.reason === "time" || Math.abs(t.rGross - (t.reason === "target" ? 1.5 : t.reason === "be-stop" ? 0.5 : -1)) < 0.001));
+check("F S5 target exits gross +2R, stop -1R", fPf.closedTrades.filter((t) => t.stream === "S5").every((t) => t.reason === "time" || Math.abs(Math.abs(t.rGross) - (t.reason === "target" ? 2 : 1)) < 0.001));
+check("F S1 taken trades pass meta tau", fPf.closedTrades.filter((t) => t.stream === "S1").every((t) => t.metaProb >= modelV2.models.mP.tau - 1e-9));
+{
+  // Selection invariants from rows + live candidates
+  const live = buildLiveCandidatesV8(GC, { asset: "GC", tf: "1h" });
+  const liveByForm = new Map(live.map((l) => [`${GC[l.formIdx].openTime}-${l.side === 1 ? "long" : "short"}`, l]));
+  const liveForF = (tradeId) => liveByForm.get(tradeId.replace(/PAPER-STACK-F-S[15]-/, ""));
+  let s1SelOk = true, s5SelOk = true, s5SkipOk = true;
+  for (const r of fRows) {
+    const lc = liveForF(r.trade_id);
+    if (!lc || !lc.feat) continue;
+    const isEntry = r.decision === "taken" && r.entry_simulated_or_actual !== "";
+    if (isEntry && r.setup_type.includes("/S1]") && !htfStackPass(lc.feat)) s1SelOk = false;
+    if (isEntry && r.setup_type.includes("/S5]") && !s5PassesFilters(stackFLong, lc, GC, lc.edgeTouchIdx).pass) s5SelOk = false;
+    if (r.skip_reason.startsWith("s5-filter") && s5PassesFilters(stackFLong, lc, GC, lc.edgeTouchIdx).pass) s5SkipOk = false;
+  }
+  check("F S1 entries all pass htfStack", s1SelOk);
+  check("F S5 entries all pass greedy filters", s5SelOk);
+  check("F s5-filter skips really fail filters", s5SkipOk);
+  // Dedupe invariant: no cross-stream same-direction entries within
+  // DEDUPE_CANDLES; no candidate entered by both streams.
+  const entries = [...fPf.closedTrades, ...fPf.openTrades].map((t) => ({ stream: t.stream, side: t.side, entryIdx: t.entryIdx, exitIdx: t.exitIdx ?? Infinity, candId: t.candId }));
+  let dedupeOk = true;
+  for (const a of entries) for (const b of entries) {
+    if (a === b || a.stream === b.stream || a.side !== b.side) continue;
+    if (Math.abs(a.entryIdx - b.entryIdx) <= DEDUPE_CANDLES) dedupeOk = false;
+  }
+  check("F dedupe: no cross-stream same-direction entries within 2 candles", dedupeOk);
+  const candStreams = new Map();
+  for (const e of entries) { if (!candStreams.has(e.candId)) candStreams.set(e.candId, new Set()); candStreams.get(e.candId).add(e.stream); }
+  check("F dedupe: no candidate entered by both streams", [...candStreams.values()].every((s) => s.size === 1));
+  // Concurrency invariant (decision-time semantics): at each entry,
+  // trades active at its decision (entryIdx<e, exitIdx>=e) plus
+  // same-candle earlier entries <= cap-1; same-stream active == 0.
+  const sorted = [...entries].sort((x, y) => x.entryIdx - y.entryIdx || (x.stream === "S1" ? -1 : 1));
+  let concOk = true, streamOk = true;
+  sorted.forEach((e, k) => {
+    const active = sorted.slice(0, k).filter((o) => o.exitIdx >= e.entryIdx);
+    if (active.length >= STACK_F_MAX_CONCURRENT) concOk = false;
+    if (active.some((o) => o.stream === e.stream)) streamOk = false;
+  });
+  check("F concurrency cap (max 2) respected at every entry", concOk);
+  check("F per-stream busy respected at every entry", streamOk);
+}
+// F idempotency
+{
+  const snap = JSON.stringify(fState);
+  const fr2 = processNewCandles(fState, GC, modelObj, modelV2, stackFLong);
+  check("F idempotent re-run", fr2.summary.processedCandles === 0 && fr2.rows.length === 0 && JSON.stringify(fState) === snap);
+}
+// A-E regression with F present (same start as HTF run)
+{
+  const st = createState(startTs, modelObj.version);
+  ensureHtfPortfolios(st, startTs);
+  ensureStackF(st, startTs);
+  const rr = processNewCandles(st, GC, modelObj, modelV2, stackF);
+  const aeRows = rr.rows.filter((r) => !r.setup_type.includes("STACK-F"));
+  check("A-E rows identical with F present", JSON.stringify(aeRows) === JSON.stringify(hr.rows));
+  for (const name of [...Object.keys(PORTFOLIOS), ...Object.keys(HTF_PORTFOLIOS)]) {
+    check(`A-E regression ${name}: closed trades identical with F`, JSON.stringify(st.portfolios[name].closedTrades) === JSON.stringify(htfState.portfolios[name].closedTrades));
+    check(`A-E regression ${name}: equity identical with F`, st.portfolios[name].equity === htfState.portfolios[name].equity);
+  }
+  const aeSeen = (s) => Object.fromEntries(Object.entries(s.seen).filter(([k]) => !k.startsWith("STACK-F:")));
+  check("A-E seen decisions identical with F", JSON.stringify(aeSeen(st)) === JSON.stringify(aeSeen(htfState)));
+}
+// F no-backfill: late F start gates F only
+{
+  const lateTs = GC[9000].openTime + H;
+  const st = createState(startTs, modelObj.version);
+  ensureHtfPortfolios(st, startTs);
+  ensureStackF(st, lateTs);
+  const rr = processNewCandles(st, GC, modelObj, modelV2, stackF);
+  const lateFRows = rr.rows.filter((r) => r.setup_type.includes("STACK-F"));
+  check("F no-backfill: no F row at/before F start", lateFRows.every((r) => Date.parse(r.signal_time_utc) + H > lateTs));
+  check("F no-backfill: F trades entered after F start", st.portfolios[STACK_F_NAME].closedTrades.every((t) => Date.parse(t.entryTime) + H > lateTs));
+  check("F late start: A-E unaffected", JSON.stringify(st.portfolios["HTF-PARTIAL"].closedTrades) === JSON.stringify(htfState.portfolios["HTF-PARTIAL"].closedTrades));
+}
+// F dedupe/concurrency unit scenarios on a real S1-passing candidate
+{
+  const live = buildLiveCandidatesV8(GC, { asset: "GC", tf: "1h" });
+  const tauS1 = modelV2.models.mP.tau;
+  const target = live.find((l) => l.x && l.edgeTouchIdx !== null && l.edgeTouchIdx > 6000 && htfStackPass(l.feat) && predictPaperProbV2(modelV2, "mP", l.x) >= tauS1);
+  check("F unit precondition: an S1-passing candidate exists", !!target);
+  if (target) {
+    const touch = target.edgeTouchIdx;
+    const mkState = () => {
+      const st = createState(GC[6000].openTime + H, modelObj.version);
+      ensureHtfPortfolios(st, GC[6000].openTime + H);
+      ensureStackF(st, GC[6000].openTime + H);
+      st.lastProcessedOpenTime = GC[touch - 1].openTime;
+      return st;
+    };
+    const dummyTrade = (stream, entryIdx, side) => ({
+      tradeId: `DUMMY-${stream}`, candId: "dummy", stream, side,
+      entry: GC[entryIdx].close, stop: GC[entryIdx].close - side * 500, risk: 500, costR: 0.0006, riskUsd: 100,
+      targetR: 2, partial: stream === "S1", partialTaken: false, partialR: 0,
+      entryIdx, timeStopEndIdx: entryIdx + 24, metaProb: null, logBase: { trade_id: `DUMMY-${stream}` },
+    });
+    const fTradeId = (stream) => `PAPER-STACK-F-${stream}-${GC[target.formIdx].openTime}-${target.side === 1 ? "long" : "short"}`;
+    // (1) pending S5 in window -> cancelled, S1 taken (priority)
+    {
+      const st = mkState();
+      st.portfolios[STACK_F_NAME].pendingEntries.push({
+        candId: "other-cand", tradeId: "PAPER-STACK-F-S5-other", stream: "S5", side: target.side,
+        entryIdx: touch + 1, stop: target.stop, atrTouch: target.atrTouch, targetR: 2, metaProb: null,
+        logBase: { trade_id: "PAPER-STACK-F-S5-other", setup_type: "MSS+disp FVG [STACK-F/S5]" },
+      });
+      st.seen[`${STACK_F_NAME}:S5:other-cand`] = "taken";
+      const rr = processNewCandles(st, GC.slice(0, touch + 2), modelObj, modelV2, stackFLong);
+      const cancelRow = rr.rows.find((r) => r.trade_id === "PAPER-STACK-F-S5-other" && r.decision === "skipped");
+      check("F priority: pending S5 cancelled for S1 (dedupe-s1)", !!cancelRow && cancelRow.skip_reason.includes("dedupe-s1"));
+      check("F priority: S1 entered after cancelling S5 pending", st.portfolios[STACK_F_NAME].openTrades.some((t) => t.tradeId === fTradeId("S1")) || st.portfolios[STACK_F_NAME].closedTrades.some((t) => t.tradeId === fTradeId("S1")));
+    }
+    // (2) filled S5 entry within window -> S1 deduped (never retro-cancel)
+    {
+      const st = mkState();
+      st.portfolios[STACK_F_NAME].openTrades.push(dummyTrade("S5", touch - 1, target.side));
+      st.portfolios[STACK_F_NAME].recentEntries.push({ entryIdx: touch - 1, side: target.side, stream: "S5", candId: "dummy" });
+      const rr = processNewCandles(st, GC.slice(0, touch + 2), modelObj, modelV2, stackFLong);
+      const skipRow = rr.rows.find((r) => r.trade_id === fTradeId("S1") && r.decision === "skipped");
+      check("F dedupe: S1 skipped vs filled S5 entry in window", !!skipRow && skipRow.skip_reason.startsWith("dedupe"));
+      check("F dedupe: filled S5 trade untouched", st.portfolios[STACK_F_NAME].openTrades.some((t) => t.tradeId === "DUMMY-S5") || st.portfolios[STACK_F_NAME].closedTrades.some((t) => t.tradeId === "DUMMY-S5"));
+    }
+    // (3) stream-busy: S1 already open -> S1 skipped stream-busy
+    {
+      const st = mkState();
+      st.portfolios[STACK_F_NAME].openTrades.push(dummyTrade("S1", touch - 5, -target.side));
+      const rr = processNewCandles(st, GC.slice(0, touch + 2), modelObj, modelV2, stackFLong);
+      const skipRow = rr.rows.find((r) => r.trade_id === fTradeId("S1") && r.decision === "skipped");
+      check("F stream-busy: S1 skipped while S1 trade open", !!skipRow && skipRow.skip_reason.includes("stream-busy"));
+    }
+    // (4) concurrency cap: S5 open (opposite side, outside dedupe) + S1 open opposite... use S5 open + another S5? per-stream busy would fire first for S5; for S1 cap needs 2 open from... only 2 streams: cap binds when S1 busy is false but 2 open — impossible with per-stream busy unless one stream holds 2 (never). Cap is thus defensive; verify cap logic via S5: S1 open + S5 open (both opposite side to target? target is S1 decision; S1 busy fires). Instead verify: with S5 open (opposite side) S1 is taken (cap not reached at 1 open).
+    {
+      const st = mkState();
+      st.portfolios[STACK_F_NAME].openTrades.push(dummyTrade("S5", touch - 5, -target.side));
+      const rr = processNewCandles(st, GC.slice(0, touch + 2), modelObj, modelV2, stackFLong);
+      check("F concurrency: S1 taken alongside 1 open S5 trade (2 concurrent allowed)", st.portfolios[STACK_F_NAME].openTrades.some((t) => t.tradeId === fTradeId("S1")) || st.portfolios[STACK_F_NAME].closedTrades.some((t) => t.tradeId === fTradeId("S1")));
+      check("F concurrency: never more than 2 open", st.portfolios[STACK_F_NAME].openTrades.length <= STACK_F_MAX_CONCURRENT);
+    }
+  }
+}
+// status: 6 portfolios + F gate2/frequency/filters
+{
+  const rep = statusReport(fState, GC, modelV2, stackFLong);
+  check("status shows 6 portfolios", Object.keys(rep.portfolios).length === 6);
+  const f = rep.portfolios[STACK_F_NAME];
+  check("status F gate2 + backtest ref", f.gate2 && f.gate2.backtestRef?.pf === 1.40 && f.gate2.tradesNeeded === 30);
+  check("status F frequency caveat present", typeof f.frequencyNote === "string" && f.frequencyNote.includes("12 trades/year"));
+  check("status F s5 filters surfaced", JSON.stringify(f.s5Filters) === JSON.stringify(stackFLong.s5Greedy.filters));
+  check("status F per-stream stats present", f.perStream && f.perStream.S1 && f.perStream.S5);
+  check("status stackF block present", rep.stackF?.s5Filters !== undefined && rep.stackFAdded === fState.stackFAddedIso);
 }
 
 console.log(`\ntest-paper: ${pass} pass, ${fail} fail`);

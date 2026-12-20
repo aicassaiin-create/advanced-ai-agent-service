@@ -35,6 +35,15 @@
    "openTrade": null,
    "pendingEntry": null,
    "closedTrades": []
+  },
+  "STACK-F": {
+   "equity": 10000,
+   "openTrade": null,
+   "pendingEntry": null,
+   "openTrades": [],
+   "pendingEntries": [],
+   "recentEntries": [],
+   "closedTrades": []
   }
  },
  "equityCurve": [
@@ -51,9 +60,13 @@
   "PARTIAL-12": 1797740846298,
   "PURE-2R": 1797740846298,
   "HTF-PARTIAL": 1797743008121,
-  "HTF-1R": 1797743008121
+  "HTF-1R": 1797743008121,
+  "STACK-F": 1797745199701
  },
  "htfAddedTs": 1797743008121,
  "htfAddedIso": "2026-12-20T05:03:28.121Z",
- "modelV2Version": 2
+ "modelV2Version": 2,
+ "stackFAddedTs": 1797745199701,
+ "stackFAddedIso": "2026-12-20T05:39:59.701Z",
+ "stackFVersion": 1
 }
