@@ -1,0 +1,44 @@
+{
+  "trainedAt": "2026-12-20T03:18:11.550Z",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "syntheticData": true,
+  "trainSamples": 674,
+  "testSamples": 300,
+  "trainAccuracy": 0.862,
+  "testAccuracy": 0.8633,
+  "trainConfusion": {
+    "tp": 196,
+    "fp": 64,
+    "tn": 385,
+    "fn": 29
+  },
+  "testConfusion": {
+    "tp": 167,
+    "fp": 16,
+    "tn": 92,
+    "fn": 25
+  },
+  "positiveRateTrain": 0.3338,
+  "feedbackEntries": 0,
+  "features": [
+    "bias",
+    "rsiNorm",
+    "macdHistNorm",
+    "emaCrossDist",
+    "bbPosition",
+    "atrPct",
+    "volumeZ",
+    "momentum12"
+  ],
+  "weights": [
+    -1.988324,
+    0.860396,
+    -0.398633,
+    0.937343,
+    0.32263,
+    -0.479582,
+    0.158847,
+    0.953263
+  ]
+}

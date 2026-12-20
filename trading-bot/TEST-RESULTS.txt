@@ -1,0 +1,16 @@
+PASS sma [1,2,3,4] period2 last=3.5
+PASS sma warmup null
+PASS ema constant series
+PASS rsi rising = 100
+PASS rsi falling = 0
+PASS bollinger constant bands
+PASS atr flat = 2
+PASS sigmoid(0)=0.5
+PASS logistic separable accuracy > 0.95
+PASS risk allows normal size
+PASS risk blocks oversize
+PASS risk blocks max trades/day
+PASS risk kill-switch on 20% drawdown
+PASS stops: SL=96 TP=106
+
+14 passed, 0 failed

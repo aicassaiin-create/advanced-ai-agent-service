@@ -138,6 +138,22 @@ Tests: `node secure-memory/test.mjs` (12 tests, see
 [`secure-memory/TEST-RESULTS.txt`](secure-memory/TEST-RESULTS.txt)).
 Included in **Standard** and **Premium** tiers.
 
+## Trading Bot Lab (paper-first, trainable)
+
+[`trading-bot/`](trading-bot/) is a trainable trading research lab: a
+logistic-regression model learns from labelled candles and from the
+owner's approve/reject feedback, trades **paper money only**, and is
+backtested walk-forward (train 70% / test 30%) with fees, slippage, a
+risk manager (position caps, ATR stops, drawdown kill-switch), and honest
+metrics in `trading-bot/RESULTS.md`.
+
+**Disclaimers:** education/research tooling, not financial advice; no
+profit is promised or implied; no live order code is enabled; no exchange
+account is connected; market data comes from a public endpoint that needs
+no API key, and no keys exist in this repo. See
+[`trading-bot/README.md`](trading-bot/README.md) for the full risk
+warnings and the guarded roadmap to live trading.
+
 ## How to run
 
 Requirements: Node.js 18+ (tested on Node 24) and a Google Gemini API key.
