@@ -6,6 +6,78 @@
 Paper-to-live gates (what must be true before any real funds):
 [LIVE-READINESS.md](LIVE-READINESS.md).
 
+## v6 benchmark (the 80% hunt at 1:2; gold MSS/displacement FVG) — see BENCHMARK-V6.md
+
+v6 asks Siddarth's 2026-12-20 question directly: can a selection-clean
+configuration reach **80% win rate at 1:2 risk:reward** (pure 2R
+target-hit definition, >= 30 test trades, PF > 1)? Levers tested with
+validation-only selection: room-to-target (2R before opposing
+pool/swing), HTF bias confluence, exit structures (pure 2R, 50% partial
+at 1R + breakeven runner, structure trail), entry depth/expiry
+(edge/25%/CE × 10/20/40), regime filters (ATR percentile, ADX,
+session, day-of-week, vol expansion), ICT confluence (breaker,
+mitigation, OB quality, judas), meta upgrades (GBDT hyperparameter
+search, random forest, 3-way ensemble, Platt vs isotonic), and greedy
+forward filter selection. Two pre-stated protocols (B: test from
+2025-04-01; A: v4 window from 2025-07-01), purged expanding folds.
+Headline honest numbers:
+
+- **80%@2R: NOT hit — and arithmetically unreachable on this pool.**
+  Protocol B holds only **15 target wins among 46 filled test
+  candidates**, so even perfect (oracle) ranking caps the target-hit
+  rate at **50.0%** at >= 30 trades (80% needs 24 wins). Candidate-pool
+  expansion (long XAUUSD history, lower-timeframe families) is a
+  prerequisite for the milestone, not an optimisation. Closest
+  selection-clean config >= 30 trades (B): base edge-20 — 32.6%
+  target-hit [21–47], 46 trades, PF 0.88, -0.083R. Protocol A closest
+  eligible (>= 30, PF > 1): base (chosen entry) 38.7% [24–56], 31
+  trades, PF 1.12, +0.080R — 41.3 points short.
+- **Meta helps modestly at 2R; greedy filter stacks overfit.** Pooled
+  meta @tau (B): 40.9% [23–61], 22 trades, PF 1.17, +0.111R (base
+  32.6%/PF 0.88) — the only PF > 1 stack, but under 30 trades.
+  Validation-greedy filter stacks *hurt* on test (19.2%/26/PF 0.46):
+  filters picked on 13–37 validation candidates do not generalise.
+  Mean per-fold test AUC (B): pooled 0.563, goldOnly 0.710, fvgOnly
+  0.562 (per-fold n≈10 — noise-level deltas).
+- **Top levers by descriptive lift** (test ablation, not
+  selection-clean): HTF bias confluence (4h EMA50 slope aligned:
+  42.1%/19/PF 1.40 in B, 53.3%/15/PF 2.44 in A; BOS+EMA combo 60.0%/10
+  in A), ATR-percentile >= 0.5 (40.0%/30/PF 1.33 — the only single
+  filter with >= 30 trades and PF > 1), vol expansion >= 1.15
+  (40.0%/15/PF 1.60). Room-to-target points the right way but is
+  pool-starved (room >= 2R leaves 1–2 trades — session pools sit
+  within 2R of most entries). OB/breaker/judas confluence: no lift.
+- **Entry refinement:** q25 depth with 10-candle expiry beats edge and
+  CE at 2R (36.8%/38/PF 1.07 in B; 43.3%/30/PF 1.38 in A, descriptive).
+  CE entry does *not* help at 2R — deeper retraces select weaker
+  setups. Fresher zones (expiry 10) beat stale ones (40).
+- **Partial exits (own win def = net R > 0, never blended into the 2R
+  verdict):** q25-10 + 50%-at-1R/BE-runner is the best money structure
+  found — 63.2% money-win, 38 trades, PF 1.24, +0.100R (B); 73.3%,
+  PF 2.13, +0.334R (A) — descriptive, small-sample. Structure trail ≈
+  pure 2R expectancy with fewer target hits.
+- **Next lever:** pool expansion first (2019+ XAUUSD history was still
+  fetching at scoring time; protocols C/D in benchmark-v6.mjs run
+  automatically once `data/XAUUSD-1h-long.json` lands), then HTF-bias
+  + ATR-regime selection on a pool large enough to validate. Even then,
+  80% at 2R needs sustained ranking AUC ≳ 0.75 — far beyond the
+  0.52–0.67 observed. The honest near-term frontier at 2R is ~40%
+  target-hit with PF ≈ 1.2; the 1R frontier (v4: 68.8%) remains the
+  stronger win-rate configuration.
+
+Full tables (stacks, exits, frontier, per-fold selections, ablations,
+oracle bounds): [BENCHMARK-V6.md](BENCHMARK-V6.md).
+Run it yourself: `node benchmark-v6.mjs`; tests: `node test-v6.mjs`.
+
+## v5 benchmark (more training data for the FVG meta-labeler) — see BENCHMARK-V5.md
+
+v5 changed only the training data (15m + PAXG/XAUT training-only
+events; long-gold history still fetching) under v4.1's exact protocol.
+Its key finding frames v6: the 37-candidate GC test pool holds 23 wins
+at 1R, capping even oracle ranking at 76.7% for >= 30 trades — ranking
+cannot create winning candidates. Full tables:
+[BENCHMARK-V5.md](BENCHMARK-V5.md).
+
 ## v4 benchmark (pooled meta-labeling; gold ICT-A + MSS/displacement FVG primary) — see BENCHMARK-V4.md
 
 Pipeline v4 pools candidate events across assets/timeframes (gold ICT-A/C

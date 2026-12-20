@@ -115,6 +115,43 @@ node benchmark-v4.mjs      # pooled walk-forward v4 benchmark -> BENCHMARK-V4.md
 node test-v4.mjs           # v4 tests (folds, causality, news calendar, AUC)
 ```
 
+## v6: the 80% hunt at 1:2 (gold MSS/displacement FVG)
+
+v6 tests whether **80% win rate at 1:2 risk:reward** (pure 2R
+target-hit definition, >= 30 test trades, PF > 1, selection-clean) is
+reachable on gold MSS+displacement FVG trades. Levers, all selected on
+validation data only: room-to-target (2R target before the nearest
+opposing session pool / 1h swing / 4h swing), HTF bias confluence (4h
+BOS trend, 4h EMA50 slope, premium/discount), exit structures (pure 2R;
+50% partial at 1R + breakeven runner; structure trail after 1R —
+partial structures reported under their own net-R>0 win definition),
+entry depth/expiry (edge/25%/CE × 10/20/40), regime filters (ATR
+percentile, ADX, session, day-of-week, vol expansion), ICT confluence
+(breaker block, mitigation, OB quality score, judas swing), meta
+upgrades (GBDT hyperparameter search, random forest, GBDT+logistic+RF
+ensemble, Platt vs isotonic calibration), and greedy forward filter
+selection. Meta training pools gold FVG + gold ICT-A/C + crypto
+primaries relabelled at 2R.
+
+**Honest result: 80%@2R was not hit — it is arithmetically unreachable
+on the current GC pool.** Only 15 target wins exist among 46 filled
+test candidates (protocol B), capping even oracle ranking at 50.0% for
+>= 30 trades. Closest selection-clean config >= 30 trades: base
+edge-20, 32.6% target-hit, PF 0.88. Pooled meta @tau lifts to 40.9%
+(PF 1.17) on 22 trades; validation-greedy filter stacks overfit and
+hurt on test. Strongest descriptive levers: HTF EMA50-slope alignment
+and ATR-percentile >= 0.5. Best money structure (descriptive):
+q25-10 entry + partial/BE exit (63.2% money-win, PF 1.24). Candidate
+pool expansion (long XAUUSD history) is the prerequisite next lever;
+protocols C/D run automatically once `data/XAUUSD-1h-long.json` exists.
+Full tables in [BENCHMARK-V6.md](BENCHMARK-V6.md); v5 (training-data
+expansion) in [BENCHMARK-V5.md](BENCHMARK-V5.md).
+
+```bash
+node benchmark-v6.mjs      # 80%@2R hunt -> BENCHMARK-V6.md
+node test-v6.mjs           # v6 tests (exit barriers, room features, causality, purge)
+```
+
 ## How training works (v1)
 
 1. **Features** per candle: RSI, MACD histogram, EMA-cross distance,
@@ -176,6 +213,11 @@ Try other markets: `node data/fetch-klines.mjs ETHUSDT 4h 1000` then
 | `engine/news-calendar.mjs` | CPI/NFP/FOMC release calendar (FOMC real; CPI/NFP rule-based) |
 | `benchmark-v4.mjs` | v4 pooled walk-forward benchmark -> `BENCHMARK-V4.md` |
 | `test-v4.mjs` | v4 tests (73): folds, causality, news DST, FVG family, shuffled-label AUC |
+| `engine/exits-v6.mjs` | v6 exit structures: 50% partial at 1R + BE runner, structure trail after 1R |
+| `engine/events-v6.mjs` | v6 candidates: MSS/disp FVG entry×exit outcome grid, room-to-target features, 2R pooled events |
+| `engine/meta-v6.mjs` | v6 meta: random forest, isotonic calibration, hyperparameter search, greedy filters, frontier |
+| `benchmark-v6.mjs` | v6 80%@2R hunt -> `BENCHMARK-V6.md` |
+| `test-v6.mjs` | v6 tests (39): exit barriers, room features, truncation causality, fold purge |
 | `train.mjs` / `train-v2.mjs` | Training CLIs with human-feedback weighting |
 | `run-backtest.mjs` | v1 walk-forward run + `RESULTS.md` |
 | `paper-trade.mjs` | Paper trading loop with decision logging |
