@@ -30,5 +30,35 @@ PASS confluence blocked in range regime
 PASS backtest entry at next open
 PASS backtest time-stop exit
 PASS strategy metrics selectivity
+PASS aggregate 1h->4h count
+PASS aggregate OHLCV correct
+PASS aggregate drops partial bucket
+PASS aggregate drops bucket with a gap
+PASS triple-barrier SL-first on both-touch
+PASS triple-barrier TP win = 1.5R gross
+PASS triple-barrier net R subtracts costs
+PASS triple-barrier labelEndIdx = t + timeBarrier
+PASS triple-barrier incomplete window -> null
+PASS time exit net-of-costs sign labels
+PASS time exit profitable labels 1
+PASS triple-barrier short TP
+PASS breakeven precision at 1.5R = 40%
+PASS triple-barrier truncation invariant
+PASS primary events exist on trending synth
+PASS primary events causal (truncation invariant)
+PASS meta feature width
+PASS meta directional feature flips with side
+PASS meta primary one-hot set
+PASS event inner folds embargo respected
+PASS meta trained on events only (count matches)
+PASS meta OOF exists and tau in grid
+PASS meta true-signal top20% precision >> base (1.00 vs 0.50)
+PASS meta shuffled-label precision near base (0.42 vs 0.42)
+PASS meta predictions in [0,1]
+PASS portfolio skips overlapping candidate
+PASS portfolio win rate / PF / expectancy
+PASS portfolio selectivity
+PASS wilson CI brackets phat
+PASS coverage selection picks top probabilities
 
-32 passed, 0 failed
+62 passed, 0 failed

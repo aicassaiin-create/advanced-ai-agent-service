@@ -51,6 +51,35 @@ node benchmark.mjs         # walk-forward benchmark -> BENCHMARK.md
 node train-v2.mjs          # final v2 model -> model/model-v2.json
 ```
 
+## v3: primary signals + triple-barrier meta-labeling
+
+v3 restructures the pipeline the way professional quant research does it:
+**primary signals propose, a meta-model disposes.** Four sparse rule-based
+primaries (trend breakout, pullback continuation, mean reversion,
+volatility breakout; long+short) emit candidate events. Each candidate is
+labelled by a **triple barrier** fixed before evaluation (stop 1.5×ATR =
+1R, target 2.25×ATR = 1.5R, time barrier 18×4h / 72×1h candles, stop
+assumed first on both-touch, costs in R). A meta-labeler (the v2 GBDT
+ensemble) trains **only on candidates** to predict P(win); trades are
+taken only above a calibrated threshold tuned on inner out-of-fold
+validation. Evaluation is purged walk-forward (5 folds, embargo = time
+barrier) on ~3 years of real Coinbase BTC-USD + ETH-USD data, 4h primary
+and 1h for continuity, with precision–coverage curves at top 5/10/20/40%.
+
+**Honest result: 93% was not hit** (success test: >=93% win rate with
+>=30 test trades and PF>1). Closest: ETH-USD 1h pooled meta top-5% at
+52.6% win rate over 38 trades, PF 1.17. Meta filtering improves on the
+unfiltered primaries (e.g. BTC 4h PF 0.74 → 0.93, drawdown 35% → 16%) but
+meta ranking skill is weak out-of-sample (test AUC 0.51–0.53), and
+candidates start ~9 precision points below break-even. Full tables and
+the "what would have to be true" analysis in
+[BENCHMARK-V3.md](BENCHMARK-V3.md).
+
+```bash
+node data/fetch-v3.mjs     # ~3y BTC-USD + ETH-USD 1h (Coinbase public, no key)
+node benchmark-v3.mjs      # walk-forward v3 benchmark -> BENCHMARK-V3.md
+```
+
 ## How training works (v1)
 
 1. **Features** per candle: RSI, MACD histogram, EMA-cross distance,
@@ -98,10 +127,16 @@ Try other markets: `node data/fetch-klines.mjs ETHUSDT 4h 1000` then
 | `engine/backtest-v2.mjs` | Strategy backtester (next-open fills, trailing, time-stop) |
 | `engine/backtest.mjs` | v1 event-driven backtester (fees + slippage) |
 | `benchmark.mjs` | Walk-forward 93% benchmark -> `BENCHMARK.md` |
+| `data/fetch-v3.mjs` | ~3y BTC/ETH 1h real data (Coinbase public, no key) |
+| `engine/aggregate.mjs` | 1h -> 4h candle aggregation (complete buckets only) |
+| `engine/triple-barrier.mjs` | Fixed-barrier labeling (1.5R/1R, SL-first, costs in R) |
+| `engine/primary-v3.mjs` | Sparse primary candidate generators (4, long+short) |
+| `engine/meta-v3.mjs` | Meta-labeler (events-only GBDT, Platt, tau) + R portfolio metrics |
+| `benchmark-v3.mjs` | v3 walk-forward benchmark -> `BENCHMARK-V3.md` |
 | `train.mjs` / `train-v2.mjs` | Training CLIs with human-feedback weighting |
 | `run-backtest.mjs` | v1 walk-forward run + `RESULTS.md` |
 | `paper-trade.mjs` | Paper trading loop with decision logging |
-| `test.mjs` | Unit tests (32) |
+| `test.mjs` | Unit tests (62) |
 
 ## Roadmap to live (only if you ever choose it)
 

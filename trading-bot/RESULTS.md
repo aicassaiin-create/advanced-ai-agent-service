@@ -3,6 +3,38 @@
 > Paper trading only. Education/research tooling, not financial advice.
 > Past backtest performance does not predict future results.
 
+## v3 benchmark (real data, meta-labeling) — see BENCHMARK-V3.md
+
+Pipeline v3 (rule-based primary signals + triple-barrier labels at fixed
+1.5R target / 1R stop + GBDT meta-labeler trained only on candidates,
+purged walk-forward with time-barrier embargo, all tuning on inner OOF)
+was benchmarked on **real** Coinbase BTC-USD and ETH-USD data, ~3 years
+of hourly candles (26,298 per asset, 2023-12-20 → 2026-12-20), primary
+evaluation on 4h with 1h for continuity. Headline honest numbers
+(win rate on taken trades, PF, expectancy in R):
+
+- **93% target: NOT hit** under the pre-stated success test (win rate
+  >= 93% with >= 30 test trades and PF > 1). Closest honest config:
+  ETH-USD 1h pooled meta top-5% coverage — **52.6%** win rate
+  [37%–68%] over 38 trades, PF 1.17, +0.098R/trade.
+- BTC-USD 4h: pooled unfiltered 40.6% (217 trades, PF 0.74, -0.171R) →
+  pooled meta @tau 45.8% (83 trades, PF 0.93, -0.045R). Meta improves
+  selectivity and drawdown (35.4% → 15.6%) but stays below break-even.
+- ETH-USD 4h: pooled unfiltered 39.9% (218, PF 0.82) → meta @tau 40.6%
+  (64, PF 0.85). BTC-USD 1h: 39.6% (632, PF 0.54) → meta 41.2%
+  (289, PF 0.57); 1h costs average 0.25–0.38R/trade and dominate.
+- Meta ranking skill is weak out-of-sample (test AUC 0.51–0.53 across
+  combos vs 0.5 = none). Unfiltered candidates start at ~39% precision
+  vs a 48% empirical break-even at these barriers, so the meta filter
+  must add ~9 points just to reach zero expectancy; the best observed
+  lift (ETH 1h top-5%) reaches ~49% label precision. The gap to 93%
+  remains large at every coverage.
+
+Full per-asset/timeframe/strategy tables, precision–coverage curves,
+per-fold stability, and the "what would have to be true" analysis:
+[BENCHMARK-V3.md](BENCHMARK-V3.md). Run it yourself:
+`node data/fetch-v3.mjs && node benchmark-v3.mjs`.
+
 ## v2 benchmark (real data, strategy-based) — see BENCHMARK.md
 
 Pipeline v2 (35 causal features, gradient-boosted trees + logistic ensemble,

@@ -1,0 +1,2787 @@
+{
+  "generatedAt": "2026-12-20T03:42:04.554Z",
+  "barrier": {
+    "stopAtrMult": 1.5,
+    "tpAtrMult": 2.25,
+    "timeBarrier4h": 18,
+    "timeBarrier1h": 72,
+    "feePerSide": 0.001,
+    "slippagePerSide": 0.0005
+  },
+  "combos": [
+    {
+      "asset": "BTC-USD",
+      "timeframe": "4h",
+      "candles": 6573,
+      "firstCandle": "2023-12-20T12:00:00.000Z",
+      "lastCandle": "2026-12-19T20:00:00.000Z",
+      "timeBarrier": 18,
+      "cooldown": 6,
+      "evaluatedCandles": 3808,
+      "candidateStats": {
+        "candidates": 296,
+        "labelWinRate": 0.3918918918918919,
+        "moneyWinRate": 0.3918918918918919,
+        "expectancyR": -0.202554455413668,
+        "tpRate": 0.33783783783783783,
+        "stopRate": 0.5472972972972973,
+        "timeRate": 0.11486486486486487,
+        "avgCostR": 0.17572410707491196
+      },
+      "metaAuc": {
+        "test": 0.5213122605363985,
+        "oof": 0.5567026194144838
+      },
+      "candidatesByPrimary": {
+        "trend-breakout": {
+          "candidates": 131,
+          "labelWinRate": 0.366412213740458,
+          "moneyWinRate": 0.366412213740458,
+          "expectancyR": -0.23027473910868468,
+          "tpRate": 0.32061068702290074,
+          "stopRate": 0.549618320610687,
+          "timeRate": 0.1297709923664122,
+          "avgCostR": 0.1677488457150916
+        },
+        "pullback": {
+          "candidates": 114,
+          "labelWinRate": 0.40350877192982454,
+          "moneyWinRate": 0.40350877192982454,
+          "expectancyR": -0.19849846826245882,
+          "tpRate": 0.3333333333333333,
+          "stopRate": 0.543859649122807,
+          "timeRate": 0.12280701754385964,
+          "avgCostR": 0.17938314607248323
+        },
+        "mean-reversion": {
+          "candidates": 6,
+          "labelWinRate": 0.3333333333333333,
+          "moneyWinRate": 0.3333333333333333,
+          "expectancyR": -0.3605035225147916,
+          "tpRate": 0.3333333333333333,
+          "stopRate": 0.6666666666666666,
+          "timeRate": 0,
+          "avgCostR": 0.19383685584812493
+        },
+        "vol-breakout": {
+          "candidates": 45,
+          "labelWinRate": 0.4444444444444444,
+          "moneyWinRate": 0.4444444444444444,
+          "expectancyR": -0.11107292138219933,
+          "tpRate": 0.4,
+          "stopRate": 0.5333333333333333,
+          "timeRate": 0.06666666666666667,
+          "avgCostR": 0.18725638040322484
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "testStart": "2025-03-22T08:00:00.000Z",
+          "testEnd": "2025-07-27T00:00:00.000Z",
+          "trainEvents": 193,
+          "testEvents": 67,
+          "tau": 0.5,
+          "tauInfo": {
+            "tau": 0.5,
+            "trades": 56,
+            "expectancyR": 0.08684082831451265,
+            "winRate": 0.5178571428571429
+          },
+          "oofEvents": 116,
+          "pooledMeta": {
+            "trades": 39,
+            "wins": 16,
+            "winRate": 0.41025641025641024,
+            "winRateCI95": [
+              0.271,
+              0.566
+            ],
+            "selectivityCandlesPct": 5.124835742444152,
+            "selectivityCandidatesPct": 58.2089552238806,
+            "profitFactor": 0.7621787776139981,
+            "expectancyR": -0.15826692304400838,
+            "avgWinR": 1.236348847612068,
+            "avgLossR": -1.1284344156743225,
+            "sumR": -6.1724099987163275,
+            "totalReturnPct": -6.251316014578645,
+            "maxDrawdownPct": 12.095397883012263,
+            "tpRate": 0.38461538461538464
+          }
+        },
+        {
+          "fold": 1,
+          "testStart": "2025-07-27T04:00:00.000Z",
+          "testEnd": "2025-11-30T20:00:00.000Z",
+          "trainEvents": 259,
+          "testEvents": 62,
+          "tau": 0.475,
+          "tauInfo": {
+            "tau": 0.475,
+            "trades": 75,
+            "expectancyR": -0.0024243089160329106,
+            "winRate": 0.48
+          },
+          "oofEvents": 156,
+          "pooledMeta": {
+            "trades": 16,
+            "wins": 7,
+            "winRate": 0.4375,
+            "winRateCI95": [
+              0.231,
+              0.668
+            ],
+            "selectivityCandlesPct": 2.102496714848883,
+            "selectivityCandidatesPct": 25.806451612903224,
+            "profitFactor": 0.9118649499177989,
+            "expectancyR": -0.055003316810157674,
+            "avgWinR": 1.300746568405216,
+            "avgLossR": -1.109475449755448,
+            "sumR": -0.8800530689625228,
+            "totalReturnPct": -0.9931225960050916,
+            "maxDrawdownPct": 2.6446146880659827,
+            "tpRate": 0.4375
+          }
+        },
+        {
+          "fold": 2,
+          "testStart": "2025-12-01T00:00:00.000Z",
+          "testEnd": "2026-04-06T16:00:00.000Z",
+          "trainEvents": 324,
+          "testEvents": 61,
+          "tau": 0.475,
+          "tauInfo": {
+            "tau": 0.475,
+            "trades": 29,
+            "expectancyR": 0.08523146651740206,
+            "winRate": 0.5172413793103449
+          },
+          "oofEvents": 195,
+          "pooledMeta": {
+            "trades": 1,
+            "wins": 0,
+            "winRate": 0,
+            "winRateCI95": [
+              0,
+              0.793
+            ],
+            "selectivityCandlesPct": 0.1314060446780552,
+            "selectivityCandidatesPct": 1.639344262295082,
+            "profitFactor": 0,
+            "expectancyR": -1.1667037109111822,
+            "avgWinR": 0,
+            "avgLossR": -1.1667037109111822,
+            "sumR": -1.1667037109111822,
+            "totalReturnPct": -1.1667037109111877,
+            "maxDrawdownPct": 1.1667037109111877,
+            "tpRate": 0
+          }
+        },
+        {
+          "fold": 3,
+          "testStart": "2026-04-06T20:00:00.000Z",
+          "testEnd": "2026-08-11T12:00:00.000Z",
+          "trainEvents": 384,
+          "testEvents": 57,
+          "tau": 0.425,
+          "tauInfo": {
+            "tau": 0.425,
+            "trades": 49,
+            "expectancyR": 0.03902581856748681,
+            "winRate": 0.4897959183673469
+          },
+          "oofEvents": 231,
+          "pooledMeta": {
+            "trades": 0,
+            "wins": 0,
+            "winRate": 0,
+            "winRateCI95": [
+              0,
+              0
+            ],
+            "selectivityCandlesPct": 0,
+            "selectivityCandidatesPct": 0,
+            "profitFactor": 0,
+            "expectancyR": 0,
+            "avgWinR": 0,
+            "avgLossR": 0,
+            "sumR": 0,
+            "totalReturnPct": 0,
+            "maxDrawdownPct": 0,
+            "tpRate": 0
+          }
+        },
+        {
+          "fold": 4,
+          "testStart": "2026-08-11T16:00:00.000Z",
+          "testEnd": "2026-12-16T20:00:00.000Z",
+          "trainEvents": 441,
+          "testEvents": 49,
+          "tau": 0.375,
+          "tauInfo": {
+            "tau": 0.375,
+            "trades": 186,
+            "expectancyR": -0.1748342880700604,
+            "winRate": 0.3978494623655914
+          },
+          "oofEvents": 265,
+          "pooledMeta": {
+            "trades": 27,
+            "wins": 15,
+            "winRate": 0.5555555555555556,
+            "winRateCI95": [
+              0.373,
+              0.724
+            ],
+            "selectivityCandlesPct": 3.5340314136125657,
+            "selectivityCandidatesPct": 55.10204081632652,
+            "profitFactor": 1.342103364343065,
+            "expectancyR": 0.16632170322504056,
+            "avgWinR": 1.1744919615229066,
+            "avgLossR": -1.0938911196472922,
+            "sumR": 4.490685987076095,
+            "totalReturnPct": 4.394158186655428,
+            "maxDrawdownPct": 5.725750029703269,
+            "tpRate": 0.48148148148148145
+          }
+        }
+      ],
+      "configs": [
+        {
+          "name": "trend-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 131,
+          "trades": 123,
+          "wins": 46,
+          "winRate": 0.37398373983739835,
+          "winRateCI95": [
+            0.294,
+            0.462
+          ],
+          "selectivityCandlesPct": 3.230042016806723,
+          "selectivityCandidatesPct": 93.89312977099237,
+          "profitFactor": 0.6760647234520284,
+          "expectancyR": -0.21848675241380125,
+          "avgWinR": 1.2192771059611254,
+          "avgLossR": -1.0774106158585621,
+          "sumR": -26.873870546897553,
+          "totalReturnPct": -24.201037426507476,
+          "maxDrawdownPct": 26.175599658592773,
+          "tpRate": 0.3252032520325203
+        },
+        {
+          "name": "trend-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 50,
+          "trades": 49,
+          "wins": 21,
+          "winRate": 0.42857142857142855,
+          "winRateCI95": [
+            0.3,
+            0.567
+          ],
+          "selectivityCandlesPct": 1.2867647058823528,
+          "selectivityCandidatesPct": 37.404580152671755,
+          "profitFactor": 0.9139082943458553,
+          "expectancyR": -0.050895538662797994,
+          "avgWinR": 1.2606595181651825,
+          "avgLossR": -1.0345618312837834,
+          "sumR": -2.4938813944771017,
+          "totalReturnPct": -2.791683734401529,
+          "maxDrawdownPct": 7.468300581043333,
+          "tpRate": 0.40816326530612246
+        },
+        {
+          "name": "pullback (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 114,
+          "trades": 96,
+          "wins": 41,
+          "winRate": 0.4270833333333333,
+          "winRateCI95": [
+            0.333,
+            0.527
+          ],
+          "selectivityCandlesPct": 2.5210084033613445,
+          "selectivityCandidatesPct": 84.21052631578947,
+          "profitFactor": 0.7624458837096664,
+          "expectancyR": -0.1539588158790837,
+          "avgWinR": 1.1570134363845044,
+          "avgLossR": -1.1312290402937584,
+          "sumR": -14.780046324392034,
+          "totalReturnPct": -14.3147697884915,
+          "maxDrawdownPct": 18.074541097625858,
+          "tpRate": 0.3541666666666667
+        },
+        {
+          "name": "pullback (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 35,
+          "trades": 32,
+          "wins": 15,
+          "winRate": 0.46875,
+          "winRateCI95": [
+            0.309,
+            0.636
+          ],
+          "selectivityCandlesPct": 0.8403361344537815,
+          "selectivityCandidatesPct": 28.07017543859649,
+          "profitFactor": 0.8523020395325509,
+          "expectancyR": -0.09423978787465213,
+          "avgWinR": 1.1601444014560378,
+          "avgLossR": -1.2010493666958495,
+          "sumR": -3.0156732119888683,
+          "totalReturnPct": -3.1995971481441288,
+          "maxDrawdownPct": 9.591373220716184,
+          "tpRate": 0.40625
+        },
+        {
+          "name": "mean-reversion (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 6,
+          "trades": 6,
+          "wins": 2,
+          "winRate": 0.3333333333333333,
+          "winRateCI95": [
+            0.097,
+            0.7
+          ],
+          "selectivityCandlesPct": 0.15756302521008403,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 0.5458698419136754,
+          "expectancyR": -0.3605035225147916,
+          "avgWinR": 1.2999885429788969,
+          "avgLossR": -1.1907495552616358,
+          "sumR": -2.1630211350887496,
+          "totalReturnPct": -2.184195305294445,
+          "maxDrawdownPct": 3.5810129753951294,
+          "tpRate": 0.3333333333333333
+        },
+        {
+          "name": "mean-reversion (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 4,
+          "trades": 4,
+          "wins": 1,
+          "winRate": 0.25,
+          "winRateCI95": [
+            0.046,
+            0.699
+          ],
+          "selectivityCandlesPct": 0.10504201680672269,
+          "selectivityCandidatesPct": 66.66666666666666,
+          "profitFactor": 0.36717347821303253,
+          "expectancyR": -0.5734383713147966,
+          "avgWinR": 1.3308630664967585,
+          "avgLossR": -1.2082055172519814,
+          "sumR": -2.2937534852591863,
+          "totalReturnPct": -2.2978082879943518,
+          "maxDrawdownPct": 3.5810129753951294,
+          "tpRate": 0.25
+        },
+        {
+          "name": "vol-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 45,
+          "trades": 44,
+          "wins": 19,
+          "winRate": 0.4318181818181818,
+          "winRateCI95": [
+            0.297,
+            0.578
+          ],
+          "selectivityCandlesPct": 1.1554621848739497,
+          "selectivityCandidatesPct": 97.77777777777777,
+          "profitFactor": 0.7800240710152696,
+          "expectancyR": -0.14348402304350716,
+          "avgWinR": 1.17824461905792,
+          "avgLossR": -1.1479977910405919,
+          "sumR": -6.3132970139143145,
+          "totalReturnPct": -6.41381089426587,
+          "maxDrawdownPct": 11.709887582910593,
+          "tpRate": 0.38636363636363635
+        },
+        {
+          "name": "vol-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 20,
+          "trades": 19,
+          "wins": 10,
+          "winRate": 0.5263157894736842,
+          "winRateCI95": [
+            0.317,
+            0.727
+          ],
+          "selectivityCandlesPct": 0.4989495798319327,
+          "selectivityCandidatesPct": 42.22222222222222,
+          "profitFactor": 1.0884168086007306,
+          "expectancyR": 0.05022238984099215,
+          "avgWinR": 1.1746578377870462,
+          "avgLossR": -1.1991503300990682,
+          "sumR": 0.9542254069788508,
+          "totalReturnPct": 0.8166364459047948,
+          "maxDrawdownPct": 3.5214786779400638,
+          "tpRate": 0.47368421052631576
+        },
+        {
+          "name": "Pooled primaries (unfiltered)",
+          "kind": "pooled-unfiltered",
+          "candidatesSelected": 296,
+          "trades": 217,
+          "wins": 88,
+          "winRate": 0.4055299539170507,
+          "winRateCI95": [
+            0.342,
+            0.472
+          ],
+          "selectivityCandlesPct": 5.698529411764706,
+          "selectivityCandidatesPct": 73.3108108108108,
+          "profitFactor": 0.7398392368661775,
+          "expectancyR": -0.17050541094229216,
+          "avgWinR": 1.1956685051111846,
+          "avgLossR": -1.1024690125911762,
+          "sumR": -36.9996741744774,
+          "totalReturnPct": -31.954412324400273,
+          "maxDrawdownPct": 35.34537049205069,
+          "tpRate": 0.35023041474654376
+        },
+        {
+          "name": "Pooled meta @tau",
+          "kind": "pooled-meta",
+          "candidatesSelected": 109,
+          "trades": 83,
+          "wins": 38,
+          "winRate": 0.4578313253012048,
+          "winRateCI95": [
+            0.355,
+            0.565
+          ],
+          "selectivityCandlesPct": 2.1796218487394956,
+          "selectivityCandidatesPct": 28.040540540540544,
+          "profitFactor": 0.925775775841733,
+          "expectancyR": -0.044921455319445025,
+          "avgWinR": 1.2237943937756108,
+          "avgLossR": -1.1162815056663806,
+          "sumR": -3.7284807915139373,
+          "totalReturnPct": -4.234292795468342,
+          "maxDrawdownPct": 15.569093956107672,
+          "tpRate": 0.42168674698795183
+        },
+        {
+          "name": "Pooled meta top 5%",
+          "kind": "coverage",
+          "candidatesSelected": 15,
+          "labelPrecision": 0.4,
+          "trades": 12,
+          "wins": 5,
+          "winRate": 0.4166666666666667,
+          "winRateCI95": [
+            0.193,
+            0.68
+          ],
+          "selectivityCandlesPct": 0.31512605042016806,
+          "selectivityCandidatesPct": 4.054054054054054,
+          "profitFactor": 0.8708530821350418,
+          "expectancyR": -0.08028046389739286,
+          "avgWinR": 1.299217800800404,
+          "avgLossR": -1.0656363672529623,
+          "sumR": -0.9633655667687144,
+          "totalReturnPct": -1.0456619186211547,
+          "maxDrawdownPct": 4.880301769022729,
+          "tpRate": 0.4166666666666667
+        },
+        {
+          "name": "Pooled meta top 10%",
+          "kind": "coverage",
+          "candidatesSelected": 30,
+          "labelPrecision": 0.36666666666666664,
+          "trades": 23,
+          "wins": 7,
+          "winRate": 0.30434782608695654,
+          "winRateCI95": [
+            0.156,
+            0.509
+          ],
+          "selectivityCandlesPct": 0.6039915966386555,
+          "selectivityCandidatesPct": 7.77027027027027,
+          "profitFactor": 0.5273228142373481,
+          "expectancyR": -0.35274700201816633,
+          "avgWinR": 1.2930194193168894,
+          "avgLossR": -1.072769811352253,
+          "sumR": -8.113181046417825,
+          "totalReturnPct": -7.9406775051543255,
+          "maxDrawdownPct": 10.537455927827597,
+          "tpRate": 0.30434782608695654
+        },
+        {
+          "name": "Pooled meta top 20%",
+          "kind": "coverage",
+          "candidatesSelected": 60,
+          "labelPrecision": 0.4,
+          "trades": 43,
+          "wins": 17,
+          "winRate": 0.3953488372093023,
+          "winRateCI95": [
+            0.264,
+            0.544
+          ],
+          "selectivityCandlesPct": 1.129201680672269,
+          "selectivityCandidatesPct": 14.527027027027026,
+          "profitFactor": 0.7402647143575127,
+          "expectancyR": -0.17277310042336677,
+          "avgWinR": 1.245523012636263,
+          "avgLossR": -1.100120558962355,
+          "sumR": -7.429243318204771,
+          "totalReturnPct": -7.444411414755181,
+          "maxDrawdownPct": 12.356425925681336,
+          "tpRate": 0.37209302325581395
+        },
+        {
+          "name": "Pooled meta top 40%",
+          "kind": "coverage",
+          "candidatesSelected": 119,
+          "labelPrecision": 0.42016806722689076,
+          "trades": 84,
+          "wins": 35,
+          "winRate": 0.4166666666666667,
+          "winRateCI95": [
+            0.317,
+            0.523
+          ],
+          "selectivityCandlesPct": 2.2058823529411766,
+          "selectivityCandidatesPct": 28.37837837837838,
+          "profitFactor": 0.8442337748570001,
+          "expectancyR": -0.09466814339150188,
+          "avgWinR": 1.2314152541975958,
+          "avgLossR": -1.041870570240857,
+          "sumR": -7.952124044886158,
+          "totalReturnPct": -8.172145988530598,
+          "maxDrawdownPct": 16.82218908953556,
+          "tpRate": 0.39285714285714285
+        },
+        {
+          "name": "Model-only (v2-style)",
+          "kind": "model-only",
+          "candidatesSelected": 976,
+          "trades": 147,
+          "wins": 60,
+          "winRate": 0.40816326530612246,
+          "winRateCI95": [
+            0.332,
+            0.489
+          ],
+          "selectivityCandlesPct": 3.860294117647059,
+          "selectivityCandidatesPct": 15.061475409836063,
+          "profitFactor": 0.69077196527542,
+          "expectancyR": -0.20483808395464081,
+          "avgWinR": 1.1210697456957006,
+          "avgLossR": -1.1192572768169449,
+          "sumR": -30.1111983413322,
+          "totalReturnPct": -26.724833914956324,
+          "maxDrawdownPct": 29.29665720533381,
+          "tpRate": 0.29931972789115646
+        }
+      ],
+      "coverageRows": [
+        {
+          "coverage": 0.05,
+          "candidatesSelected": 15,
+          "labelPrecision": 0.4,
+          "trades": 12,
+          "wins": 5,
+          "winRate": 0.4166666666666667,
+          "winRateCI95": [
+            0.193,
+            0.68
+          ],
+          "selectivityCandlesPct": 0.31512605042016806,
+          "selectivityCandidatesPct": 4.054054054054054,
+          "profitFactor": 0.8708530821350418,
+          "expectancyR": -0.08028046389739286,
+          "avgWinR": 1.299217800800404,
+          "avgLossR": -1.0656363672529623,
+          "sumR": -0.9633655667687144,
+          "totalReturnPct": -1.0456619186211547,
+          "maxDrawdownPct": 4.880301769022729,
+          "tpRate": 0.4166666666666667
+        },
+        {
+          "coverage": 0.1,
+          "candidatesSelected": 30,
+          "labelPrecision": 0.36666666666666664,
+          "trades": 23,
+          "wins": 7,
+          "winRate": 0.30434782608695654,
+          "winRateCI95": [
+            0.156,
+            0.509
+          ],
+          "selectivityCandlesPct": 0.6039915966386555,
+          "selectivityCandidatesPct": 7.77027027027027,
+          "profitFactor": 0.5273228142373481,
+          "expectancyR": -0.35274700201816633,
+          "avgWinR": 1.2930194193168894,
+          "avgLossR": -1.072769811352253,
+          "sumR": -8.113181046417825,
+          "totalReturnPct": -7.9406775051543255,
+          "maxDrawdownPct": 10.537455927827597,
+          "tpRate": 0.30434782608695654
+        },
+        {
+          "coverage": 0.2,
+          "candidatesSelected": 60,
+          "labelPrecision": 0.4,
+          "trades": 43,
+          "wins": 17,
+          "winRate": 0.3953488372093023,
+          "winRateCI95": [
+            0.264,
+            0.544
+          ],
+          "selectivityCandlesPct": 1.129201680672269,
+          "selectivityCandidatesPct": 14.527027027027026,
+          "profitFactor": 0.7402647143575127,
+          "expectancyR": -0.17277310042336677,
+          "avgWinR": 1.245523012636263,
+          "avgLossR": -1.100120558962355,
+          "sumR": -7.429243318204771,
+          "totalReturnPct": -7.444411414755181,
+          "maxDrawdownPct": 12.356425925681336,
+          "tpRate": 0.37209302325581395
+        },
+        {
+          "coverage": 0.4,
+          "candidatesSelected": 119,
+          "labelPrecision": 0.42016806722689076,
+          "trades": 84,
+          "wins": 35,
+          "winRate": 0.4166666666666667,
+          "winRateCI95": [
+            0.317,
+            0.523
+          ],
+          "selectivityCandlesPct": 2.2058823529411766,
+          "selectivityCandidatesPct": 28.37837837837838,
+          "profitFactor": 0.8442337748570001,
+          "expectancyR": -0.09466814339150188,
+          "avgWinR": 1.2314152541975958,
+          "avgLossR": -1.041870570240857,
+          "sumR": -7.952124044886158,
+          "totalReturnPct": -8.172145988530598,
+          "maxDrawdownPct": 16.82218908953556,
+          "tpRate": 0.39285714285714285
+        }
+      ],
+      "buyHoldPct": -47.79802307169913
+    },
+    {
+      "asset": "ETH-USD",
+      "timeframe": "4h",
+      "candles": 6573,
+      "firstCandle": "2023-12-20T12:00:00.000Z",
+      "lastCandle": "2026-12-19T20:00:00.000Z",
+      "timeBarrier": 18,
+      "cooldown": 6,
+      "evaluatedCandles": 3808,
+      "candidateStats": {
+        "candidates": 287,
+        "labelWinRate": 0.39372822299651566,
+        "moneyWinRate": 0.39372822299651566,
+        "expectancyR": -0.12185242204742473,
+        "tpRate": 0.3554006968641115,
+        "stopRate": 0.5435540069686411,
+        "timeRate": 0.10104529616724739,
+        "avgCostR": 0.11811515469237605
+      },
+      "metaAuc": {
+        "test": 0.5223781914352559,
+        "oof": 0.6142907551164432
+      },
+      "candidatesByPrimary": {
+        "trend-breakout": {
+          "candidates": 114,
+          "labelWinRate": 0.38596491228070173,
+          "moneyWinRate": 0.38596491228070173,
+          "expectancyR": -0.13192361565537036,
+          "tpRate": 0.3684210526315789,
+          "stopRate": 0.5701754385964912,
+          "timeRate": 0.06140350877192982,
+          "avgCostR": 0.10948913461881532
+        },
+        "pullback": {
+          "candidates": 118,
+          "labelWinRate": 0.3813559322033898,
+          "moneyWinRate": 0.3813559322033898,
+          "expectancyR": -0.16210540542900442,
+          "tpRate": 0.3305084745762712,
+          "stopRate": 0.5423728813559322,
+          "timeRate": 0.1271186440677966,
+          "avgCostR": 0.12461048937880988
+        },
+        "mean-reversion": {
+          "candidates": 9,
+          "labelWinRate": 0.6666666666666666,
+          "moneyWinRate": 0.6666666666666666,
+          "expectancyR": 0.3634794881691017,
+          "tpRate": 0.4444444444444444,
+          "stopRate": 0.3333333333333333,
+          "timeRate": 0.2222222222222222,
+          "avgCostR": 0.11067112757698361
+        },
+        "vol-breakout": {
+          "candidates": 46,
+          "labelWinRate": 0.391304347826087,
+          "moneyWinRate": 0.391304347826087,
+          "expectancyR": -0.0885919672999582,
+          "tpRate": 0.3695652173913043,
+          "stopRate": 0.5217391304347826,
+          "timeRate": 0.10869565217391304,
+          "avgCostR": 0.12428717728857722
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "testStart": "2025-03-22T08:00:00.000Z",
+          "testEnd": "2025-07-27T00:00:00.000Z",
+          "trainEvents": 189,
+          "testEvents": 55,
+          "tau": 0.425,
+          "tauInfo": {
+            "tau": 0.425,
+            "trades": 17,
+            "expectancyR": 0.224688802556074,
+            "winRate": 0.5294117647058824
+          },
+          "oofEvents": 114,
+          "pooledMeta": {
+            "trades": 0,
+            "wins": 0,
+            "winRate": 0,
+            "winRateCI95": [
+              0,
+              0
+            ],
+            "selectivityCandlesPct": 0,
+            "selectivityCandidatesPct": 0,
+            "profitFactor": 0,
+            "expectancyR": 0,
+            "avgWinR": 0,
+            "avgLossR": 0,
+            "sumR": 0,
+            "totalReturnPct": 0,
+            "maxDrawdownPct": 0,
+            "tpRate": 0
+          }
+        },
+        {
+          "fold": 1,
+          "testStart": "2025-07-27T04:00:00.000Z",
+          "testEnd": "2025-11-30T20:00:00.000Z",
+          "trainEvents": 245,
+          "testEvents": 55,
+          "tau": 0.425,
+          "tauInfo": {
+            "tau": 0.425,
+            "trades": 49,
+            "expectancyR": 0.23801381207011393,
+            "winRate": 0.5306122448979592
+          },
+          "oofEvents": 147,
+          "pooledMeta": {
+            "trades": 10,
+            "wins": 7,
+            "winRate": 0.7,
+            "winRateCI95": [
+              0.397,
+              0.892
+            ],
+            "selectivityCandlesPct": 1.314060446780552,
+            "selectivityCandidatesPct": 18.181818181818183,
+            "profitFactor": 2.6678063083652477,
+            "expectancyR": 0.559742887346544,
+            "avgWinR": 1.2790844719932724,
+            "avgLossR": -1.118720810162489,
+            "sumR": 5.597428873465439,
+            "totalReturnPct": 5.674640702832612,
+            "maxDrawdownPct": 1.1574827779265653,
+            "tpRate": 0.6
+          }
+        },
+        {
+          "fold": 2,
+          "testStart": "2025-12-01T00:00:00.000Z",
+          "testEnd": "2026-04-06T16:00:00.000Z",
+          "trainEvents": 301,
+          "testEvents": 60,
+          "tau": 0.5,
+          "tauInfo": {
+            "tau": 0.5,
+            "trades": 29,
+            "expectancyR": 0.3549770400306669,
+            "winRate": 0.5862068965517241
+          },
+          "oofEvents": 181,
+          "pooledMeta": {
+            "trades": 9,
+            "wins": 4,
+            "winRate": 0.4444444444444444,
+            "winRateCI95": [
+              0.189,
+              0.733
+            ],
+            "selectivityCandlesPct": 1.1826544021024967,
+            "selectivityCandidatesPct": 15,
+            "profitFactor": 0.9782524838163932,
+            "expectancyR": -0.013435226096420585,
+            "avgWinR": 1.3597804537362426,
+            "avgLossR": -1.1120077699625512,
+            "sumR": -0.12091703486778527,
+            "totalReturnPct": -0.18857689216562612,
+            "maxDrawdownPct": 3.32736940561422,
+            "tpRate": 0.4444444444444444
+          }
+        },
+        {
+          "fold": 3,
+          "testStart": "2026-04-06T20:00:00.000Z",
+          "testEnd": "2026-08-11T12:00:00.000Z",
+          "trainEvents": 360,
+          "testEvents": 59,
+          "tau": 0.45,
+          "tauInfo": {
+            "tau": 0.45,
+            "trades": 75,
+            "expectancyR": 0.27869115157580593,
+            "winRate": 0.5466666666666666
+          },
+          "oofEvents": 216,
+          "pooledMeta": {
+            "trades": 23,
+            "wins": 7,
+            "winRate": 0.30434782608695654,
+            "winRateCI95": [
+              0.156,
+              0.509
+            ],
+            "selectivityCandlesPct": 3.0223390275952693,
+            "selectivityCandidatesPct": 38.983050847457626,
+            "profitFactor": 0.5506109182857333,
+            "expectancyR": -0.3387155079206543,
+            "avgWinR": 1.3636005864655838,
+            "avgLossR": -1.0834787992146333,
+            "sumR": -7.790456682175049,
+            "totalReturnPct": -7.646775706841835,
+            "maxDrawdownPct": 7.646775706841835,
+            "tpRate": 0.30434782608695654
+          }
+        },
+        {
+          "fold": 4,
+          "testStart": "2026-08-11T16:00:00.000Z",
+          "testEnd": "2026-12-16T20:00:00.000Z",
+          "trainEvents": 418,
+          "testEvents": 58,
+          "tau": 0.45,
+          "tauInfo": {
+            "tau": 0.45,
+            "trades": 57,
+            "expectancyR": 0.14508619063658093,
+            "winRate": 0.5087719298245614
+          },
+          "oofEvents": 251,
+          "pooledMeta": {
+            "trades": 22,
+            "wins": 8,
+            "winRate": 0.36363636363636365,
+            "winRateCI95": [
+              0.197,
+              0.57
+            ],
+            "selectivityCandlesPct": 2.8795811518324608,
+            "selectivityCandidatesPct": 37.93103448275862,
+            "profitFactor": 0.7297355497462767,
+            "expectancyR": -0.1868985874211549,
+            "avgWinR": 1.3877629636601658,
+            "avgLossR": -1.0867051880390526,
+            "sumR": -4.111768923265408,
+            "totalReturnPct": -4.183602701734113,
+            "maxDrawdownPct": 5.910646331944392,
+            "tpRate": 0.36363636363636365
+          }
+        }
+      ],
+      "configs": [
+        {
+          "name": "trend-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 114,
+          "trades": 110,
+          "wins": 43,
+          "winRate": 0.39090909090909093,
+          "winRateCI95": [
+            0.305,
+            0.484
+          ],
+          "selectivityCandlesPct": 2.888655462184874,
+          "selectivityCandidatesPct": 96.49122807017544,
+          "profitFactor": 0.8070591686690867,
+          "expectancyR": -0.12522003006819044,
+          "avgWinR": 1.339921215652028,
+          "avgLossR": -1.0655345609035545,
+          "sumR": -13.77420330750095,
+          "totalReturnPct": -13.554432095038216,
+          "maxDrawdownPct": 21.798442364493372,
+          "tpRate": 0.37272727272727274
+        },
+        {
+          "name": "trend-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 47,
+          "trades": 46,
+          "wins": 16,
+          "winRate": 0.34782608695652173,
+          "winRateCI95": [
+            0.227,
+            0.492
+          ],
+          "selectivityCandlesPct": 1.207983193277311,
+          "selectivityCandidatesPct": 40.35087719298245,
+          "profitFactor": 0.6859295672502274,
+          "expectancyR": -0.21922321295395952,
+          "avgWinR": 1.3765020366418599,
+          "avgLossR": -1.070276679405063,
+          "sumR": -10.084267795882138,
+          "totalReturnPct": -9.890803370350643,
+          "maxDrawdownPct": 14.669524634140718,
+          "tpRate": 0.34782608695652173
+        },
+        {
+          "name": "pullback (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 118,
+          "trades": 97,
+          "wins": 39,
+          "winRate": 0.4020618556701031,
+          "winRateCI95": [
+            0.31,
+            0.502
+          ],
+          "selectivityCandlesPct": 2.547268907563025,
+          "selectivityCandidatesPct": 82.20338983050848,
+          "profitFactor": 0.8270164796100158,
+          "expectancyR": -0.10511143790789122,
+          "avgWinR": 1.2498748719527168,
+          "avgLossR": -1.0162229221245072,
+          "sumR": -10.195809477065449,
+          "totalReturnPct": -10.280933424361061,
+          "maxDrawdownPct": 12.312743486457894,
+          "tpRate": 0.35051546391752575
+        },
+        {
+          "name": "pullback (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 12,
+          "trades": 12,
+          "wins": 7,
+          "winRate": 0.5833333333333334,
+          "winRateCI95": [
+            0.32,
+            0.807
+          ],
+          "selectivityCandlesPct": 0.31512605042016806,
+          "selectivityCandidatesPct": 10.16949152542373,
+          "profitFactor": 1.5139650352171015,
+          "expectancyR": 0.2492020966997389,
+          "avgWinR": 1.2583955336188948,
+          "avgLossR": -1.1636687149870792,
+          "sumR": 2.9904251603968666,
+          "totalReturnPct": 2.9414894981875106,
+          "maxDrawdownPct": 4.634921179967557,
+          "tpRate": 0.5
+        },
+        {
+          "name": "mean-reversion (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 9,
+          "trades": 9,
+          "wins": 6,
+          "winRate": 0.6666666666666666,
+          "winRateCI95": [
+            0.354,
+            0.879
+          ],
+          "selectivityCandlesPct": 0.23634453781512604,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 1.9729717608466617,
+          "expectancyR": 0.3634794881691017,
+          "avgWinR": 1.1055841412816525,
+          "avgLossR": -1.120729818056,
+          "sumR": 3.271315393521915,
+          "totalReturnPct": 3.2630145397331667,
+          "maxDrawdownPct": 1.1772851749795676,
+          "tpRate": 0.4444444444444444
+        },
+        {
+          "name": "mean-reversion (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 2,
+          "trades": 2,
+          "wins": 1,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.095,
+            0.905
+          ],
+          "selectivityCandlesPct": 0.052521008403361345,
+          "selectivityCandidatesPct": 22.22222222222222,
+          "profitFactor": 1.316301834825124,
+          "expectancyR": 0.17234016599141277,
+          "avgWinR": 1.4344000048813128,
+          "avgLossR": -1.0897196728984873,
+          "sumR": 0.34468033198282555,
+          "totalReturnPct": 0.32904939294156055,
+          "maxDrawdownPct": 1.0897196728984926,
+          "tpRate": 0.5
+        },
+        {
+          "name": "vol-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 46,
+          "trades": 46,
+          "wins": 18,
+          "winRate": 0.391304347826087,
+          "winRateCI95": [
+            0.264,
+            0.535
+          ],
+          "selectivityCandlesPct": 1.207983193277311,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 0.855085405777213,
+          "expectancyR": -0.0885919672999582,
+          "avgWinR": 1.335909510021069,
+          "avgLossR": -1.004342917006333,
+          "sumR": -4.075230495798078,
+          "totalReturnPct": -4.298820371672596,
+          "maxDrawdownPct": 12.060769083915103,
+          "tpRate": 0.3695652173913043
+        },
+        {
+          "name": "vol-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 20,
+          "trades": 20,
+          "wins": 6,
+          "winRate": 0.3,
+          "winRateCI95": [
+            0.145,
+            0.519
+          ],
+          "selectivityCandlesPct": 0.5252100840336135,
+          "selectivityCandidatesPct": 43.47826086956522,
+          "profitFactor": 0.5400330563850442,
+          "expectancyR": -0.3510407050964675,
+          "avgWinR": 1.3738203547043064,
+          "avgLossR": -1.0902668735825134,
+          "sumR": -7.02081410192935,
+          "totalReturnPct": -6.912319589057225,
+          "maxDrawdownPct": 10.875751040769572,
+          "tpRate": 0.3
+        },
+        {
+          "name": "Pooled primaries (unfiltered)",
+          "kind": "pooled-unfiltered",
+          "candidatesSelected": 287,
+          "trades": 218,
+          "wins": 87,
+          "winRate": 0.39908256880733944,
+          "winRateCI95": [
+            0.336,
+            0.465
+          ],
+          "selectivityCandlesPct": 5.724789915966387,
+          "selectivityCandidatesPct": 75.9581881533101,
+          "profitFactor": 0.8226382469495709,
+          "expectancyR": -0.1105552991608523,
+          "avgWinR": 1.2848893508368477,
+          "avgLossR": -1.0373009827471116,
+          "sumR": -24.101055217065802,
+          "totalReturnPct": -22.593767631184715,
+          "maxDrawdownPct": 29.742885357263816,
+          "tpRate": 0.3577981651376147
+        },
+        {
+          "name": "Pooled meta @tau",
+          "kind": "pooled-meta",
+          "candidatesSelected": 81,
+          "trades": 64,
+          "wins": 26,
+          "winRate": 0.40625,
+          "winRateCI95": [
+            0.295,
+            0.529
+          ],
+          "selectivityCandlesPct": 1.680672268907563,
+          "selectivityCandidatesPct": 22.299651567944252,
+          "profitFactor": 0.8450355742328317,
+          "expectancyR": -0.10040177760691878,
+          "avgWinR": 1.3476931128245495,
+          "avgLossR": -1.0912035447442392,
+          "sumR": -6.425713766842802,
+          "totalReturnPct": -6.665344804314765,
+          "maxDrawdownPct": 14.752259914503348,
+          "tpRate": 0.390625
+        },
+        {
+          "name": "Pooled meta top 5%",
+          "kind": "coverage",
+          "candidatesSelected": 15,
+          "labelPrecision": 0.06666666666666667,
+          "trades": 10,
+          "wins": 1,
+          "winRate": 0.1,
+          "winRateCI95": [
+            0.018,
+            0.404
+          ],
+          "selectivityCandlesPct": 0.26260504201680673,
+          "selectivityCandidatesPct": 3.484320557491289,
+          "profitFactor": 0.1507558638387204,
+          "expectancyR": -0.7801497222865235,
+          "avgWinR": 1.3849038256356825,
+          "avgLossR": -1.020711227611213,
+          "sumR": -7.801497222865234,
+          "totalReturnPct": -7.561976230746515,
+          "maxDrawdownPct": 7.561976230746515,
+          "tpRate": 0.1
+        },
+        {
+          "name": "Pooled meta top 10%",
+          "kind": "coverage",
+          "candidatesSelected": 29,
+          "labelPrecision": 0.3103448275862069,
+          "trades": 22,
+          "wins": 8,
+          "winRate": 0.36363636363636365,
+          "winRateCI95": [
+            0.197,
+            0.57
+          ],
+          "selectivityCandlesPct": 0.5777310924369748,
+          "selectivityCandidatesPct": 7.665505226480835,
+          "profitFactor": 0.7338508609600055,
+          "expectancyR": -0.18022717747297712,
+          "avgWinR": 1.366582067646358,
+          "avgLossR": -1.0641181746840256,
+          "sumR": -3.9649979044054966,
+          "totalReturnPct": -4.040246151523908,
+          "maxDrawdownPct": 5.303598241711762,
+          "tpRate": 0.36363636363636365
+        },
+        {
+          "name": "Pooled meta top 20%",
+          "kind": "coverage",
+          "candidatesSelected": 58,
+          "labelPrecision": 0.43103448275862066,
+          "trades": 45,
+          "wins": 20,
+          "winRate": 0.4444444444444444,
+          "winRateCI95": [
+            0.309,
+            0.588
+          ],
+          "selectivityCandlesPct": 1.1817226890756303,
+          "selectivityCandidatesPct": 15.6794425087108,
+          "profitFactor": 1.033406291803398,
+          "expectancyR": 0.01970256189485861,
+          "avgWinR": 1.3713491751761555,
+          "avgLossR": -1.061614728730179,
+          "sumR": 0.8866152852686375,
+          "totalReturnPct": 0.5526547637286106,
+          "maxDrawdownPct": 6.640194897005003,
+          "tpRate": 0.4444444444444444
+        },
+        {
+          "name": "Pooled meta top 40%",
+          "kind": "coverage",
+          "candidatesSelected": 115,
+          "labelPrecision": 0.41739130434782606,
+          "trades": 90,
+          "wins": 36,
+          "winRate": 0.4,
+          "winRateCI95": [
+            0.305,
+            0.503
+          ],
+          "selectivityCandlesPct": 2.3634453781512605,
+          "selectivityCandidatesPct": 31.3588850174216,
+          "profitFactor": 0.8068463829901447,
+          "expectancyR": -0.12802496092901702,
+          "avgWinR": 1.3369731079480833,
+          "avgLossR": -1.1046903401804173,
+          "sumR": -11.522246483611532,
+          "totalReturnPct": -11.473237003803149,
+          "maxDrawdownPct": 20.78981822103976,
+          "tpRate": 0.37777777777777777
+        },
+        {
+          "name": "Model-only (v2-style)",
+          "kind": "model-only",
+          "candidatesSelected": 71,
+          "trades": 16,
+          "wins": 7,
+          "winRate": 0.4375,
+          "winRateCI95": [
+            0.231,
+            0.668
+          ],
+          "selectivityCandlesPct": 0.42016806722689076,
+          "selectivityCandidatesPct": 22.535211267605636,
+          "profitFactor": 0.6970477101854489,
+          "expectancyR": -0.17444283080840078,
+          "avgWinR": 0.9174097128170358,
+          "avgLossR": -1.023661475850407,
+          "sumR": -2.7910852929344125,
+          "totalReturnPct": -2.8376145752796678,
+          "maxDrawdownPct": 7.138871031994462,
+          "tpRate": 0.1875
+        }
+      ],
+      "coverageRows": [
+        {
+          "coverage": 0.05,
+          "candidatesSelected": 15,
+          "labelPrecision": 0.06666666666666667,
+          "trades": 10,
+          "wins": 1,
+          "winRate": 0.1,
+          "winRateCI95": [
+            0.018,
+            0.404
+          ],
+          "selectivityCandlesPct": 0.26260504201680673,
+          "selectivityCandidatesPct": 3.484320557491289,
+          "profitFactor": 0.1507558638387204,
+          "expectancyR": -0.7801497222865235,
+          "avgWinR": 1.3849038256356825,
+          "avgLossR": -1.020711227611213,
+          "sumR": -7.801497222865234,
+          "totalReturnPct": -7.561976230746515,
+          "maxDrawdownPct": 7.561976230746515,
+          "tpRate": 0.1
+        },
+        {
+          "coverage": 0.1,
+          "candidatesSelected": 29,
+          "labelPrecision": 0.3103448275862069,
+          "trades": 22,
+          "wins": 8,
+          "winRate": 0.36363636363636365,
+          "winRateCI95": [
+            0.197,
+            0.57
+          ],
+          "selectivityCandlesPct": 0.5777310924369748,
+          "selectivityCandidatesPct": 7.665505226480835,
+          "profitFactor": 0.7338508609600055,
+          "expectancyR": -0.18022717747297712,
+          "avgWinR": 1.366582067646358,
+          "avgLossR": -1.0641181746840256,
+          "sumR": -3.9649979044054966,
+          "totalReturnPct": -4.040246151523908,
+          "maxDrawdownPct": 5.303598241711762,
+          "tpRate": 0.36363636363636365
+        },
+        {
+          "coverage": 0.2,
+          "candidatesSelected": 58,
+          "labelPrecision": 0.43103448275862066,
+          "trades": 45,
+          "wins": 20,
+          "winRate": 0.4444444444444444,
+          "winRateCI95": [
+            0.309,
+            0.588
+          ],
+          "selectivityCandlesPct": 1.1817226890756303,
+          "selectivityCandidatesPct": 15.6794425087108,
+          "profitFactor": 1.033406291803398,
+          "expectancyR": 0.01970256189485861,
+          "avgWinR": 1.3713491751761555,
+          "avgLossR": -1.061614728730179,
+          "sumR": 0.8866152852686375,
+          "totalReturnPct": 0.5526547637286106,
+          "maxDrawdownPct": 6.640194897005003,
+          "tpRate": 0.4444444444444444
+        },
+        {
+          "coverage": 0.4,
+          "candidatesSelected": 115,
+          "labelPrecision": 0.41739130434782606,
+          "trades": 90,
+          "wins": 36,
+          "winRate": 0.4,
+          "winRateCI95": [
+            0.305,
+            0.503
+          ],
+          "selectivityCandlesPct": 2.3634453781512605,
+          "selectivityCandidatesPct": 31.3588850174216,
+          "profitFactor": 0.8068463829901447,
+          "expectancyR": -0.12802496092901702,
+          "avgWinR": 1.3369731079480833,
+          "avgLossR": -1.1046903401804173,
+          "sumR": -11.522246483611532,
+          "totalReturnPct": -11.473237003803149,
+          "maxDrawdownPct": 20.78981822103976,
+          "tpRate": 0.37777777777777777
+        }
+      ],
+      "buyHoldPct": -31.50636538492182
+    },
+    {
+      "asset": "BTC-USD",
+      "timeframe": "1h",
+      "candles": 26298,
+      "firstCandle": "2023-12-20T09:00:00.000Z",
+      "lastCandle": "2026-12-20T02:00:00.000Z",
+      "timeBarrier": 72,
+      "cooldown": 24,
+      "evaluatedCandles": 15610,
+      "candidateStats": {
+        "candidates": 789,
+        "labelWinRate": 0.39670468948035487,
+        "moneyWinRate": 0.39670468948035487,
+        "expectancyR": -0.3821732209053475,
+        "tpRate": 0.39670468948035487,
+        "stopRate": 0.5994930291508238,
+        "timeRate": 0.0038022813688212928,
+        "avgCostR": 0.37774713401941923
+      },
+      "metaAuc": {
+        "test": 0.5090342846403737,
+        "oof": 0.5484404529249199
+      },
+      "candidatesByPrimary": {
+        "trend-breakout": {
+          "candidates": 340,
+          "labelWinRate": 0.40588235294117647,
+          "moneyWinRate": 0.40588235294117647,
+          "expectancyR": -0.3469004254029069,
+          "tpRate": 0.40588235294117647,
+          "stopRate": 0.5911764705882353,
+          "timeRate": 0.0029411764705882353,
+          "avgCostR": 0.36442251051830854
+        },
+        "pullback": {
+          "candidates": 310,
+          "labelWinRate": 0.3935483870967742,
+          "moneyWinRate": 0.3935483870967742,
+          "expectancyR": -0.405912310885524,
+          "tpRate": 0.3935483870967742,
+          "stopRate": 0.603225806451613,
+          "timeRate": 0.0032258064516129032,
+          "avgCostR": 0.39330843852594166
+        },
+        "mean-reversion": {
+          "candidates": 34,
+          "labelWinRate": 0.38235294117647056,
+          "moneyWinRate": 0.38235294117647056,
+          "expectancyR": -0.4570651146761914,
+          "tpRate": 0.38235294117647056,
+          "stopRate": 0.6176470588235294,
+          "timeRate": 0,
+          "avgCostR": 0.41294746761736784
+        },
+        "vol-breakout": {
+          "candidates": 105,
+          "labelWinRate": 0.38095238095238093,
+          "moneyWinRate": 0.38095238095238093,
+          "expectancyR": -0.40205234651264576,
+          "tpRate": 0.38095238095238093,
+          "stopRate": 0.6095238095238096,
+          "timeRate": 0.009523809523809525,
+          "avgCostR": 0.3635524316482324
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "testStart": "2025-03-06T17:00:00.000Z",
+          "testEnd": "2025-07-14T17:00:00.000Z",
+          "trainEvents": 520,
+          "testEvents": 156,
+          "tau": 0.3,
+          "tauInfo": {
+            "tau": 0.3,
+            "trades": 312,
+            "expectancyR": -0.09511324564447715,
+            "winRate": 0.4807692307692308
+          },
+          "oofEvents": 312,
+          "pooledMeta": {
+            "trades": 130,
+            "wins": 53,
+            "winRate": 0.4076923076923077,
+            "winRateCI95": [
+              0.327,
+              0.494
+            ],
+            "selectivityCandlesPct": 4.165331624479333,
+            "selectivityCandidatesPct": 83.33333333333334,
+            "profitFactor": 0.5521927822504875,
+            "expectancyR": -0.3681937499428093,
+            "avgWinR": 1.113636691037717,
+            "avgLossR": -1.3881549625657683,
+            "sumR": -47.865187492565205,
+            "totalReturnPct": -38.710301611723374,
+            "maxDrawdownPct": 41.11290348221082,
+            "tpRate": 0.4076923076923077
+          }
+        },
+        {
+          "fold": 1,
+          "testStart": "2025-07-14T18:00:00.000Z",
+          "testEnd": "2025-11-21T18:00:00.000Z",
+          "trainEvents": 676,
+          "testEvents": 168,
+          "tau": 0.475,
+          "tauInfo": {
+            "tau": 0.475,
+            "trades": 37,
+            "expectancyR": -0.10877351033943593,
+            "winRate": 0.4864864864864865
+          },
+          "oofEvents": 406,
+          "pooledMeta": {
+            "trades": 10,
+            "wins": 4,
+            "winRate": 0.4,
+            "winRateCI95": [
+              0.168,
+              0.687
+            ],
+            "selectivityCandlesPct": 0.32041012495994875,
+            "selectivityCandidatesPct": 5.952380952380952,
+            "profitFactor": 0.5831223455735345,
+            "expectancyR": -0.3237414396004815,
+            "avgWinR": 1.1321119374874362,
+            "avgLossR": -1.2943103576590933,
+            "sumR": -3.237414396004815,
+            "totalReturnPct": -3.2595039463090725,
+            "maxDrawdownPct": 3.7989538745520446,
+            "tpRate": 0.4
+          }
+        },
+        {
+          "fold": 2,
+          "testStart": "2025-11-21T19:00:00.000Z",
+          "testEnd": "2026-03-31T19:00:00.000Z",
+          "trainEvents": 841,
+          "testEvents": 156,
+          "tau": 0.475,
+          "tauInfo": {
+            "tau": 0.475,
+            "trades": 40,
+            "expectancyR": -0.18272607963446116,
+            "winRate": 0.475
+          },
+          "oofEvents": 505,
+          "pooledMeta": {
+            "trades": 6,
+            "wins": 4,
+            "winRate": 0.6666666666666666,
+            "winRateCI95": [
+              0.3,
+              0.903
+            ],
+            "selectivityCandlesPct": 0.19224607497596924,
+            "selectivityCandidatesPct": 3.8461538461538463,
+            "profitFactor": 1.7928372777578732,
+            "expectancyR": 0.3396912069444365,
+            "avgWinR": 1.1522119528590153,
+            "avgLossR": -1.2853502848847214,
+            "sumR": 2.038147241666619,
+            "totalReturnPct": 2.0147801534109,
+            "maxDrawdownPct": 1.3578680401257621,
+            "tpRate": 0.6666666666666666
+          }
+        },
+        {
+          "fold": 3,
+          "testStart": "2026-03-31T20:00:00.000Z",
+          "testEnd": "2026-08-08T20:00:00.000Z",
+          "trainEvents": 998,
+          "testEvents": 159,
+          "tau": 0.45,
+          "tauInfo": {
+            "tau": 0.45,
+            "trades": 105,
+            "expectancyR": -0.17610441986320485,
+            "winRate": 0.47619047619047616
+          },
+          "oofEvents": 599,
+          "pooledMeta": {
+            "trades": 25,
+            "wins": 8,
+            "winRate": 0.32,
+            "winRateCI95": [
+              0.172,
+              0.516
+            ],
+            "selectivityCandlesPct": 0.8010253123998717,
+            "selectivityCandidatesPct": 15.723270440251572,
+            "profitFactor": 0.35027184401461636,
+            "expectancyR": -0.6353256151505899,
+            "avgWinR": 1.0703354968462562,
+            "avgLossR": -1.437989667854988,
+            "sumR": -15.883140378764748,
+            "totalReturnPct": -14.878008778621387,
+            "maxDrawdownPct": 14.878008778621387,
+            "tpRate": 0.32
+          }
+        },
+        {
+          "fold": 4,
+          "testStart": "2026-08-08T21:00:00.000Z",
+          "testEnd": "2026-12-17T02:00:00.000Z",
+          "trainEvents": 1159,
+          "testEvents": 150,
+          "tau": 0.3,
+          "tauInfo": {
+            "tau": 0.3,
+            "trades": 696,
+            "expectancyR": -0.37664652036084556,
+            "winRate": 0.39511494252873564
+          },
+          "oofEvents": 696,
+          "pooledMeta": {
+            "trades": 118,
+            "wins": 50,
+            "winRate": 0.423728813559322,
+            "winRateCI95": [
+              0.338,
+              0.514
+            ],
+            "selectivityCandlesPct": 3.7747920665387076,
+            "selectivityCandidatesPct": 78.66666666666666,
+            "profitFactor": 0.6163236237289706,
+            "expectancyR": -0.300978900412475,
+            "avgWinR": 1.1410161963989405,
+            "avgLossR": -1.3612694127738094,
+            "sumR": -35.51551024867205,
+            "totalReturnPct": -30.577662381784755,
+            "maxDrawdownPct": 38.55697512186558,
+            "tpRate": 0.423728813559322
+          }
+        }
+      ],
+      "configs": [
+        {
+          "name": "trend-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 340,
+          "trades": 336,
+          "wins": 137,
+          "winRate": 0.40773809523809523,
+          "winRateCI95": [
+            0.357,
+            0.461
+          ],
+          "selectivityCandlesPct": 2.1524663677130045,
+          "selectivityCandidatesPct": 98.82352941176471,
+          "profitFactor": 0.5764017810370845,
+          "expectancyR": -0.34198910819892225,
+          "avgWinR": 1.1413061922766519,
+          "avgLossR": -1.3631522045062259,
+          "sumR": -114.90834035483788,
+          "totalReturnPct": -69.18221126157741,
+          "maxDrawdownPct": 70.92320505738718,
+          "tpRate": 0.40773809523809523
+        },
+        {
+          "name": "trend-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 153,
+          "trades": 151,
+          "wins": 65,
+          "winRate": 0.4304635761589404,
+          "winRateCI95": [
+            0.354,
+            0.51
+          ],
+          "selectivityCandlesPct": 0.9673286354900704,
+          "selectivityCandidatesPct": 44.41176470588235,
+          "profitFactor": 0.6265552719592781,
+          "expectancyR": -0.2945118436947214,
+          "avgWinR": 1.1478877226548287,
+          "avgLossR": -1.3846975624472881,
+          "sumR": -44.47128839790293,
+          "totalReturnPct": -36.716657221262594,
+          "maxDrawdownPct": 40.29173225636792,
+          "tpRate": 0.4304635761589404
+        },
+        {
+          "name": "pullback (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 310,
+          "trades": 294,
+          "wins": 116,
+          "winRate": 0.3945578231292517,
+          "winRateCI95": [
+            0.34,
+            0.451
+          ],
+          "selectivityCandlesPct": 1.883408071748879,
+          "selectivityCandidatesPct": 94.83870967741936,
+          "profitFactor": 0.5289194949110644,
+          "expectancyR": -0.39008247007790525,
+          "avgWinR": 1.1100440612265756,
+          "avgLossR": -1.3676930185684664,
+          "sumR": -114.68424620290415,
+          "totalReturnPct": -69.00011983620797,
+          "maxDrawdownPct": 72.43639444318224,
+          "tpRate": 0.3945578231292517
+        },
+        {
+          "name": "pullback (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 135,
+          "trades": 129,
+          "wins": 54,
+          "winRate": 0.4186046511627907,
+          "winRateCI95": [
+            0.337,
+            0.505
+          ],
+          "selectivityCandlesPct": 0.8263933376040999,
+          "selectivityCandidatesPct": 41.612903225806456,
+          "profitFactor": 0.5686249215240259,
+          "expectancyR": -0.3480414468418701,
+          "avgWinR": 1.0959676987626115,
+          "avgLossR": -1.387728031677097,
+          "sumR": -44.89734664260124,
+          "totalReturnPct": -36.849367211543985,
+          "maxDrawdownPct": 43.84948833197295,
+          "tpRate": 0.4186046511627907
+        },
+        {
+          "name": "mean-reversion (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 34,
+          "trades": 34,
+          "wins": 13,
+          "winRate": 0.38235294117647056,
+          "winRateCI95": [
+            0.239,
+            0.55
+          ],
+          "selectivityCandlesPct": 0.21780909673286353,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 0.4751539675158279,
+          "expectancyR": -0.4570651146761914,
+          "avgWinR": 1.0822213099189144,
+          "avgLossR": -1.4099567108541142,
+          "sumR": -15.540213898990507,
+          "totalReturnPct": -14.643541450394537,
+          "maxDrawdownPct": 16.708022522984674,
+          "tpRate": 0.38235294117647056
+        },
+        {
+          "name": "mean-reversion (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 21,
+          "trades": 21,
+          "wins": 8,
+          "winRate": 0.38095238095238093,
+          "winRateCI95": [
+            0.208,
+            0.591
+          ],
+          "selectivityCandlesPct": 0.13452914798206278,
+          "selectivityCandidatesPct": 61.76470588235294,
+          "profitFactor": 0.4406517831809282,
+          "expectancyR": -0.4994755206174259,
+          "avgWinR": 1.0328964623784964,
+          "avgLossR": -1.4424736639995321,
+          "sumR": -10.488985932965944,
+          "totalReturnPct": -10.122460574683723,
+          "maxDrawdownPct": 12.296291145298428,
+          "tpRate": 0.38095238095238093
+        },
+        {
+          "name": "vol-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 105,
+          "trades": 105,
+          "wins": 40,
+          "winRate": 0.38095238095238093,
+          "winRateCI95": [
+            0.294,
+            0.476
+          ],
+          "selectivityCandlesPct": 0.672645739910314,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 0.5152675646142969,
+          "expectancyR": -0.40205234651264576,
+          "avgWinR": 1.1218702537086396,
+          "avgLossR": -1.3398508697257445,
+          "sumR": -42.215496383827805,
+          "totalReturnPct": -34.99543047608539,
+          "maxDrawdownPct": 35.88464408999704,
+          "tpRate": 0.38095238095238093
+        },
+        {
+          "name": "vol-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 46,
+          "trades": 46,
+          "wins": 14,
+          "winRate": 0.30434782608695654,
+          "winRateCI95": [
+            0.191,
+            0.448
+          ],
+          "selectivityCandlesPct": 0.2946828955797566,
+          "selectivityCandidatesPct": 43.80952380952381,
+          "profitFactor": 0.3698989669828667,
+          "expectancyR": -0.5941793043966923,
+          "avgWinR": 1.1460940129984447,
+          "avgLossR": -1.3555488807570653,
+          "sumR": -27.332248002247848,
+          "totalReturnPct": -24.21896101002564,
+          "maxDrawdownPct": 25.25558862005025,
+          "tpRate": 0.30434782608695654
+        },
+        {
+          "name": "Pooled primaries (unfiltered)",
+          "kind": "pooled-unfiltered",
+          "candidatesSelected": 789,
+          "trades": 632,
+          "wins": 250,
+          "winRate": 0.39556962025316456,
+          "winRateCI95": [
+            0.358,
+            0.434
+          ],
+          "selectivityCandlesPct": 4.048686739269699,
+          "selectivityCandidatesPct": 80.10139416983523,
+          "profitFactor": 0.5449245508213602,
+          "expectancyR": -0.37326577672066974,
+          "avgWinR": 1.1299213403390076,
+          "avgLossR": -1.3570269789848566,
+          "sumR": -235.9039708874633,
+          "totalReturnPct": -91.0296235383188,
+          "maxDrawdownPct": 92.06066688315184,
+          "tpRate": 0.39556962025316456
+        },
+        {
+          "name": "Pooled meta @tau",
+          "kind": "pooled-meta",
+          "candidatesSelected": 355,
+          "trades": 289,
+          "wins": 119,
+          "winRate": 0.4117647058823529,
+          "winRateCI95": [
+            0.357,
+            0.469
+          ],
+          "selectivityCandlesPct": 1.8513773222293404,
+          "selectivityCandidatesPct": 36.628643852978456,
+          "profitFactor": 0.5711042235165348,
+          "expectancyR": -0.3476232016413153,
+          "avgWinR": 1.1241473443790075,
+          "avgLossR": -1.3778625838555414,
+          "sumR": -100.46310527434014,
+          "totalReturnPct": -64.25626762253243,
+          "maxDrawdownPct": 68.36460549939949,
+          "tpRate": 0.4117647058823529
+        },
+        {
+          "name": "Pooled meta top 5%",
+          "kind": "coverage",
+          "candidatesSelected": 40,
+          "labelPrecision": 0.525,
+          "trades": 34,
+          "wins": 17,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.341,
+            0.659
+          ],
+          "selectivityCandlesPct": 0.21780909673286353,
+          "selectivityCandidatesPct": 4.309252217997465,
+          "profitFactor": 0.7818270982865135,
+          "expectancyR": -0.15213714727581626,
+          "avgWinR": 1.0903732174075662,
+          "avgLossR": -1.394647511959199,
+          "sumR": -5.172663007377753,
+          "totalReturnPct": -5.298234614233522,
+          "maxDrawdownPct": 8.223129592319188,
+          "tpRate": 0.5
+        },
+        {
+          "name": "Pooled meta top 10%",
+          "kind": "coverage",
+          "candidatesSelected": 79,
+          "labelPrecision": 0.4936708860759494,
+          "trades": 70,
+          "wins": 35,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.386,
+            0.614
+          ],
+          "selectivityCandlesPct": 0.4484304932735426,
+          "selectivityCandidatesPct": 8.871989860583017,
+          "profitFactor": 0.7951384796014246,
+          "expectancyR": -0.14172445506478729,
+          "avgWinR": 1.1001633445198156,
+          "avgLossR": -1.3836122546493907,
+          "sumR": -9.92071185453511,
+          "totalReturnPct": -9.945693719519289,
+          "maxDrawdownPct": 16.861980998265263,
+          "tpRate": 0.5
+        },
+        {
+          "name": "Pooled meta top 20%",
+          "kind": "coverage",
+          "candidatesSelected": 158,
+          "labelPrecision": 0.4177215189873418,
+          "trades": 136,
+          "wins": 58,
+          "winRate": 0.4264705882352941,
+          "winRateCI95": [
+            0.346,
+            0.51
+          ],
+          "selectivityCandlesPct": 0.8712363869314541,
+          "selectivityCandidatesPct": 17.23700887198986,
+          "profitFactor": 0.5937596988407109,
+          "expectancyR": -0.3250623072286472,
+          "avgWinR": 1.1140514279080918,
+          "avgLossR": -1.3951725205354522,
+          "sumR": -44.20847378309602,
+          "totalReturnPct": -36.457788604429666,
+          "maxDrawdownPct": 39.39480459585551,
+          "tpRate": 0.4264705882352941
+        },
+        {
+          "name": "Pooled meta top 40%",
+          "kind": "coverage",
+          "candidatesSelected": 316,
+          "labelPrecision": 0.39556962025316456,
+          "trades": 273,
+          "wins": 106,
+          "winRate": 0.3882783882783883,
+          "winRateCI95": [
+            0.332,
+            0.447
+          ],
+          "selectivityCandlesPct": 1.748878923766816,
+          "selectivityCandidatesPct": 34.60076045627377,
+          "profitFactor": 0.5185278264154618,
+          "expectancyR": -0.4036714186733023,
+          "avgWinR": 1.1196586968624098,
+          "avgLossR": -1.3705755638636339,
+          "sumR": -110.20229729781153,
+          "totalReturnPct": -67.52702963850791,
+          "maxDrawdownPct": 67.52702963850791,
+          "tpRate": 0.3882783882783883
+        },
+        {
+          "name": "Model-only (v2-style)",
+          "kind": "model-only",
+          "candidatesSelected": 6507,
+          "trades": 680,
+          "wins": 281,
+          "winRate": 0.41323529411764703,
+          "winRateCI95": [
+            0.377,
+            0.451
+          ],
+          "selectivityCandlesPct": 4.356181934657271,
+          "selectivityCandidatesPct": 10.450284309205472,
+          "profitFactor": 0.6121022853500271,
+          "expectancyR": -0.3035738841226411,
+          "avgWinR": 1.1592411263800695,
+          "avgLossR": -1.3337769366320695,
+          "sumR": -206.43024120339592,
+          "totalReturnPct": -87.99399039679025,
+          "maxDrawdownPct": 88.1151985424782,
+          "tpRate": 0.4088235294117647
+        }
+      ],
+      "coverageRows": [
+        {
+          "coverage": 0.05,
+          "candidatesSelected": 40,
+          "labelPrecision": 0.525,
+          "trades": 34,
+          "wins": 17,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.341,
+            0.659
+          ],
+          "selectivityCandlesPct": 0.21780909673286353,
+          "selectivityCandidatesPct": 4.309252217997465,
+          "profitFactor": 0.7818270982865135,
+          "expectancyR": -0.15213714727581626,
+          "avgWinR": 1.0903732174075662,
+          "avgLossR": -1.394647511959199,
+          "sumR": -5.172663007377753,
+          "totalReturnPct": -5.298234614233522,
+          "maxDrawdownPct": 8.223129592319188,
+          "tpRate": 0.5
+        },
+        {
+          "coverage": 0.1,
+          "candidatesSelected": 79,
+          "labelPrecision": 0.4936708860759494,
+          "trades": 70,
+          "wins": 35,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.386,
+            0.614
+          ],
+          "selectivityCandlesPct": 0.4484304932735426,
+          "selectivityCandidatesPct": 8.871989860583017,
+          "profitFactor": 0.7951384796014246,
+          "expectancyR": -0.14172445506478729,
+          "avgWinR": 1.1001633445198156,
+          "avgLossR": -1.3836122546493907,
+          "sumR": -9.92071185453511,
+          "totalReturnPct": -9.945693719519289,
+          "maxDrawdownPct": 16.861980998265263,
+          "tpRate": 0.5
+        },
+        {
+          "coverage": 0.2,
+          "candidatesSelected": 158,
+          "labelPrecision": 0.4177215189873418,
+          "trades": 136,
+          "wins": 58,
+          "winRate": 0.4264705882352941,
+          "winRateCI95": [
+            0.346,
+            0.51
+          ],
+          "selectivityCandlesPct": 0.8712363869314541,
+          "selectivityCandidatesPct": 17.23700887198986,
+          "profitFactor": 0.5937596988407109,
+          "expectancyR": -0.3250623072286472,
+          "avgWinR": 1.1140514279080918,
+          "avgLossR": -1.3951725205354522,
+          "sumR": -44.20847378309602,
+          "totalReturnPct": -36.457788604429666,
+          "maxDrawdownPct": 39.39480459585551,
+          "tpRate": 0.4264705882352941
+        },
+        {
+          "coverage": 0.4,
+          "candidatesSelected": 316,
+          "labelPrecision": 0.39556962025316456,
+          "trades": 273,
+          "wins": 106,
+          "winRate": 0.3882783882783883,
+          "winRateCI95": [
+            0.332,
+            0.447
+          ],
+          "selectivityCandlesPct": 1.748878923766816,
+          "selectivityCandidatesPct": 34.60076045627377,
+          "profitFactor": 0.5185278264154618,
+          "expectancyR": -0.4036714186733023,
+          "avgWinR": 1.1196586968624098,
+          "avgLossR": -1.3705755638636339,
+          "sumR": -110.20229729781153,
+          "totalReturnPct": -67.52702963850791,
+          "maxDrawdownPct": 67.52702963850791,
+          "tpRate": 0.3882783882783883
+        }
+      ],
+      "buyHoldPct": -49.93568615625287
+    },
+    {
+      "asset": "ETH-USD",
+      "timeframe": "1h",
+      "candles": 26298,
+      "firstCandle": "2023-12-20T09:00:00.000Z",
+      "lastCandle": "2026-12-20T02:00:00.000Z",
+      "timeBarrier": 72,
+      "cooldown": 24,
+      "evaluatedCandles": 15610,
+      "candidateStats": {
+        "candidates": 812,
+        "labelWinRate": 0.37192118226600984,
+        "moneyWinRate": 0.37192118226600984,
+        "expectancyR": -0.3175328502883295,
+        "tpRate": 0.3706896551724138,
+        "stopRate": 0.624384236453202,
+        "timeRate": 0.0049261083743842365,
+        "avgCostR": 0.24885712847830005
+      },
+      "metaAuc": {
+        "test": 0.5308271653032074,
+        "oof": 0.5801608792609111
+      },
+      "candidatesByPrimary": {
+        "trend-breakout": {
+          "candidates": 328,
+          "labelWinRate": 0.375,
+          "moneyWinRate": 0.375,
+          "expectancyR": -0.301581533047658,
+          "tpRate": 0.3719512195121951,
+          "stopRate": 0.625,
+          "timeRate": 0.003048780487804878,
+          "avgCostR": 0.23531544462129997
+        },
+        "pullback": {
+          "candidates": 319,
+          "labelWinRate": 0.3542319749216301,
+          "moneyWinRate": 0.3542319749216301,
+          "expectancyR": -0.3705920910806769,
+          "tpRate": 0.3542319749216301,
+          "stopRate": 0.6363636363636364,
+          "timeRate": 0.009404388714733543,
+          "avgCostR": 0.2639168274258224
+        },
+        "mean-reversion": {
+          "candidates": 44,
+          "labelWinRate": 0.38636363636363635,
+          "moneyWinRate": 0.38636363636363635,
+          "expectancyR": -0.2964637922871756,
+          "tpRate": 0.38636363636363635,
+          "stopRate": 0.6136363636363636,
+          "timeRate": 0,
+          "avgCostR": 0.2623728831962665
+        },
+        "vol-breakout": {
+          "candidates": 121,
+          "labelWinRate": 0.4049586776859504,
+          "moneyWinRate": 0.4049586776859504,
+          "expectancyR": -0.228550807265457,
+          "tpRate": 0.4049586776859504,
+          "stopRate": 0.5950413223140496,
+          "timeRate": 0,
+          "avgCostR": 0.24094750148033298
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "testStart": "2025-03-06T17:00:00.000Z",
+          "testEnd": "2025-07-14T17:00:00.000Z",
+          "trainEvents": 554,
+          "testEvents": 166,
+          "tau": 0.525,
+          "tauInfo": {
+            "tau": 0.525,
+            "trades": 24,
+            "expectancyR": 0.22617638198888831,
+            "winRate": 0.5833333333333334
+          },
+          "oofEvents": 333,
+          "pooledMeta": {
+            "trades": 4,
+            "wins": 3,
+            "winRate": 0.75,
+            "winRateCI95": [
+              0.301,
+              0.954
+            ],
+            "selectivityCandlesPct": 0.12816404998397948,
+            "selectivityCandidatesPct": 2.4096385542168677,
+            "profitFactor": 3.4204432766093076,
+            "expectancyR": 0.7058459468943684,
+            "avgWinR": 1.3299525458597639,
+            "avgLossR": -1.1664738500018177,
+            "sumR": 2.8233837875774737,
+            "totalReturnPct": 2.8295156876337435,
+            "maxDrawdownPct": 1.1664738500018075,
+            "tpRate": 0.75
+          }
+        },
+        {
+          "fold": 1,
+          "testStart": "2025-07-14T18:00:00.000Z",
+          "testEnd": "2025-11-21T18:00:00.000Z",
+          "trainEvents": 719,
+          "testEvents": 161,
+          "tau": 0.525,
+          "tauInfo": {
+            "tau": 0.525,
+            "trades": 20,
+            "expectancyR": 0.2939552132651942,
+            "winRate": 0.6
+          },
+          "oofEvents": 432,
+          "pooledMeta": {
+            "trades": 3,
+            "wins": 2,
+            "winRate": 0.6666666666666666,
+            "winRateCI95": [
+              0.208,
+              0.939
+            ],
+            "selectivityCandlesPct": 0.09612303748798462,
+            "selectivityCandidatesPct": 1.8633540372670807,
+            "profitFactor": 2.221205270579845,
+            "expectancyR": 0.46522557571075246,
+            "avgWinR": 1.269272487196127,
+            "avgLossR": -1.1428682472599965,
+            "sumR": 1.3956767271322574,
+            "totalReturnPct": 1.3825878746119624,
+            "maxDrawdownPct": 1.1428682472599982,
+            "tpRate": 0.6666666666666666
+          }
+        },
+        {
+          "fold": 2,
+          "testStart": "2025-11-21T19:00:00.000Z",
+          "testEnd": "2026-03-31T19:00:00.000Z",
+          "trainEvents": 878,
+          "testEvents": 154,
+          "tau": 0.5,
+          "tauInfo": {
+            "tau": 0.5,
+            "trades": 16,
+            "expectancyR": 0.1997499698648083,
+            "winRate": 0.5625
+          },
+          "oofEvents": 527,
+          "pooledMeta": {
+            "trades": 3,
+            "wins": 2,
+            "winRate": 0.6666666666666666,
+            "winRateCI95": [
+              0.208,
+              0.939
+            ],
+            "selectivityCandlesPct": 0.09612303748798462,
+            "selectivityCandidatesPct": 1.948051948051948,
+            "profitFactor": 2.279451722535038,
+            "expectancyR": 0.4940149194272571,
+            "avgWinR": 1.3201941963257209,
+            "avgLossR": -1.1583436343696705,
+            "sumR": 1.4820447582817713,
+            "totalReturnPct": 1.4686864554434242,
+            "maxDrawdownPct": 1.1583436343696654,
+            "tpRate": 0.6666666666666666
+          }
+        },
+        {
+          "fold": 3,
+          "testStart": "2026-03-31T20:00:00.000Z",
+          "testEnd": "2026-08-08T20:00:00.000Z",
+          "trainEvents": 1032,
+          "testEvents": 175,
+          "tau": 0.5,
+          "tauInfo": {
+            "tau": 0.5,
+            "trades": 17,
+            "expectancyR": 0.431572011132929,
+            "winRate": 0.6470588235294118
+          },
+          "oofEvents": 620,
+          "pooledMeta": {
+            "trades": 9,
+            "wins": 4,
+            "winRate": 0.4444444444444444,
+            "winRateCI95": [
+              0.189,
+              0.733
+            ],
+            "selectivityCandlesPct": 0.28836911246395386,
+            "selectivityCandidatesPct": 5.142857142857142,
+            "profitFactor": 0.7975414793316948,
+            "expectancyR": -0.1381630027241484,
+            "avgWinR": 1.224592236177726,
+            "avgLossR": -1.228367193845648,
+            "sumR": -1.2434670245173354,
+            "totalReturnPct": -1.3027602089921042,
+            "maxDrawdownPct": 3.7398377563398255,
+            "tpRate": 0.4444444444444444
+          }
+        },
+        {
+          "fold": 4,
+          "testStart": "2026-08-08T21:00:00.000Z",
+          "testEnd": "2026-12-17T02:00:00.000Z",
+          "trainEvents": 1209,
+          "testEvents": 156,
+          "tau": 0.425,
+          "tauInfo": {
+            "tau": 0.425,
+            "trades": 34,
+            "expectancyR": 0.0588950396461283,
+            "winRate": 0.5
+          },
+          "oofEvents": 726,
+          "pooledMeta": {
+            "trades": 13,
+            "wins": 5,
+            "winRate": 0.38461538461538464,
+            "winRateCI95": [
+              0.177,
+              0.645
+            ],
+            "selectivityCandlesPct": 0.41586692258477287,
+            "selectivityCandidatesPct": 8.333333333333332,
+            "profitFactor": 0.36274286645810544,
+            "expectancyR": -0.5435244322627627,
+            "avgWinR": 0.8044083941097583,
+            "avgLossR": -1.3859824487455883,
+            "sumR": -7.065817619415915,
+            "totalReturnPct": -6.916451602538953,
+            "maxDrawdownPct": 7.554096700980982,
+            "tpRate": 0.3076923076923077
+          }
+        }
+      ],
+      "configs": [
+        {
+          "name": "trend-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 328,
+          "trades": 324,
+          "wins": 123,
+          "winRate": 0.37962962962962965,
+          "winRateCI95": [
+            0.328,
+            0.434
+          ],
+          "selectivityCandlesPct": 2.0755925688661114,
+          "selectivityCandidatesPct": 98.78048780487805,
+          "profitFactor": 0.6231763216696835,
+          "expectancyR": -0.28802773265979575,
+          "avgWinR": 1.2547204122353794,
+          "avgLossR": -1.2320974929687827,
+          "sumR": -93.32098538177382,
+          "totalReturnPct": -61.65087689829931,
+          "maxDrawdownPct": 64.21234189600878,
+          "tpRate": 0.3765432098765432
+        },
+        {
+          "name": "trend-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 16,
+          "trades": 16,
+          "wins": 7,
+          "winRate": 0.4375,
+          "winRateCI95": [
+            0.231,
+            0.668
+          ],
+          "selectivityCandlesPct": 0.10249839846252402,
+          "selectivityCandidatesPct": 4.878048780487805,
+          "profitFactor": 0.6710267027064661,
+          "expectancyR": -0.2449031227296237,
+          "avgWinR": 1.1418141491710263,
+          "avgLossR": -1.323461000874574,
+          "sumR": -3.918449963673979,
+          "totalReturnPct": -3.9726032004078204,
+          "maxDrawdownPct": 9.119666300064127,
+          "tpRate": 0.375
+        },
+        {
+          "name": "pullback (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 319,
+          "trades": 303,
+          "wins": 107,
+          "winRate": 0.35313531353135313,
+          "winRateCI95": [
+            0.301,
+            0.408
+          ],
+          "selectivityCandlesPct": 1.9410634208840487,
+          "selectivityCandidatesPct": 94.98432601880877,
+          "profitFactor": 0.5428667218949196,
+          "expectancyR": -0.3640757148415594,
+          "avgWinR": 1.2243369138280182,
+          "avgLossR": -1.2312193437581138,
+          "sumR": -110.3149415969925,
+          "totalReturnPct": -67.57879900380861,
+          "maxDrawdownPct": 68.2352631634398,
+          "tpRate": 0.35313531353135313
+        },
+        {
+          "name": "pullback (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 9,
+          "trades": 9,
+          "wins": 6,
+          "winRate": 0.6666666666666666,
+          "winRateCI95": [
+            0.354,
+            0.879
+          ],
+          "selectivityCandlesPct": 0.057655349135169766,
+          "selectivityCandidatesPct": 2.8213166144200628,
+          "profitFactor": 1.5813772891003446,
+          "expectancyR": 0.26018596625776536,
+          "avgWinR": 1.061579594774064,
+          "avgLossR": -1.3426012907748326,
+          "sumR": 2.341673696319888,
+          "totalReturnPct": 2.305552924622667,
+          "maxDrawdownPct": 1.533725306238395,
+          "tpRate": 0.6666666666666666
+        },
+        {
+          "name": "mean-reversion (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 44,
+          "trades": 44,
+          "wins": 17,
+          "winRate": 0.38636363636363635,
+          "winRateCI95": [
+            0.257,
+            0.534
+          ],
+          "selectivityCandlesPct": 0.28187059577194107,
+          "selectivityCandidatesPct": 100,
+          "profitFactor": 0.6159631378528637,
+          "expectancyR": -0.2964637922871756,
+          "avgWinR": 1.2307142380864033,
+          "avgLossR": -1.2580203299297992,
+          "sumR": -13.044406860635728,
+          "totalReturnPct": -12.53223965413931,
+          "maxDrawdownPct": 15.781753904454183,
+          "tpRate": 0.38636363636363635
+        },
+        {
+          "name": "mean-reversion (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 0,
+          "trades": 0,
+          "wins": 0,
+          "winRate": 0,
+          "winRateCI95": [
+            0,
+            0
+          ],
+          "selectivityCandlesPct": 0,
+          "selectivityCandidatesPct": 0,
+          "profitFactor": 0,
+          "expectancyR": 0,
+          "avgWinR": 0,
+          "avgLossR": 0,
+          "sumR": 0,
+          "totalReturnPct": 0,
+          "maxDrawdownPct": 0,
+          "tpRate": 0
+        },
+        {
+          "name": "vol-breakout (unfiltered)",
+          "kind": "primary-unfiltered",
+          "candidatesSelected": 121,
+          "trades": 120,
+          "wins": 49,
+          "winRate": 0.4083333333333333,
+          "winRateCI95": [
+            0.325,
+            0.498
+          ],
+          "selectivityCandlesPct": 0.7687379884689303,
+          "selectivityCandidatesPct": 99.17355371900827,
+          "profitFactor": 0.7003353615867843,
+          "expectancyR": -0.2196238979260096,
+          "avgWinR": 1.2570001200163472,
+          "avgLossR": -1.2387024455200302,
+          "sumR": -26.35486775112115,
+          "totalReturnPct": -23.88697881621806,
+          "maxDrawdownPct": 28.13468119796669,
+          "tpRate": 0.4083333333333333
+        },
+        {
+          "name": "vol-breakout (meta)",
+          "kind": "primary-meta",
+          "candidatesSelected": 10,
+          "trades": 10,
+          "wins": 3,
+          "winRate": 0.3,
+          "winRateCI95": [
+            0.108,
+            0.603
+          ],
+          "selectivityCandlesPct": 0.06406149903907751,
+          "selectivityCandidatesPct": 8.264462809917356,
+          "profitFactor": 0.4405373644944259,
+          "expectancyR": -0.4733154481155424,
+          "avgWinR": 1.242341769013704,
+          "avgLossR": -1.2085971125995052,
+          "sumR": -4.733154481155424,
+          "totalReturnPct": -4.694019972839625,
+          "maxDrawdownPct": 5.993739136908814,
+          "tpRate": 0.3
+        },
+        {
+          "name": "Pooled primaries (unfiltered)",
+          "kind": "pooled-unfiltered",
+          "candidatesSelected": 812,
+          "trades": 654,
+          "wins": 255,
+          "winRate": 0.38990825688073394,
+          "winRateCI95": [
+            0.353,
+            0.428
+          ],
+          "selectivityCandlesPct": 4.18962203715567,
+          "selectivityCandidatesPct": 80.54187192118226,
+          "profitFactor": 0.6437533854311771,
+          "expectancyR": -0.2683652759279021,
+          "avgWinR": 1.2437487842723733,
+          "avgLossR": -1.234753961018303,
+          "sumR": -175.510890456848,
+          "totalReturnPct": -83.56602404462178,
+          "maxDrawdownPct": 84.78933799043719,
+          "tpRate": 0.38837920489296635
+        },
+        {
+          "name": "Pooled meta @tau",
+          "kind": "pooled-meta",
+          "candidatesSelected": 35,
+          "trades": 32,
+          "wins": 16,
+          "winRate": 0.5,
+          "winRateCI95": [
+            0.336,
+            0.664
+          ],
+          "selectivityCandlesPct": 0.20499679692504805,
+          "selectivityCandidatesPct": 3.9408866995073892,
+          "profitFactor": 0.8739850547132741,
+          "expectancyR": -0.08150560534192956,
+          "avgWinR": 1.1305751199926677,
+          "avgLossR": -1.2935863306765267,
+          "sumR": -2.608179370941746,
+          "totalReturnPct": -2.8168125554974277,
+          "maxDrawdownPct": 9.193287672710289,
+          "tpRate": 0.46875
+        },
+        {
+          "name": "Pooled meta top 5%",
+          "kind": "coverage",
+          "candidatesSelected": 41,
+          "labelPrecision": 0.4878048780487805,
+          "trades": 38,
+          "wins": 20,
+          "winRate": 0.5263157894736842,
+          "winRateCI95": [
+            0.373,
+            0.675
+          ],
+          "selectivityCandlesPct": 0.24343369634849454,
+          "selectivityCandidatesPct": 4.679802955665025,
+          "profitFactor": 1.1700902811458598,
+          "expectancyR": 0.09824717468546199,
+          "avgWinR": 1.2841434595945098,
+          "avgLossR": -1.2194153641023693,
+          "sumR": 3.7333926380475555,
+          "totalReturnPct": 3.4939821645826763,
+          "maxDrawdownPct": 5.779408123149539,
+          "tpRate": 0.5263157894736842
+        },
+        {
+          "name": "Pooled meta top 10%",
+          "kind": "coverage",
+          "candidatesSelected": 82,
+          "labelPrecision": 0.43902439024390244,
+          "trades": 75,
+          "wins": 34,
+          "winRate": 0.4533333333333333,
+          "winRateCI95": [
+            0.346,
+            0.566
+          ],
+          "selectivityCandlesPct": 0.4804612427930814,
+          "selectivityCandidatesPct": 9.236453201970443,
+          "profitFactor": 0.8443238598888347,
+          "expectancyR": -0.10517924175169355,
+          "avgWinR": 1.2583440189360524,
+          "avgLossR": -1.2359058481756782,
+          "sumR": -7.8884431313770165,
+          "totalReturnPct": -8.124942348280161,
+          "maxDrawdownPct": 14.730729607435444,
+          "tpRate": 0.4533333333333333
+        },
+        {
+          "name": "Pooled meta top 20%",
+          "kind": "coverage",
+          "candidatesSelected": 163,
+          "labelPrecision": 0.37423312883435583,
+          "trades": 142,
+          "wins": 54,
+          "winRate": 0.38028169014084506,
+          "winRateCI95": [
+            0.305,
+            0.462
+          ],
+          "selectivityCandlesPct": 0.9096732863549006,
+          "selectivityCandidatesPct": 17.48768472906404,
+          "profitFactor": 0.5980351285370179,
+          "expectancyR": -0.3137161502520825,
+          "avgWinR": 1.227354603342897,
+          "avgLossR": -1.2593732035944567,
+          "sumR": -44.547693335795714,
+          "totalReturnPct": -36.65812295610645,
+          "maxDrawdownPct": 40.599410927272984,
+          "tpRate": 0.38028169014084506
+        },
+        {
+          "name": "Pooled meta top 40%",
+          "kind": "coverage",
+          "candidatesSelected": 325,
+          "labelPrecision": 0.39384615384615385,
+          "trades": 287,
+          "wins": 114,
+          "winRate": 0.397212543554007,
+          "winRateCI95": [
+            0.342,
+            0.455
+          ],
+          "selectivityCandlesPct": 1.8385650224215246,
+          "selectivityCandidatesPct": 35.3448275862069,
+          "profitFactor": 0.6313440453833418,
+          "expectancyR": -0.2805240403770565,
+          "avgWinR": 1.2094612718604414,
+          "avgLossR": -1.2623640727185288,
+          "sumR": -80.51039958821522,
+          "totalReturnPct": -56.29059358479607,
+          "maxDrawdownPct": 58.52757272560009,
+          "tpRate": 0.39372822299651566
+        },
+        {
+          "name": "Model-only (v2-style)",
+          "kind": "model-only",
+          "candidatesSelected": 3910,
+          "trades": 481,
+          "wins": 182,
+          "winRate": 0.3783783783783784,
+          "winRateCI95": [
+            0.336,
+            0.423
+          ],
+          "selectivityCandlesPct": 3.0813581037796283,
+          "selectivityCandidatesPct": 12.301790281329923,
+          "profitFactor": 0.6546467601111622,
+          "expectancyR": -0.2576207619332658,
+          "avgWinR": 1.2906189483963149,
+          "avgLossR": -1.2000275421338784,
+          "sumR": -123.91558648990085,
+          "totalReturnPct": -72.08576854339121,
+          "maxDrawdownPct": 73.50591336168473,
+          "tpRate": 0.3762993762993763
+        }
+      ],
+      "coverageRows": [
+        {
+          "coverage": 0.05,
+          "candidatesSelected": 41,
+          "labelPrecision": 0.4878048780487805,
+          "trades": 38,
+          "wins": 20,
+          "winRate": 0.5263157894736842,
+          "winRateCI95": [
+            0.373,
+            0.675
+          ],
+          "selectivityCandlesPct": 0.24343369634849454,
+          "selectivityCandidatesPct": 4.679802955665025,
+          "profitFactor": 1.1700902811458598,
+          "expectancyR": 0.09824717468546199,
+          "avgWinR": 1.2841434595945098,
+          "avgLossR": -1.2194153641023693,
+          "sumR": 3.7333926380475555,
+          "totalReturnPct": 3.4939821645826763,
+          "maxDrawdownPct": 5.779408123149539,
+          "tpRate": 0.5263157894736842
+        },
+        {
+          "coverage": 0.1,
+          "candidatesSelected": 82,
+          "labelPrecision": 0.43902439024390244,
+          "trades": 75,
+          "wins": 34,
+          "winRate": 0.4533333333333333,
+          "winRateCI95": [
+            0.346,
+            0.566
+          ],
+          "selectivityCandlesPct": 0.4804612427930814,
+          "selectivityCandidatesPct": 9.236453201970443,
+          "profitFactor": 0.8443238598888347,
+          "expectancyR": -0.10517924175169355,
+          "avgWinR": 1.2583440189360524,
+          "avgLossR": -1.2359058481756782,
+          "sumR": -7.8884431313770165,
+          "totalReturnPct": -8.124942348280161,
+          "maxDrawdownPct": 14.730729607435444,
+          "tpRate": 0.4533333333333333
+        },
+        {
+          "coverage": 0.2,
+          "candidatesSelected": 163,
+          "labelPrecision": 0.37423312883435583,
+          "trades": 142,
+          "wins": 54,
+          "winRate": 0.38028169014084506,
+          "winRateCI95": [
+            0.305,
+            0.462
+          ],
+          "selectivityCandlesPct": 0.9096732863549006,
+          "selectivityCandidatesPct": 17.48768472906404,
+          "profitFactor": 0.5980351285370179,
+          "expectancyR": -0.3137161502520825,
+          "avgWinR": 1.227354603342897,
+          "avgLossR": -1.2593732035944567,
+          "sumR": -44.547693335795714,
+          "totalReturnPct": -36.65812295610645,
+          "maxDrawdownPct": 40.599410927272984,
+          "tpRate": 0.38028169014084506
+        },
+        {
+          "coverage": 0.4,
+          "candidatesSelected": 325,
+          "labelPrecision": 0.39384615384615385,
+          "trades": 287,
+          "wins": 114,
+          "winRate": 0.397212543554007,
+          "winRateCI95": [
+            0.342,
+            0.455
+          ],
+          "selectivityCandlesPct": 1.8385650224215246,
+          "selectivityCandidatesPct": 35.3448275862069,
+          "profitFactor": 0.6313440453833418,
+          "expectancyR": -0.2805240403770565,
+          "avgWinR": 1.2094612718604414,
+          "avgLossR": -1.2623640727185288,
+          "sumR": -80.51039958821522,
+          "totalReturnPct": -56.29059358479607,
+          "maxDrawdownPct": 58.52757272560009,
+          "tpRate": 0.39372822299651566
+        }
+      ],
+      "buyHoldPct": -37.456424437140804
+    }
+  ],
+  "verdict": {
+    "hit": null,
+    "closest": {
+      "asset": "ETH-USD",
+      "timeframe": "1h",
+      "name": "Pooled meta top 5%",
+      "kind": "coverage",
+      "candidatesSelected": 41,
+      "labelPrecision": 0.4878048780487805,
+      "trades": 38,
+      "wins": 20,
+      "winRate": 0.5263157894736842,
+      "winRateCI95": [
+        0.373,
+        0.675
+      ],
+      "selectivityCandlesPct": 0.24343369634849454,
+      "selectivityCandidatesPct": 4.679802955665025,
+      "profitFactor": 1.1700902811458598,
+      "expectancyR": 0.09824717468546199,
+      "avgWinR": 1.2841434595945098,
+      "avgLossR": -1.2194153641023693,
+      "sumR": 3.7333926380475555,
+      "totalReturnPct": 3.4939821645826763,
+      "maxDrawdownPct": 5.779408123149539,
+      "tpRate": 0.5263157894736842
+    },
+    "bestExpectancy": {
+      "asset": "ETH-USD",
+      "timeframe": "1h",
+      "name": "Pooled meta top 5%",
+      "kind": "coverage",
+      "candidatesSelected": 41,
+      "labelPrecision": 0.4878048780487805,
+      "trades": 38,
+      "wins": 20,
+      "winRate": 0.5263157894736842,
+      "winRateCI95": [
+        0.373,
+        0.675
+      ],
+      "selectivityCandlesPct": 0.24343369634849454,
+      "selectivityCandidatesPct": 4.679802955665025,
+      "profitFactor": 1.1700902811458598,
+      "expectancyR": 0.09824717468546199,
+      "avgWinR": 1.2841434595945098,
+      "avgLossR": -1.2194153641023693,
+      "sumR": 3.7333926380475555,
+      "totalReturnPct": 3.4939821645826763,
+      "maxDrawdownPct": 5.779408123149539,
+      "tpRate": 0.5263157894736842
+    },
+    "maxWinAny": {
+      "asset": "ETH-USD",
+      "timeframe": "4h",
+      "name": "mean-reversion (unfiltered)",
+      "kind": "primary-unfiltered",
+      "candidatesSelected": 9,
+      "trades": 9,
+      "wins": 6,
+      "winRate": 0.6666666666666666,
+      "winRateCI95": [
+        0.354,
+        0.879
+      ],
+      "selectivityCandlesPct": 0.23634453781512604,
+      "selectivityCandidatesPct": 100,
+      "profitFactor": 1.9729717608466617,
+      "expectancyR": 0.3634794881691017,
+      "avgWinR": 1.1055841412816525,
+      "avgLossR": -1.120729818056,
+      "sumR": 3.271315393521915,
+      "totalReturnPct": 3.2630145397331667,
+      "maxDrawdownPct": 1.1772851749795676,
+      "tpRate": 0.4444444444444444
+    }
+  },
+  "whatWouldHaveToBeTrue": {
+    "rewardRisk": 1.5,
+    "breakevenGross": 0.4,
+    "breakevenEmpiricalBtc4h": 0.4797228208055218,
+    "pfImpliedBy93": 14.408849553057678,
+    "expectancyAt93GrossR": 1.325,
+    "ciAt93": [
+      {
+        "n": 30,
+        "wins": 28,
+        "winRate": 0.9333333333333333,
+        "ciLow": 0.7867618227892791,
+        "ciHigh": 0.9815233646723066
+      },
+      {
+        "n": 100,
+        "wins": 93,
+        "winRate": 0.93,
+        "ciLow": 0.8625032899347025,
+        "ciHigh": 0.965681175635936
+      },
+      {
+        "n": 300,
+        "wins": 279,
+        "winRate": 0.93,
+        "ciLow": 0.8953632441625534,
+        "ciHigh": 0.953763406039394
+      },
+      {
+        "n": 1000,
+        "wins": 930,
+        "winRate": 0.93,
+        "ciLow": 0.912484997993282,
+        "ciHigh": 0.9442238692224224
+      }
+    ]
+  }
+}
